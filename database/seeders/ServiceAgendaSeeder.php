@@ -15,10 +15,10 @@ class ServiceAgendaSeeder extends Seeder
     public function run(): void
     {
         $services = [
-            ['Surat Izin Mengemudi (SIM)', 'bi-person-vcard', 'sat-lantas', 'Penerbitan dan perpanjangan Surat Izin Mengemudi.'],
-            ['Surat Keterangan Catatan Kepolisian (SKCK)', 'bi-file-earmark-check', 'sat-intelkam', 'Penerbitan Surat Keterangan Catatan Kepolisian.'],
-            ['Izin Keramaian', 'bi-people', 'sat-intelkam', 'Pemberitahuan dan perizinan kegiatan keramaian umum.'],
-            ['Surat Keterangan Kehilangan', 'bi-search', 'spkt', 'Penerbitan surat keterangan tanda lapor kehilangan barang/dokumen.'],
+            ['Informasi Pendidikan Dasar Militer', 'bi-person-vcard', 'sekolah-bintara', 'Informasi umum pendidikan dan latihan dasar militer di Puslatdiksarmil.'],
+            ['Informasi Administrasi Siswa', 'bi-file-earmark-check', 'departemen-personel', 'Informasi administrasi pendidikan bagi siswa dan keluarga.'],
+            ['Kunjungan dan Koordinasi Satuan', 'bi-people', 'departemen-personel', 'Informasi koordinasi kunjungan melalui kontak resmi satuan.'],
+            ['Informasi dan Dokumentasi Publik', 'bi-search', 'departemen-operasi-pendidikan', 'Akses informasi kegiatan, dokumentasi, dan permohonan informasi publik.'],
         ];
 
         foreach ($services as $i => [$nama, $ikon, $unit, $desk]) {
@@ -36,12 +36,12 @@ class ServiceAgendaSeeder extends Seeder
         }
 
         if (! Agenda::exists()) {
-            $admin = User::where('email', 'admin@polrestts.test')->first();
+            $admin = User::where('email', 'admin@puslatdiksarmil.test')->first();
             $agendas = [
-                ['Contoh Agenda: Pelayanan SIM Keliling', 'sat-lantas', 3, 'Lokasi '.self::P],
-                ['Contoh Agenda: Sosialisasi Kamtibmas di Sekolah', 'sat-binmas', 7, 'Lokasi '.self::P],
-                ['Contoh Agenda: Rapat Koordinasi Pengamanan', 'bag-ops', 12, 'Mapolres '.self::P],
-                ['Contoh Agenda: Penyuluhan Hukum untuk Masyarakat', 'sie-hukum', -10, 'Lokasi '.self::P],
+                ['Contoh Agenda: Latihan Dasar Militer Siswa', 'sekolah-bintara', 3, 'Lokasi '.self::P],
+                ['Contoh Agenda: Pembinaan Karakter dan Jiwa Korsa', 'sekolah-tamtama', 7, 'Lokasi '.self::P],
+                ['Contoh Agenda: Rapat Koordinasi Pendidikan', 'departemen-operasi-pendidikan', 12, 'Mako Puslatdiksarmil '.self::P],
+                ['Contoh Agenda: Pembinaan Mental Prajurit', 'sekolah-perwira', -10, 'Lokasi '.self::P],
             ];
             foreach ($agendas as [$judul, $unit, $days, $lokasi]) {
                 $mulai = now()->addDays($days)->setTime(9, 0);

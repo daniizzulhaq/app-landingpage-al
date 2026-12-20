@@ -19,7 +19,7 @@ class SitemapController extends Controller
             $add = fn (string $loc, $lastmod = null, string $freq = 'weekly', string $priority = '0.6') => $urls->push(compact('loc', 'lastmod', 'freq', 'priority'));
 
             $add(route('home'), now(), 'daily', '1.0');
-            foreach (['site.profile', 'site.leaders', 'site.structure', 'site.units.index', 'site.polsek',
+            foreach (['site.about', 'site.reports.index', 'site.profile', 'site.leaders', 'site.structure', 'site.units.index', 'site.schools',
                 'site.services.index', 'site.complaints', 'site.faq', 'site.agenda',
                 'site.gallery.photos', 'site.gallery.videos', 'site.ppid', 'site.contact'] as $name) {
                 $add(route($name), null, 'monthly', '0.7');
@@ -32,6 +32,7 @@ class SitemapController extends Controller
             Service::select(['slug', 'updated_at'])->get()->each(fn ($s) => $add(route('site.services.show', $s->slug), $s->updated_at, 'monthly', '0.8'));
             Unit::select(['slug', 'updated_at'])->get()->each(fn ($u) => $add(route('site.units.show', $u->slug), $u->updated_at, 'monthly', '0.5'));
             Album::published()->select(['slug', 'updated_at'])->get()->each(fn ($a) => $add(route('site.gallery.album', $a->slug), $a->updated_at, 'monthly', '0.4'));
+            \App\Models\ActivityReport::published()->select(['slug', 'updated_at'])->get()->each(fn ($report) => $add(route('site.reports.show', $report->slug), $report->updated_at));
 
             return view('site.sitemap', ['urls' => $urls])->render();
         });

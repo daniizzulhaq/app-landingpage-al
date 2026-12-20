@@ -13,10 +13,10 @@ class Service extends Model
 
     public const ICONS = [
         'bi-card-checklist' => 'Daftar periksa',
-        'bi-person-vcard' => 'Kartu identitas (SIM)',
-        'bi-file-earmark-check' => 'Dokumen/surat (SKCK)',
-        'bi-people' => 'Keramaian',
-        'bi-search' => 'Kehilangan',
+        'bi-person-vcard' => 'Identitas siswa',
+        'bi-file-earmark-check' => 'Dokumen pendidikan',
+        'bi-people' => 'Kegiatan satuan',
+        'bi-search' => 'Pencarian informasi',
         'bi-car-front' => 'Kendaraan',
         'bi-shield-check' => 'Keamanan',
         'bi-telephone' => 'Telepon',

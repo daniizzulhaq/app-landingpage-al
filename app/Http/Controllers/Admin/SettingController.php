@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SettingRequest;
 use App\Models\Setting;
+use App\Models\Official;
 use App\Services\ImageService;
 use App\Support\Html;
 
@@ -18,7 +19,7 @@ class SettingController extends Controller
     {
         return view('admin.settings.edit', [
             'groups' => config('site.settings'),
-            'values' => Setting::pluck('value', 'key')->all(),
+            'values' => array_replace(config('homepage'), Setting::pluck('value', 'key')->all()),
         ]);
     }
 
@@ -54,6 +55,14 @@ class SettingController extends Controller
                 }
             }
         }
+
+        Official::updateOrCreate(['level' => 'komandan'], [
+            'nama' => $request->input('commander_name') ?: '(diisi admin)',
+            'pangkat' => $request->input('commander_rank'),
+            'jabatan' => $request->input('commander_position') ?: config('homepage.commander_position'),
+            'foto' => setting('commander_photo'),
+            'urutan' => 1,
+        ]);
 
         return back()->with('success', 'Pengaturan berhasil disimpan.');
     }

@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
         Carbon::setLocale('id');
 
-        foreach ([\App\Models\Post::class, \App\Models\Service::class, \App\Models\Unit::class, \App\Models\Album::class] as $model) {
+        foreach ([\App\Models\Post::class, \App\Models\Service::class, \App\Models\Unit::class, \App\Models\Album::class, \App\Models\ActivityReport::class] as $model) {
             $model::observe(\App\Observers\ContentCacheObserver::class);
         }
 

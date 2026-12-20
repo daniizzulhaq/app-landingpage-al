@@ -21,6 +21,10 @@ class DashboardController extends Controller
             ->groupBy('type')->get()->keyBy('type');
 
         $stats = [];
+        $stats[] = ['label' => 'Laporan Kegiatan Satuan', 'icon' => 'bi-clipboard-data',
+            'total' => \App\Models\ActivityReport::ownedBy($user)->count(),
+            'tayang' => \App\Models\ActivityReport::ownedBy($user)->published()->count(),
+            'url' => route('admin.reports.index')];
         foreach (Post::TYPES as $type => [$label, , $icon]) {
             if ($type === Post::TYPE_PENGUMUMAN && ! $super) {
                 continue;
@@ -39,7 +43,8 @@ class DashboardController extends Controller
 
         $pendingCount = Post::ownedBy($user)->where('status', 'pending')->count()
             + Album::ownedBy($user)->where('status', 'pending')->count()
-            + Agenda::ownedBy($user)->where('status', 'pending')->count();
+            + Agenda::ownedBy($user)->where('status', 'pending')->count()
+            + \App\Models\ActivityReport::ownedBy($user)->where('status', 'pending')->count();
 
         return view('admin.dashboard', [
             'stats' => $stats,

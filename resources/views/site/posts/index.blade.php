@@ -9,7 +9,7 @@
     ];
 @endphp
 @section('title', $title.($posts->currentPage() > 1 ? ' — Halaman '.$posts->currentPage() : ''))
-@section('description', $descs[$type].' '.setting('site_tagline', 'Polres TTS').'.')
+@section('description', $descs[$type].' '.setting('site_tagline', 'Puslatdiksarmil').'.')
 
 @section('content')
     <x-site.page-hero :title="$title" :crumbs="['Publikasi' => null, $title => null]" :subtitle="$descs[$type].'.'" />

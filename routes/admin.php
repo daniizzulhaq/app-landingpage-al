@@ -40,9 +40,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('albums', Admin\AlbumController::class)->except('show');
         Route::delete('albums/{album}/photos/{photo}', [Admin\AlbumController::class, 'destroyPhoto'])->name('albums.photos.destroy');
         Route::resource('agendas', Admin\AgendaController::class)->except('show');
+        Route::resource('reports', Admin\ActivityReportController::class)->except('show');
 
         // ---- Khusus Super Admin ----
         Route::middleware('role:super-admin')->group(function () {
+            Route::post('reports/{report}/approve', [Admin\ActivityReportController::class, 'approve'])->name('reports.approve');
+            Route::post('reports/{report}/reject', [Admin\ActivityReportController::class, 'reject'])->name('reports.reject');
             Route::get('approval', [Admin\ApprovalController::class, 'index'])->name('approval.index');
             Route::post('approval/posts/{post}/approve', [Admin\ApprovalController::class, 'approvePost'])->name('approval.posts.approve');
             Route::post('approval/posts/{post}/reject', [Admin\ApprovalController::class, 'rejectPost'])->name('approval.posts.reject');

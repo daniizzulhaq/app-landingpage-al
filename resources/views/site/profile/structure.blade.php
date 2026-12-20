@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', 'Struktur Organisasi')
-@section('description', 'Bagan struktur organisasi '.setting('site_tagline', 'Kepolisian Resor Timor Tengah Selatan').'.')
+@section('description', 'Bagan struktur organisasi '.setting('site_tagline', 'Puslatdiksarmil TNI Angkatan Laut').'.')
 
 @section('content')
     <x-site.page-hero title="Struktur Organisasi" :crumbs="['Profil' => null, 'Struktur Organisasi' => null]" />
@@ -9,15 +9,15 @@
             {{-- Pimpinan --}}
             <div class="org-top mb-4">
                 <div class="org-node lead">
-                    <img src="{{ $kapolres->fotoUrl() }}" alt="{{ $kapolres->namaLengkap() }}" loading="lazy">
-                    <div class="role">{{ $kapolres?->jabatan ?? 'Kapolres' }}</div>
-                    <div class="who">{{ $kapolres?->namaLengkap() ?? '(diisi admin)' }}</div>
+                    <img src="{{ $komandan->fotoUrl() }}" alt="{{ $komandan->namaLengkap() }}" loading="lazy">
+                    <div class="role">{{ $komandan?->jabatan ?? 'Komandan' }}</div>
+                    <div class="who">{{ $komandan?->namaLengkap() ?? '(diisi admin)' }}</div>
                 </div>
                 <div class="connector d-none d-lg-block"></div>
                 <div class="org-node lead mt-3 mt-lg-0">
-                    <img src="{{ thumb_url($wakapolres?->foto, 'img/avatar.svg') }}" alt="" loading="lazy">
-                    <div class="role">{{ $wakapolres?->jabatan ?? 'Wakapolres' }}</div>
-                    <div class="who">{{ $wakapolres?->namaLengkap() ?? '(diisi admin)' }}</div>
+                    <img src="{{ thumb_url($wadan?->foto, 'img/avatar.svg') }}" alt="" loading="lazy">
+                    <div class="role">{{ $wadan?->jabatan ?? 'Wakil Komandan' }}</div>
+                    <div class="who">{{ $wadan?->namaLengkap() ?? '(diisi admin)' }}</div>
                 </div>
                 <div class="connector d-none d-lg-block"></div>
             </div>
@@ -36,8 +36,9 @@
                                         <div class="org-node">
                                             <img src="{{ thumb_url($head?->foto, 'img/avatar.svg') }}" alt="" loading="lazy">
                                             <a href="{{ route('site.units.show', $unit->slug) }}" class="min-w-0">
-                                                <div class="role">{{ $head?->jabatan ?? $unit->name }}</div>
-                                                <div class="who text-truncate">{{ $head?->namaLengkap() ?? $unit->name }}</div>
+                                                <div class="role">{{ $unit->name }}</div>
+                                                @if ($head)<div class="who">{{ $head->jabatan }}</div>@endif
+                                                @if ($head?->namaLengkap())<div class="who text-truncate">{{ $head->namaLengkap() }}</div>@endif
                                             </a>
                                         </div>
                                     @endforeach

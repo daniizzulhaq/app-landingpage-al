@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <title>@yield('title', 'Dashboard') · Admin {{ setting('site_name', 'Polres TTS') }}</title>
+    <title>@yield('title', 'Dashboard') · Admin {{ setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL') }}</title>
     <link rel="icon" href="{{ site_logo_url() }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     @stack('styles')
-    <link href="{{ asset('css/admin.css') }}?v=1" rel="stylesheet">
+    <link href="{{ asset('css/admin.css') }}?v=2" rel="stylesheet">
+    <link href="{{ asset('css/naval-admin.css') }}?v=2" rel="stylesheet">
 </head>
 <body class="admin">
 @php
@@ -22,6 +23,7 @@
             ['admin.approval.index', 'bi-hourglass-split', 'Menunggu Approval', $isSuper, 'approval'],
         ]],
         ['Konten', [
+            ['admin.reports.index', 'bi-clipboard-data', 'Pelaporan Kegiatan Satuan', true],
             ['admin.posts.index', 'bi-newspaper', 'Berita', true, null, ['type' => 'berita']],
             ['admin.posts.index', 'bi-camera-reels', 'Kegiatan', true, null, ['type' => 'kegiatan']],
             ['admin.posts.index', 'bi-megaphone', 'Pengumuman', $isSuper, null, ['type' => 'pengumuman']],
@@ -52,7 +54,8 @@
     $badges = $isSuper ? [
         'approval' => \App\Models\Post::where('status', 'pending')->count()
             + \App\Models\Album::where('status', 'pending')->count()
-            + \App\Models\Agenda::where('status', 'pending')->count(),
+            + \App\Models\Agenda::where('status', 'pending')->count()
+            + \App\Models\ActivityReport::where('status', 'pending')->count(),
         'requests' => \App\Models\InformationRequest::where('status', 'baru')->count(),
     ] : [];
 @endphp
@@ -61,7 +64,7 @@
     <div class="sidebar-brand">
         <img src="{{ site_logo_url() }}" alt="" width="36" height="36">
         <div class="lh-sm">
-            <div class="fw-semibold">{{ setting('site_name', 'Polres TTS') }}</div>
+            <div class="fw-semibold">{{ setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL') }}</div>
             <small class="text-white-50">Panel Admin</small>
         </div>
         <button type="button" class="btn-close btn-close-white ms-auto d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup"></button>

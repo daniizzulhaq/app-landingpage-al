@@ -1,13 +1,18 @@
 @extends('layouts.public')
 @section('title', 'Galeri Foto')
-@section('description', 'Album foto dokumentasi kegiatan '.setting('site_name', 'Polres TTS').'.')
+@section('description', 'Album foto dokumentasi kegiatan '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').'.')
 
 @section('content')
     <x-site.page-hero title="Galeri Foto" :crumbs="['Galeri' => null, 'Foto' => null]" />
     <section class="section">
         <div class="container">
+            @if ($reports->isNotEmpty())
+                <h2 class="h4 mb-4">Foto kegiatan satuan</h2>
+                @include('site.reports._cards', ['reports' => $reports])
+                <div class="mt-4 mb-5">{{ $reports->links() }}</div>
+            @endif
             @if ($albums->isEmpty())
-                <x-site.empty message="Belum ada album foto." icon="bi-images" />
+                @if ($reports->isEmpty())<x-site.empty message="Belum ada album foto." icon="bi-images" />@endif
             @else
                 <div class="row g-4">
                     @foreach ($albums as $al)

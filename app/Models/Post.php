@@ -28,7 +28,7 @@ class Post extends Model
         self::TYPE_BERITA => ['Berita', 'Berita dan Siaran Pers', 'bi-newspaper'],
         self::TYPE_KEGIATAN => ['Kegiatan', 'Kegiatan', 'bi-camera-reels'],
         self::TYPE_PENGUMUMAN => ['Pengumuman', 'Pengumuman', 'bi-megaphone'],
-        self::TYPE_EDUKASI => ['Edukasi', 'Edukasi Kamtibmas', 'bi-lightbulb'],
+        self::TYPE_EDUKASI => ['Edukasi', 'Edukasi dan Pembinaan', 'bi-lightbulb'],
     ];
 
     protected $fillable = [

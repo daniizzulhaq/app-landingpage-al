@@ -1,6 +1,6 @@
 @php
-    $siteName = setting('site_name', 'Polres TTS');
-    $tagline = setting('site_tagline', 'Kepolisian Resor Timor Tengah Selatan');
+    $siteName = setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL');
+    $tagline = setting('site_tagline', 'Pusat Latihan Pendidikan Dasar Militer');
     $pageTitle = trim($__env->yieldContent('title'));
     $fullTitle = $pageTitle ? $pageTitle.' | '.$siteName : $siteName.' — '.$tagline;
     $metaDesc = Str::limit(trim($__env->yieldContent('description')) ?: setting('meta_description', $tagline), 160);
@@ -8,31 +8,31 @@
     $logo = site_logo_url();
     $nav = [
         ['Beranda', route('home'), 'home', []],
-        ['Profil', null, 'site.profile*|site.leaders|site.structure|site.units.*|site.polsek', [
-            ['Profil Polres', route('site.profile')],
+        ['Tentang Puslatdiksarmil', null, 'site.about|site.profile*|site.leaders|site.structure|site.units.*|site.schools', [
+            ['Tentang Puslatdiksarmil Kodiklatal', route('site.about')],
+            ['Profil Puslatdiksarmil', route('site.profile')],
             ['Profil Pimpinan', route('site.leaders')],
             ['Struktur Organisasi', route('site.structure')],
             ['Satuan Kerja', route('site.units.index')],
-            ['Direktori Polsek', route('site.polsek')],
-        ]],
-        ['Layanan', null, 'site.services.*|site.complaints|site.faq', [
-            ['Informasi Layanan', route('site.services.index')],
-            ['Pengaduan dan Bantuan', route('site.complaints')],
-            ['FAQ', route('site.faq')],
+            ['Sekolah Pendidikan', route('site.schools')],
         ]],
         ['Publikasi', null, 'site.posts.*|site.agenda', [
             ['Berita dan Siaran Pers', route('site.posts.index', 'berita')],
             ['Kegiatan', route('site.posts.index', 'kegiatan')],
             ['Agenda', route('site.agenda')],
             ['Pengumuman', route('site.posts.index', 'pengumuman')],
-            ['Edukasi Kamtibmas', route('site.posts.index', 'edukasi')],
+            ['Edukasi dan Pembinaan', route('site.posts.index', 'edukasi')],
         ]],
+        ['Pelaporan Kegiatan', route('site.reports.index'), 'site.reports.*', []],
         ['Galeri', null, 'site.gallery.*', [
             ['Foto', route('site.gallery.photos')],
             ['Video', route('site.gallery.videos')],
         ]],
-        ['Informasi Publik', null, 'site.ppid*|site.contact', [
+        ['Informasi Publik', null, 'site.ppid*|site.contact|site.services.*|site.complaints|site.faq', [
             ['PPID', route('site.ppid')],
+            ['Informasi Layanan', route('site.services.index')],
+            ['Pengaduan dan Bantuan', route('site.complaints')],
+            ['FAQ', route('site.faq')],
             ['Kontak dan Lokasi', route('site.contact')],
         ]],
     ];
@@ -66,10 +66,11 @@
     <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('css/site.css') }}?v=5" rel="stylesheet">
-    <link href="{{ asset('css/theme.css') }}?v=11" rel="stylesheet">
+    <link href="{{ asset('css/theme.css') }}?v=12" rel="stylesheet">
     @unless ($isHome)
         <link href="{{ asset('css/pages.css') }}?v=3" rel="stylesheet">
     @endunless
+    <link href="{{ asset('css/naval.css') }}?v=3" rel="stylesheet">
     @stack('styles')
 </head>
 <body @class(['public-site', 'home-page' => $isHome, 'public-inner' => ! $isHome])>
@@ -77,7 +78,7 @@
 
 <div class="topbar d-none d-lg-block">
     <div class="container d-flex align-items-center gap-4">
-        <span class="portal-label"><i class="bi bi-shield-check me-2" aria-hidden="true"></i>Portal informasi &amp; pelayanan masyarakat</span>
+        <span class="portal-label">PUSAT PELATIHAN DAN PENDIDIKAN DASAR MILITER KODIKLATAL</span>
         @if (setting('telepon'))
             <a href="{{ tel_link(setting('telepon')) }}"><i class="bi bi-telephone me-1"></i>{{ setting('telepon') }}</a>
         @endif
@@ -85,6 +86,7 @@
             <a href="mailto:{{ setting('email') }}"><i class="bi bi-envelope me-1"></i>{{ setting('email') }}</a>
         @endif
         <div class="ms-auto d-flex gap-3">
+            <span class="fleet-top-motto">KRIDA WIRA SATYA</span>
             @foreach ($socials as $key => $icon)
                 <a href="{{ setting($key) }}" target="_blank" rel="noopener" aria-label="{{ ucfirst($key) }}"><i class="bi {{ $icon }}"></i></a>
             @endforeach
@@ -93,21 +95,21 @@
 </div>
 
 <header class="site-header sticky-top">
-    <nav class="navbar navbar-expand-xl navbar-light" aria-label="Navigasi utama">
+    <nav class="navbar navbar-expand-xl" aria-label="Navigasi utama">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                <img src="{{ $logo }}" alt="Logo {{ $siteName }}" width="44" height="44">
+                <img src="{{ $logo }}" alt="Logo {{ $siteName }}" width="60" height="60">
                 <span class="brand-text">
-                    <span class="brand-name">{{ $siteName }}</span>
-                    <span class="brand-tagline d-none d-sm-block">{{ $tagline }}</span>
+                    <span class="brand-name">PUSLATDIKSARMIL KODIKLATAL</span>
+                    <span class="brand-tagline d-none d-sm-block">SEMANGAT, BERANI DAN SETIA</span>
                 </span>
             </a>
             <div class="d-flex align-items-center gap-2 order-xl-last ms-auto ms-xl-3">
                 <button class="btn btn-icon" type="button" data-bs-toggle="modal" data-bs-target="#searchModal" aria-label="Cari">
                     <i class="bi bi-search"></i>
                 </button>
-                <a href="tel:110" class="btn btn-emergency btn-110" aria-label="Telepon darurat 110">
-                    <i class="bi bi-telephone-fill"></i><span>110</span>
+                <a href="{{ route('admin.reports.index') }}" class="btn naval-portal" aria-label="Masuk portal satuan">
+                    <i class="bi bi-person-badge" aria-hidden="true"></i><span>Portal Satuan</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu">
                     <span class="navbar-toggler-icon"></span>
@@ -140,7 +142,7 @@
 </main>
 
 <footer class="site-footer">
-    <div class="tenun" aria-hidden="true"></div>
+    <div class="naval-footer-motto"><div class="container"><span>TNI ANGKATAN LAUT</span><strong>Krida Wira Satya.</strong><span>Disiplin · Kehormatan · Pengabdian</span></div></div>
     <div class="container footer-main">
         <div class="row g-4">
             <div class="col-lg-4">
@@ -151,23 +153,22 @@
                         <div class="small" style="color:var(--brass-light)">{{ $tagline }}</div>
                     </div>
                 </div>
-                <p class="small mb-3">{{ setting('site_motto', 'Diberkati untuk memberkati') }}</p>
-                <div class="footer-community-mark mb-3"><img src="{{ asset('img/logo-polisi-bersama-masyarakat.jpg') }}" alt="Polisi Bersama Masyarakat — Melindungi, Mengayomi dan Melayani" width="781" height="442" loading="lazy" decoding="async"></div>
+                <p class="small mb-3">Disiplin dalam latihan. Tangguh dalam pengabdian.</p>
+                <p class="small mb-3">Informasi kegiatan satuan TNI Angkatan Laut dan dokumentasi untuk masyarakat.</p>
                 @if (setting('alamat'))<p class="small mb-2"><i class="bi bi-geo-alt me-2"></i>{{ setting('alamat') }}</p>@endif
                 @if (setting('jam_pelayanan'))<p class="small mb-0" style="white-space:pre-line"><i class="bi bi-clock me-2"></i>{{ setting('jam_pelayanan') }}</p>@endif
             </div>
             <div class="col-6 col-lg-2">
-                <h2 class="footer-title">Profil</h2>
+                <h2 class="footer-title">Kesatuan</h2>
                 <ul class="footer-links">
-                    <li><a href="{{ route('site.profile') }}">Profil Polres</a></li>
-                    <li><a href="{{ route('site.leaders') }}">Profil Pimpinan</a></li>
+                    <li><a href="{{ route('site.about') }}">Tentang Puslatdiksarmil Kodiklatal</a></li>
+                    <li><a href="{{ route('site.reports.index') }}">Pelaporan Kegiatan Satuan</a></li>
                     <li><a href="{{ route('site.structure') }}">Struktur Organisasi</a></li>
                     <li><a href="{{ route('site.units.index') }}">Satuan Kerja</a></li>
-                    <li><a href="{{ route('site.polsek') }}">Direktori Polsek</a></li>
                 </ul>
             </div>
             <div class="col-6 col-lg-2">
-                <h2 class="footer-title">Layanan</h2>
+                <h2 class="footer-title">Informasi Publik</h2>
                 <ul class="footer-links">
                     <li><a href="{{ route('site.services.index') }}">Informasi Layanan</a></li>
                     <li><a href="{{ route('site.complaints') }}">Pengaduan dan Bantuan</a></li>
@@ -177,11 +178,9 @@
                 </ul>
             </div>
             <div class="col-lg-4">
-                <h2 class="footer-title">Keadaan Darurat</h2>
-                <a href="tel:110" class="footer-110">
-                    <i class="bi bi-telephone-fill"></i>
-                    <span><strong>110</strong><small>Layanan darurat 24 jam, bebas pulsa</small></span>
-                </a>
+                <h2 class="footer-title">Dokumentasi Satuan</h2>
+                <p class="small">Ikuti kegiatan latihan, pembinaan, dan pengabdian melalui dokumentasi yang telah dipublikasikan.</p>
+                <div class="d-flex flex-wrap gap-3"><a href="{{ route('site.gallery.photos') }}">Galeri foto</a><a href="{{ route('site.gallery.videos') }}">Galeri video</a></div>
                 <ul class="footer-links mt-3">
                     @if (setting('telepon'))<li><a href="{{ tel_link(setting('telepon')) }}"><i class="bi bi-telephone me-2"></i>{{ setting('telepon') }}</a></li>@endif
                     @if (setting('email'))<li><a href="mailto:{{ setting('email') }}"><i class="bi bi-envelope me-2"></i>{{ setting('email') }}</a></li>@endif
@@ -213,7 +212,7 @@
                 </div>
                 <form action="{{ route('site.search') }}" method="GET" role="search">
                     <div class="input-group input-group-lg">
-                        <input type="search" name="q" class="form-control" placeholder="Contoh: SKCK, SIM, lalu lintas" aria-label="Kata kunci" minlength="2" required>
+                        <input type="search" name="q" class="form-control" placeholder="Cari berita, kegiatan, atau informasi" aria-label="Kata kunci" minlength="2" required>
                         <button class="btn btn-navy" type="submit"><i class="bi bi-search"></i><span class="visually-hidden">Cari</span></button>
                     </div>
                 </form>

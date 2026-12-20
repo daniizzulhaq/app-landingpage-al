@@ -15,10 +15,11 @@ class SiteContentSeeder extends Seeder
     public function run(): void
     {
         $settings = [
-            'site_name' => 'Polres TTS',
-            'site_tagline' => 'Kepolisian Resor Timor Tengah Selatan',
-            'site_motto' => 'Diberkati untuk memberkati',
-            'meta_description' => 'Situs resmi Kepolisian Resor Timor Tengah Selatan: informasi layanan, berita, kegiatan, dan informasi publik.',
+            'site_name' => 'PUSLATDIKSARMIL KODIKLATAL',
+            'site_tagline' => 'Pusat Pelatihan dan Pendidikan Dasar Militer Kodiklatal',
+            'site_motto' => 'Krida Wira Satya',
+            'meta_description' => 'Portal Puslatdiksarmil TNI Angkatan Laut: informasi satuan, pelaporan kegiatan, galeri foto, dan video untuk publik.',
+            'logo' => 'img/logo-puslatdiksarmil.png',
             'alamat' => 'Alamat kantor '.self::P,
             'telepon' => null,
             'whatsapp' => null,
@@ -34,15 +35,15 @@ class SiteContentSeeder extends Seeder
         foreach (Page::KEYS as $key => $judul) {
             Page::firstOrCreate(['key' => $key], [
                 'judul' => $judul,
-                'isi' => '<p>'.$judul.' Polres Timor Tengah Selatan '.self::P.'.</p>',
+                'isi' => config('naval.pages.'.$key.'.isi'),
             ]);
         }
 
         if (! ComplaintChannel::exists()) {
             ComplaintChannel::create([
-                'nama' => 'Call Center Polri 110',
-                'deskripsi' => 'Layanan darurat kepolisian 24 jam, bebas pulsa.',
-                'url' => 'tel:110',
+                'nama' => 'Kontak Puslatdiksarmil',
+                'deskripsi' => 'Pertanyaan dan masukan melalui kontak resmi satuan.',
+                'url' => '/kontak',
                 'ikon' => 'bi-telephone',
                 'urutan' => 1,
             ]);
@@ -63,13 +64,7 @@ class SiteContentSeeder extends Seeder
         }
 
         if (! Faq::exists()) {
-            $faqs = [
-                ['Berapa nomor darurat kepolisian?', '<p>Hubungi <strong>110</strong> untuk keadaan darurat. Layanan ini tersedia 24 jam dan bebas pulsa.</p>'],
-                ['Di mana saya bisa melihat persyaratan layanan seperti SIM dan SKCK?', '<p>Persyaratan, prosedur, jadwal, dan lokasi setiap layanan tersedia di menu <strong>Layanan &gt; Informasi Layanan</strong>.</p>'],
-                ['Bagaimana cara mengajukan permohonan informasi publik?', '<p>Isi form permohonan di halaman <strong>Informasi Publik &gt; PPID</strong>. Petugas akan menindaklanjuti melalui kontak yang Anda cantumkan.</p>'],
-                ['Bagaimana cara menyampaikan pengaduan?', '<p>Gunakan kanal pengaduan resmi yang tercantum di halaman <strong>Layanan &gt; Pengaduan dan Bantuan</strong>.</p>'],
-                ['Di mana lokasi Polsek terdekat?', '<p>Lihat halaman <strong>Profil &gt; Direktori Polsek</strong> untuk alamat, kontak, dan petunjuk arah setiap Polsek.</p>'],
-            ];
+            $faqs = config('naval.faqs');
             foreach ($faqs as $i => [$q, $a]) {
                 Faq::create(['pertanyaan' => $q, 'jawaban' => $a, 'urutan' => $i + 1]);
             }

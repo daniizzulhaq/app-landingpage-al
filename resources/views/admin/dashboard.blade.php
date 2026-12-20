@@ -37,7 +37,7 @@
                     @forelse ($pendingPosts as $p)
                         <li class="list-group-item">
                             <a href="{{ route('admin.posts.show', [$p->type, $p]) }}" class="text-decoration-none fw-semibold">{{ Str::limit($p->judul, 70) }}</a>
-                            <div class="small text-muted">{{ $p->label() }} · {{ $p->unit?->name ?? 'Polres' }} · {{ $p->updated_at->diffForHumans() }}</div>
+                            <div class="small text-muted">{{ $p->label() }} · {{ $p->unit?->name ?? 'Puslatdiksarmil' }} · {{ $p->updated_at->diffForHumans() }}</div>
                         </li>
                     @empty
                         <li class="list-group-item text-muted small py-4 text-center">Tidak ada konten yang menunggu persetujuan.</li>

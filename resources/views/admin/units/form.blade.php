@@ -37,7 +37,7 @@
                         <x-admin.textarea name="alamat" label="Alamat" :value="$unit->alamat" rows="2" />
                         <x-admin.input name="telepon" label="Telepon" :value="$unit->telepon" />
                         <x-admin.input type="email" name="email" label="Email" :value="$unit->email" />
-                        <x-admin.textarea name="wilayah_pelayanan" label="Wilayah pelayanan" :value="$unit->wilayah_pelayanan" rows="2" help="Contoh: daftar kecamatan/desa (untuk Polsek)." />
+                        <x-admin.textarea name="wilayah_pelayanan" label="Lingkup tugas / pendidikan" :value="$unit->wilayah_pelayanan" rows="2" help="Contoh: pendidikan perwira, bintara, atau tamtama." />
                         <x-admin.input type="url" name="maps_url" label="Tautan Google Maps" :value="$unit->maps_url" help="Tempel tautan dari tombol Bagikan di Google Maps." />
                     </div>
                 </div>

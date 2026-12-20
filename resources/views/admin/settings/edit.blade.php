@@ -13,17 +13,17 @@
                         <div class="card-header">{{ $group }}</div>
                         <div class="card-body">
                             @foreach ($fields as $key => $f)
-                                @php $val = $values[$key] ?? null; @endphp
+                                @php $val = $values[$key] ?? config('homepage.'.$key); @endphp
                                 @switch($f['type'])
                                     @case('image')
-                                        <x-admin.image :name="$key" :label="$f['label']" :current="$val" />
+                                        <x-admin.image :name="$key" :label="$f['label']" :current="$val" :placeholder="config('homepage.'.$key, 'img/placeholder.svg')" :removable="$val !== config('homepage.'.$key)" :help="'Format JPG, PNG, atau WebP. Maks 5 MB. '.($f['help'] ?? '')" />
                                         @break
                                     @case('boolean')
                                         <x-admin.checkbox :name="$key" :label="$f['label']" :checked="$val === '1'"
                                                           help="Jika dimatikan, konten Admin Unit langsung tayang tanpa persetujuan." />
                                         @break
                                     @case('textarea')
-                                        <x-admin.textarea :name="$key" :label="$f['label']" :value="$val" rows="3" :help="$f['help'] ?? null" />
+                                        <x-admin.textarea :name="$key" :label="$f['label']" :value="$val" :rows="$f['rows'] ?? 3" :help="$f['help'] ?? null" />
                                         @break
                                     @case('editor')
                                         <x-admin.editor :name="$key" :label="$f['label']" :value="$val" height="180" />

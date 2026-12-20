@@ -16,8 +16,8 @@
             <div class="col-lg-4">
                 <div class="card"><div class="card-body">
                     <x-admin.image name="gambar" label="Gambar pendukung (opsional)" :current="$page->gambar" />
-                    @if ($page->key === 'sambutan_kapolres')
-                        <div class="small text-muted">Foto Kapolres diambil dari menu <b>Pejabat</b> (level Kapolres).</div>
+                    @if ($page->key === 'sambutan_komandan')
+                        <div class="small text-muted">Foto Komandan diambil dari menu <b>Pejabat</b> (level Komandan).</div>
                     @endif
                 </div></div>
             </div>

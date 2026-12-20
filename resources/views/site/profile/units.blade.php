@@ -1,14 +1,15 @@
 @extends('layouts.public')
 @section('title', 'Satuan Kerja')
-@section('description', 'Daftar bagian, satuan, dan seksi di lingkungan '.setting('site_tagline', 'Kepolisian Resor Timor Tengah Selatan').'.')
+@section('description', 'Daftar departemen, sekolah, dan staf di lingkungan '.setting('site_tagline', 'Puslatdiksarmil TNI Angkatan Laut').'.')
 
 @section('content')
     <x-site.page-hero title="Satuan Kerja" :crumbs="['Profil' => null, 'Satuan Kerja' => null]"
-                      subtitle="Bagian, satuan, dan seksi beserta tugas dan layanannya." />
+                      subtitle="Departemen, sekolah, dan staf beserta tugas dan layanannya." />
     <section class="section">
         <div class="container">
-            @php $labels = ['bag' => 'Bagian', 'sat' => 'Satuan', 'sie' => 'Seksi']; @endphp
+            @php $labels = App\Models\Unit::TYPES; @endphp
             @foreach ($groups as $type => $units)
+                @continue($units->isEmpty())
                 <div class="mb-5">
                     <x-site.section-head :title="$labels[$type]" />
                     @if ($units->isEmpty())
@@ -29,8 +30,8 @@
             @endforeach
             <div class="info-box d-flex flex-wrap align-items-center gap-3">
                 <i class="bi bi-geo-alt fs-3 text-warning"></i>
-                <div class="flex-grow-1"><div class="fw-bold text-navy">Mencari Polsek terdekat?</div><div class="small text-muted">Lihat alamat, kontak, dan wilayah pelayanan setiap Polsek.</div></div>
-                <a href="{{ route('site.polsek') }}" class="btn btn-navy">Direktori Polsek</a>
+                <div class="flex-grow-1"><div class="fw-bold text-navy">Mengenal sekolah pendidikan</div><div class="small text-muted">Lihat profil dan informasi sekolah pendidikan Puslatdiksarmil.</div></div>
+                <a href="{{ route('site.schools') }}" class="btn btn-navy">Sekolah Pendidikan</a>
             </div>
         </div>
     </section>

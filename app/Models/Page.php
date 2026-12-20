@@ -7,11 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Page extends Model
 {
     public const KEYS = [
+        'tentang_puslatdiksarmil' => 'Tentang Puslatdiksarmil Kodiklatal',
         'sejarah' => 'Sejarah',
         'visi_misi' => 'Visi dan Misi',
         'tugas_fungsi' => 'Tugas dan Fungsi',
-        'wilayah_hukum' => 'Wilayah Hukum',
-        'sambutan_kapolres' => 'Sambutan Kapolres',
+        'lingkup_pendidikan' => 'Lingkup Pendidikan',
     ];
 
     protected $fillable = ['key', 'judul', 'isi', 'gambar'];
@@ -21,22 +21,27 @@ class Page extends Model
         return static::where('key', $key)->first();
     }
 
-    public static function sambutanKapolresForDisplay(): self
+    public static function sambutanKomandanForDisplay(): self
     {
-        return (static::byKey('sambutan_kapolres')
-            ?? new static(['key' => 'sambutan_kapolres']))->forDisplay();
+        $paragraphs = preg_split('/\R\s*\R/u', setting('welcome_text', config('homepage.welcome_text')));
+
+        return new static([
+            'key' => 'sambutan_komandan',
+            'judul' => setting('welcome_title', config('homepage.welcome_title')),
+            'isi' => collect($paragraphs)->map(fn ($text) => '<p>'.nl2br(e($text)).'</p>')->implode(''),
+        ]);
     }
 
     public function forDisplay(): self
     {
         $page = clone $this;
 
-        if ($page->key === 'sambutan_kapolres' && (
+        if ($page->key === 'sambutan_komandan' && (
             ! trim((string) $page->isi)
             || str_contains($page->isi, '(diisi admin)')
             || str_contains($page->isi, 'teks ini adalah contoh untuk demo')
         )) {
-            $page->fill(['judul' => 'Sambutan Kapolres', 'isi' => config('kapolres.sambutan')]);
+            $page->fill(static::sambutanKomandanForDisplay()->getAttributes());
         }
 
         return $page;

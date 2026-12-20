@@ -2,7 +2,8 @@
 @section('title', 'Halaman Statis')
 
 @section('content')
-    <x-admin.page-header title="Halaman Statis" subtitle="Isi halaman Profil Polres dan sambutan Kapolres." />
+    <x-admin.page-header title="Halaman Statis" subtitle="Isi profil, arah pendidikan, dan tugas Puslatdiksarmil." />
+    <p class="text-muted">Foto dan sambutan Komandan dapat diubah melalui <a href="{{ route('admin.settings.edit') }}">Pengaturan Situs</a>.</p>
     <div class="card">
         <div class="table-responsive">
             <table class="table table-hover mb-0">

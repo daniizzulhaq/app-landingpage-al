@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', 'FAQ')
-@section('description', 'Pertanyaan yang sering diajukan seputar layanan '.setting('site_name', 'Polres TTS').'.')
+@section('description', 'Pertanyaan yang sering diajukan seputar layanan '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').'.')
 
 @if ($faqs->isNotEmpty())
     @push('meta')

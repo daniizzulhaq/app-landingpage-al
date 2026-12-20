@@ -23,7 +23,7 @@
             <x-admin.input name="lokasi" label="Lokasi" :value="$agenda->lokasi" />
             <x-admin.textarea name="deskripsi" label="Deskripsi" :value="$agenda->deskripsi" rows="4" />
             @if ($super)
-                <x-admin.select name="unit_id" label="Unit" :options="$units" :value="$agenda->unit_id" placeholder="— Polres (umum) —" />
+                <x-admin.select name="unit_id" label="Unit" :options="$units" :value="$agenda->unit_id" placeholder="— Puslatdiksarmil (umum) —" />
             @else
                 <div class="mb-3"><label class="form-label">Unit</label>
                     <select class="form-select" disabled aria-label="Unit"><option>{{ auth()->user()->unit?->name }}</option></select>

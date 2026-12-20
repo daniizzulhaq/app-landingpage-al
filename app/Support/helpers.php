@@ -31,13 +31,13 @@ if (! function_exists('site_logo_url')) {
     function site_logo_url(): string
     {
         $path = setting('logo');
-        $bundledLogos = ['settings/logo-polres-tts.png', 'settings/logo-polda-ntt.png'];
+        $bundledLogos = ['settings/logo-polres-tts.png', 'settings/logo-polda-ntt.png', 'img/logo-puslatdiksarmil.png'];
 
         if ($path && ! in_array($path, $bundledLogos, true) && Storage::disk('public')->exists($path)) {
             return media_url($path);
         }
 
-        $asset = 'img/logo-polda-ntt.png';
+        $asset = 'img/logo-puslatdiksarmil.png';
         $version = substr(hash_file('sha256', public_path($asset)), 0, 12);
 
         return asset($asset).'?v='.$version;

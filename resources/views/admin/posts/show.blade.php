@@ -14,7 +14,7 @@
             <div class="card"><div class="card-body p-md-4">
                 <h2 class="h4">{{ $post->judul }}</h2>
                 <div class="text-muted small mb-3">
-                    {{ $post->unit?->name ?? 'Polres TTS' }} · {{ $post->author?->name }} · {{ tgl($post->displayDate(), 'D MMMM YYYY HH:mm') }}
+                    {{ $post->unit?->name ?? 'Puslatdiksarmil' }} · {{ $post->author?->name }} · {{ tgl($post->displayDate(), 'D MMMM YYYY HH:mm') }}
                 </div>
                 @if ($post->thumbnail)
                     <img src="{{ media_url($post->thumbnail) }}" class="img-fluid rounded mb-3" alt="">

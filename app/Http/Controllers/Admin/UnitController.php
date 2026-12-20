@@ -34,7 +34,7 @@ class UnitController extends Controller
     {
         $this->authorize('create', Unit::class);
 
-        return view('admin.units.form', ['unit' => new Unit(['type' => 'sat'])]);
+        return view('admin.units.form', ['unit' => new Unit(['type' => 'sekolah'])]);
     }
 
     public function store(UnitRequest $request)

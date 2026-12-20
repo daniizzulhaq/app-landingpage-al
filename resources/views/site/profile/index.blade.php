@@ -1,10 +1,10 @@
 @extends('layouts.public')
-@section('title', 'Profil Polres')
-@section('description', 'Sejarah, visi dan misi, tugas dan fungsi, serta wilayah hukum '.setting('site_tagline', 'Kepolisian Resor Timor Tengah Selatan').'.')
+@section('title', 'Profil Puslatdiksarmil')
+@section('description', 'Sejarah, visi dan misi, tugas dan fungsi, serta lingkup pendidikan '.setting('site_tagline', 'Puslatdiksarmil TNI Angkatan Laut').'.')
 
 @section('content')
-    <x-site.page-hero title="Profil Polres" :crumbs="['Profil' => null, 'Profil Polres' => null]"
-                      subtitle="Mengenal lebih dekat {{ setting('site_tagline', 'Kepolisian Resor Timor Tengah Selatan') }}." />
+    <x-site.page-hero title="Profil Puslatdiksarmil" :crumbs="['Profil' => null, 'Profil Puslatdiksarmil' => null]"
+                      subtitle="Mengenal lebih dekat {{ setting('site_tagline', 'Puslatdiksarmil TNI Angkatan Laut') }}." />
     <section class="section">
         <div class="container">
             <div class="row g-5">

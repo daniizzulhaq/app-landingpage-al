@@ -8,7 +8,9 @@
         $ld[] = ['@type' => 'ListItem', 'position' => $pos++, 'name' => $label, 'item' => $url ?: url()->current()];
     }
     $group = match (true) {
-        request()->routeIs('site.profile', 'site.leaders', 'site.structure', 'site.units.*', 'site.polsek') => 'profil',
+        request()->routeIs('site.about') => 'tentang',
+        request()->routeIs('site.reports.*') => 'laporan',
+        request()->routeIs('site.profile', 'site.leaders', 'site.structure', 'site.units.*', 'site.schools') => 'profil',
         request()->routeIs('site.services.*', 'site.complaints', 'site.faq') => 'layanan',
         request()->routeIs('site.posts.*', 'site.agenda') => 'publikasi',
         request()->routeIs('site.gallery.*') => 'galeri',
@@ -16,21 +18,30 @@
         default => 'pencarian',
     };
     $identity = [
-        'profil' => ['TENTANG POLRES TTS', 'bi-shield-check', 'Mengenal lebih dekat pengabdian, organisasi, dan pelayanan kami untuk masyarakat.'],
-        'layanan' => ['PELAYANAN MASYARAKAT', 'bi-person-vcard', 'Informasi yang jelas untuk mengurus kebutuhan layanan kepolisian Anda.'],
-        'publikasi' => ['INFORMASI & PUBLIKASI', 'bi-newspaper', 'Kabar, kegiatan, dan informasi terkini dari Polres Timor Tengah Selatan.'],
+        'tentang' => ['TNI ANGKATAN LAUT', 'bi-compass', 'Mengenal kegiatan satuan dan keterbukaan informasi publik.'],
+        'laporan' => ['KETERBUKAAN INFORMASI PUBLIK', 'bi-clipboard-data', 'Laporan kegiatan satuan dalam dokumentasi foto dan video yang dapat diakses masyarakat.'],
+        'profil' => ['MENGENAL KESATUAN', 'bi-compass', 'Mengenal lebih dekat organisasi dan pengabdian Puslatdiksarmil.'],
+        'layanan' => ['LAYANAN & INFORMASI', 'bi-person-vcard', 'Akses informasi layanan dan kanal komunikasi yang tersedia.'],
+        'publikasi' => ['INFORMASI & PUBLIKASI', 'bi-newspaper', 'Kabar, kegiatan, dan informasi terkini dari satuan.'],
         'galeri' => ['CERITA DALAM LENSA', 'bi-camera', 'Dokumentasi kebersamaan, pelayanan, dan pengabdian di tengah masyarakat.'],
-        'informasi' => ['TERBUKA & TERHUBUNG', 'bi-building-check', 'Akses informasi publik dan terhubung dengan layanan Polres TTS.'],
+        'informasi' => ['TERBUKA & TERHUBUNG', 'bi-building-check', 'Akses informasi publik dan terhubung dengan Puslatdiksarmil.'],
         'pencarian' => ['PUSAT INFORMASI', 'bi-search', 'Temukan berita, layanan, dan dokumen yang Anda butuhkan dalam satu tempat.'],
     ][$group];
-    $isPolsek = request()->routeIs('site.polsek') || array_key_exists('Direktori Polsek', $crumbs);
+    $isSekolah = request()->routeIs('site.schools') || array_key_exists('Sekolah Pendidikan', $crumbs);
     $sectionLinks = [
+        'tentang' => [
+            ['Tentang Puslatdiksarmil Kodiklatal', route('site.about'), true],
+            ['Pelaporan Kegiatan', route('site.reports.index'), false],
+        ],
+        'laporan' => [
+            ['Laporan Kegiatan', route('site.reports.index'), true],
+            ['Galeri Foto', route('site.gallery.photos'), false],
+            ['Galeri Video', route('site.gallery.videos'), false],
+        ],
         'profil' => [
-            ['Profil Polres', route('site.profile'), request()->routeIs('site.profile')],
-            ['Pimpinan', route('site.leaders'), request()->routeIs('site.leaders')],
+            ['Tentang Puslatdiksarmil', route('site.about'), request()->routeIs('site.about')],
             ['Struktur Organisasi', route('site.structure'), request()->routeIs('site.structure')],
-            ['Satuan Kerja', route('site.units.index'), request()->routeIs('site.units.*') && ! $isPolsek],
-            ['Direktori Polsek', route('site.polsek'), $isPolsek],
+            ['Satuan Kerja', route('site.units.index'), request()->routeIs('site.units.*') && ! $isSekolah],
         ],
         'layanan' => [
             ['Informasi Layanan', route('site.services.index'), request()->routeIs('site.services.*')],
@@ -42,7 +53,7 @@
             ['Kegiatan', route('site.posts.index', 'kegiatan'), request()->route('type') === 'kegiatan'],
             ['Agenda', route('site.agenda'), request()->routeIs('site.agenda')],
             ['Pengumuman', route('site.posts.index', 'pengumuman'), request()->route('type') === 'pengumuman'],
-            ['Edukasi Kamtibmas', route('site.posts.index', 'edukasi'), request()->route('type') === 'edukasi'],
+            ['Edukasi & Pembinaan', route('site.posts.index', 'edukasi'), request()->route('type') === 'edukasi'],
         ],
         'galeri' => [
             ['Galeri Foto', route('site.gallery.photos'), request()->routeIs('site.gallery.photos', 'site.gallery.album')],
@@ -75,14 +86,13 @@
         <div class="page-hero-layout">
             <div class="page-hero-copy">
                 <span class="eyebrow"><span></span>{{ $identity[0] }}</span>
-                <{{ $headingTag }} class="page-hero-title">{{ $title }}<span class="heading-dot">.</span></{{ $headingTag }}>
+                <{{ $headingTag }} class="page-hero-title">{{ $title }}</{{ $headingTag }}>
                 <p class="page-hero-description">{{ $subtitle ?: $identity[2] }}</p>
                 {{ $slot }}
             </div>
             <div class="page-hero-mark" aria-hidden="true">
-                <span class="page-mark-orbit"></span>
-                <i class="bi {{ $identity[1] }}"></i>
-                <span class="page-mark-caption">POLRES TTS</span>
+                <img src="{{ site_logo_url() }}" alt="" width="116" height="116">
+                <span class="page-mark-caption">TNI ANGKATAN LAUT</span>
             </div>
         </div>
     </div>

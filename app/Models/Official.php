@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Official extends Model
 {
     public const LEVELS = [
-        'kapolres' => 'Kapolres',
-        'wakapolres' => 'Wakapolres',
+        'komandan' => 'Komandan',
+        'wadan' => 'Wakil Komandan',
         'pejabat' => 'Pejabat Utama / Kepala Unit',
     ];
 
@@ -22,28 +22,32 @@ class Official extends Model
 
     public function namaLengkap(): string
     {
+        if (str_contains((string) $this->nama, '(diisi admin)')) {
+            return '';
+        }
+
         return trim(($this->pangkat ? $this->pangkat.' ' : '').$this->nama);
     }
 
-    public static function kapolresForDisplay(): self
+    public static function komandanForDisplay(): self
     {
-        return (static::where('level', 'kapolres')->orderBy('urutan')->first()
-            ?? new static(['level' => 'kapolres']))->forDisplay();
+        return (static::where('level', 'komandan')->orderBy('urutan')->first()
+            ?? new static(['level' => 'komandan']))->forDisplay();
     }
 
     public function forDisplay(): self
     {
         $official = clone $this;
 
-        if ($official->level === 'kapolres' && (
+        if ($official->level === 'komandan' && (
             ! trim((string) $official->nama)
             || str_contains($official->nama, '(diisi admin)')
-            || str_starts_with($official->nama, 'Contoh Nama Kapolres')
+            || str_starts_with($official->nama, 'Contoh Nama Komandan')
         )) {
             $official->fill([
-                'nama' => config('kapolres.nama'),
-                'pangkat' => config('kapolres.pangkat'),
-                'jabatan' => config('kapolres.jabatan'),
+                'nama' => setting('commander_name', config('homepage.commander_name')),
+                'pangkat' => setting('commander_rank', config('homepage.commander_rank')),
+                'jabatan' => setting('commander_position', config('homepage.commander_position')),
                 'tugas' => null,
             ]);
         }
@@ -53,6 +57,6 @@ class Official extends Model
 
     public function fotoUrl(): string
     {
-        return media_url($this->foto, $this->level === 'kapolres' ? config('kapolres.foto') : 'img/avatar.svg');
+        return media_url($this->foto, $this->level === 'komandan' ? config('homepage.commander_photo') : 'img/avatar.svg');
     }
 }

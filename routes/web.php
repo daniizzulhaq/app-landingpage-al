@@ -15,13 +15,21 @@ Route::get('sitemap.xml', [Site\SitemapController::class, 'sitemap'])->name('sit
 Route::get('robots.txt', [Site\SitemapController::class, 'robots'])->name('robots');
 
 Route::name('site.')->group(function () {
+    Route::get('tentang-puslatdiksarmil-kodiklatal', function () {
+        return view('site.about', ['page' => \App\Models\Page::byKey('tentang_puslatdiksarmil')]);
+    })->name('about');
+    Route::get('pelaporan-kegiatan', [Site\ActivityReportController::class, 'index'])->name('reports.index');
+    Route::get('pelaporan-kegiatan/{slug}', [Site\ActivityReportController::class, 'show'])->name('reports.show');
+    Route::redirect('zona-integritas', '/pelaporan-kegiatan', 301);
+    Route::redirect('tentang-tni-angkatan-laut', '/tentang-puslatdiksarmil-kodiklatal', 301);
     // Profil
     Route::get('profil', [Site\ProfileController::class, 'profile'])->name('profile');
     Route::get('profil/pimpinan', [Site\ProfileController::class, 'leaders'])->name('leaders');
     Route::get('profil/struktur-organisasi', [Site\ProfileController::class, 'structure'])->name('structure');
     Route::get('satuan-kerja', [Site\ProfileController::class, 'units'])->name('units.index');
     Route::get('satuan-kerja/{unit:slug}', [Site\ProfileController::class, 'unit'])->name('units.show');
-    Route::get('polsek', [Site\ProfileController::class, 'polsek'])->name('polsek');
+    Route::get('sekolah-pendidikan', [Site\ProfileController::class, 'schools'])->name('schools');
+    Route::redirect('polsek', '/sekolah-pendidikan', 301);
 
     // Layanan
     Route::get('layanan', [Site\ServiceController::class, 'index'])->name('services.index');

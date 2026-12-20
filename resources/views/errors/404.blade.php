@@ -5,7 +5,7 @@
 @section('content')
     <section class="section">
         <div class="container text-center" style="max-width:640px"><div class="detail-panel">
-            <span class="eyebrow mb-3">POLRES TIMOR TENGAH SELATAN</span>
+            <span class="eyebrow mb-3">PUSLATDIKSARMIL KODIKLATAL</span>
             <div class="display-1 fw-bold mb-3" style="color:var(--brass)">404</div>
             <h1 class="h3">Halaman tidak ditemukan</h1>
             <p class="text-muted">Halaman yang Anda cari mungkin sudah dipindahkan atau tidak tersedia.</p>

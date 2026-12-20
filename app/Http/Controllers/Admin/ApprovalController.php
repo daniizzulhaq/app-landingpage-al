@@ -20,6 +20,7 @@ class ApprovalController extends Controller
     public function index()
     {
         return view('admin.approval.index', [
+            'reports' => \App\Models\ActivityReport::with(['unit', 'author'])->where('status', 'pending')->oldest('updated_at')->get(),
             'posts' => Post::with(['unit', 'author'])->where('status', 'pending')->orderBy('updated_at')->get(),
             'albums' => Album::with(['unit', 'author'])->withCount('photos')->where('status', 'pending')->orderBy('updated_at')->get(),
             'agendas' => Agenda::with(['unit', 'author'])->where('status', 'pending')->orderBy('updated_at')->get(),

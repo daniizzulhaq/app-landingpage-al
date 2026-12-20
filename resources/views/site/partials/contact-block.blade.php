@@ -26,7 +26,7 @@
     <div class="col-lg-7">
         <div class="map-frame">
             @if (setting('map_embed'))
-                <iframe src="{{ setting('map_embed') }}" title="Peta lokasi {{ setting('site_name', 'Polres TTS') }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <iframe src="{{ setting('map_embed') }}" title="Peta lokasi {{ setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL') }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
             @else
                 <div class="map-empty"><div><i class="bi bi-map fs-1 d-block mb-2"></i>Peta lokasi belum tersedia.<br><small>Silakan hubungi kami untuk informasi lokasi pelayanan.</small></div></div>
             @endif

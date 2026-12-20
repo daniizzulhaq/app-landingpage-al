@@ -1,0 +1,2826 @@
+/* Puslatdiksarmil: modern naval portal, shared across public pages. */
+.public-site {
+    --ink: #142d44;
+    --navy: #163953;
+    --navy-soft: #315d7e;
+    --brass: #c9a65a;
+    --brass-dark: #8e7136;
+    --brass-light: #e9d4a3;
+    --paper: #f5f8fb;
+    --muted: #7d8d9c;
+    --line: #e5ebf1;
+    --bs-primary-rgb: 30,72,105;
+    --bs-link-color: #315d7e;
+    --bs-link-hover-color: #987433;
+    background: #fff;
+    color: var(--ink);
+    font-size: 16px;
+    line-height:1.8
+}
+
+.public-site .container {
+    max-width: 1320px;
+    padding-inline:32px
+}
+
+.public-site h1,.public-site h2,.public-site h3 {
+    font-family: var(--sans);
+    letter-spacing: -.04em;
+    font-weight:750
+}
+
+.public-site a {
+    text-underline-offset:4px
+}
+
+.public-site .topbar {
+    background: #102b44;
+    padding: 9px 0;
+    font-size: 11px;
+    letter-spacing:.01em
+}
+
+.public-site .portal-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color:#dce7f0
+}
+
+.naval-flag {
+    width: 19px;
+    height: 12px;
+    display: inline-block;
+    flex-shrink: 0;
+    border-radius: 1px;
+    background:linear-gradient(#bd3539 50%,#fff 50%)
+}
+
+.fleet-top-motto {
+    color: #cbb27b;
+    font-size: 9px;
+    letter-spacing:.16em
+}
+
+.public-site .topbar .ms-auto {
+    padding-left: 0;
+    border:0
+}
+
+.public-site .site-header {
+    background: #fff;
+    border-bottom: 1px solid #e9eef3;
+    box-shadow:0 3px 20px #17334c05
+}
+
+.public-site .site-header .navbar {
+    min-height: 96px;
+    padding:16px 0
+}
+
+.public-site .navbar-brand {
+    gap: 12px!important;
+    margin-right:27px
+}
+
+.public-site .navbar-brand img {
+    width: 49px;
+    height: 55px;
+    object-fit:contain
+}
+
+.public-site .brand-name {
+    color: #16324b;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing:-.035em;
+    max-width: 230px;
+    white-space: normal;
+    line-height: 1.3;
+    font-size: 17px
+}
+
+.public-site .brand-tagline {
+    color: #927440;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    margin-top:7px
+}
+
+@media (max-width: 767.98px) {
+    .public-site .site-header .brand-name {
+        max-width: 150px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .public-site .site-header .brand-name {
+        max-width: 118px;
+        font-size: 11px;
+    }
+}
+
+.public-site .site-header .nav-link {
+    color: #66798b;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 12px 11px!important;
+    white-space:nowrap
+}
+
+.public-site .site-header .nav-link.active,.public-site .site-header .nav-link:hover {
+    color:#173e5c
+}
+
+.public-site .site-header .nav-link.active {
+    background: #f0f5f9;
+    border-radius:7px
+}
+
+.public-site .site-header .nav-link::after {
+    display:none
+}
+
+.public-site .nav-caret {
+    font-size: 8px;
+    margin-left:6px
+}
+
+.public-site .site-header .dropdown-menu {
+    --bs-dropdown-link-active-bg: #214b6b;
+    border: 1px solid #e3eaf1;
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow:0 14px 40px #15334e12
+}
+
+.public-site .site-header .dropdown-item {
+    font-size: 14px;
+    color: #5b7184;
+    border-radius: 6px;
+    padding:11px 14px
+}
+
+.public-site .site-header .dropdown-item.active {
+    color:#fff
+}
+
+.public-site .site-header .dropdown-item:hover {
+    background: #f1f5f9;
+    color:#284c67
+}
+
+.public-site .btn-icon {
+    width: 38px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    color: #325570;
+    background:#f2f6f9
+}
+
+.public-site .btn-icon:hover {
+    background:#e6eef5
+}
+
+.public-site .naval-portal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 15px;
+    border: 1px solid #173d5c;
+    border-radius: 7px;
+    color: #fff;
+    background: #173d5c;
+    font-size: 11px;
+    font-weight: 700;
+    white-space:nowrap
+}
+
+.public-site .naval-portal:hover {
+    color: #fff;
+    background: #2c5a79;
+    border-color:#2c5a79
+}
+
+.public-site .navbar-toggler {
+    border: 1px solid #e1e9f0;
+    border-radius: 7px;
+    width: 38px;
+    height: 40px;
+    padding:7px
+}
+
+.public-site .navbar-toggler-icon {
+    width: 20px;
+    height: 20px;
+    filter:none
+}
+
+
+/* Commander welcome. */
+.public-site .leader-photo img.commander-photo-original {
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+    object-position: center;
+    background: #f7f8fa;
+}
+
+.fleet-welcome {
+    background: linear-gradient(180deg, #fff, #f5f8fb);
+}
+
+.fleet-welcome-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 80px);
+}
+
+.fleet-commander {
+    margin: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #f7f8fa;
+    box-shadow: 0 16px 40px #142d440a;
+}
+
+.fleet-commander-photo {
+    padding: 16px 16px 0;
+}
+
+.fleet-commander-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+}
+
+.fleet-commander figcaption {
+    padding: 22px 20px;
+    text-align: center;
+    color: #fff;
+    background: var(--navy);
+    border-top: 3px solid var(--brass);
+}
+
+.fleet-commander figcaption strong,
+.fleet-commander figcaption span {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.fleet-commander figcaption span {
+    font-size: 14px;
+}
+
+.fleet-welcome-content {
+    padding-top: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.fleet-welcome-content .fleet-eyebrow {
+    font-size: 12px;
+}
+
+.fleet-welcome-content h2 {
+    margin: 12px 0 18px;
+    font-size: clamp(28px, 3vw, 40px);
+    color: var(--navy);
+    line-height: 1.25;
+}
+
+.fleet-welcome-rule {
+    display: block;
+    width: 56px;
+    height: 3px;
+    background: var(--brass);
+    margin-bottom: 26px;
+}
+
+.fleet-welcome-text p {
+    color: #53697b;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-line;
+    margin-bottom: 18px;
+}
+
+.fleet-welcome-signature {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 26px;
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    color: #53697b;
+}
+
+.fleet-welcome-signature strong {
+    font-size: 16px;
+    color: var(--navy);
+}
+
+@media (max-width: 767.98px) {
+    .fleet-welcome-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+    .fleet-commander {
+        width: 100%;
+        max-width: 340px;
+        justify-self: center;
+    }
+}
+
+/* Photographic hero. */
+.fleet-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 570px;
+    max-width: 1496px;
+    margin: 22px auto 0;
+    border-radius: 20px;
+    background: #142f48;
+    overflow:hidden
+}
+
+.fleet-hero-photo,.fleet-hero-shade {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height:100%
+}
+
+.fleet-hero-photo {
+    object-fit: cover;
+    object-position: center 61%;
+    z-index:-2
+}
+
+.fleet-hero-shade {
+    z-index: -1;
+    background:linear-gradient(90deg,#061a32ed,#09233bd9 30%,#0b25476b 57%,#0b254508 80%),linear-gradient(0deg,#03182b96,transparent 30%)
+}
+
+.fleet-hero-content {
+    position: relative;
+    padding: 84px 65px 105px;
+    max-width:820px
+}
+
+.fleet-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .15em;
+    line-height: 1.7;
+    color:#927139
+}
+
+.fleet-hero .fleet-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    color:#e8d5a3
+}
+
+.fleet-rule {
+    width: 26px;
+    height: 2px;
+    background: #dbba6f;
+    flex-shrink:0
+}
+
+.fleet-hero h1 {
+    color: #fff;
+    font-size: clamp(43px,4.4vw,65px);
+    line-height: 1.16;
+    font-weight: 750;
+    letter-spacing: -.05em;
+    margin:25px 0
+}
+
+.fleet-hero h1 span {
+    color:#e4c788
+}
+
+.fleet-hero-content>p {
+    max-width: 490px;
+    font-size: 15px;
+    line-height: 1.95;
+    color: #d0dbe6;
+    margin-bottom:30px
+}
+
+.fleet-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap:12px
+}
+
+.fleet-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 13px 22px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 750;
+    line-height: 1.5;
+    text-decoration: none;
+    transition:background .2s,border-color .2s,box-shadow .2s
+}
+
+.fleet-button.primary {
+    color: #182b3d;
+    background: #dfc17d;
+    border-color:#dfc17d
+}
+
+.fleet-button.primary:hover {
+    color: #12273b;
+    background: #eed5a0;
+    border-color: #eed5a0;
+    box-shadow:0 5px 16px #071a3120
+}
+
+.fleet-button.glass {
+    color: #fff;
+    background: #ffffff0a;
+    border-color: #e1eaf163;
+    backdrop-filter:blur(8px)
+}
+
+.fleet-button.glass:hover {
+    background: #ffffff1c;
+    border-color: #fff;
+    color:#fff
+}
+
+.fleet-button.outline {
+    border-color: #dce4eb;
+    background: #fff;
+    color:#294c69
+}
+
+.fleet-button.outline:hover {
+    border-color: #9fb4c7;
+    background:#f4f7fa
+}
+
+.fleet-button.navy {
+    color: #fff;
+    background:#183e5d
+}
+
+.fleet-button.navy:hover {
+    color: #fff;
+    background:#2b597a
+}
+
+.fleet-hero-signature {
+    position: absolute;
+    right: 42px;
+    bottom: 64px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #ffffff33;
+    background: #0d2c43a8;
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding:16px 23px 16px 17px
+}
+
+.fleet-hero-signature img {
+    width: 47px;
+    height: 49px;
+    object-fit:contain
+}
+
+.fleet-hero-signature span {
+    display: block;
+    color: #b9c9d7;
+    letter-spacing: .16em;
+    font-size:8px
+}
+
+.fleet-hero-signature strong {
+    color: #ead3a1;
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 5px;
+    letter-spacing:-.02em
+}
+
+.fleet-photo-credit:hover {
+    color:#fff
+}
+
+.fleet-access-wrap {
+    position: relative;
+    margin-top: -29px;
+    z-index:2
+}
+
+.fleet-access {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    border: 1px solid #e6ebf0;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px #15375709;
+    padding:9px 0
+}
+
+.fleet-access>a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    text-decoration: none;
+    padding: 19px 22px;
+    color: #193b57;
+    border-right: 1px solid #edf0f3;
+    transition:background .2s
+}
+
+.fleet-access>a:last-child {
+    border-right:0
+}
+
+.fleet-access>a:hover {
+    background:#f7f9fc
+}
+
+.fleet-access-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 43px;
+    height: 46px;
+    flex-shrink: 0;
+    color: #285573;
+    background: #eef3f8;
+    border-radius: 10px;
+    font-size:21px
+}
+
+.fleet-access>a:nth-child(2) .fleet-access-icon {
+    background: #f8f3e9;
+    color:#a48441
+}
+
+.fleet-access>a:nth-child(3) .fleet-access-icon {
+    background: #eef4f3;
+    color:#4c7c79
+}
+
+.fleet-access strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 750;
+    white-space:nowrap
+}
+
+.fleet-access small {
+    display: block;
+    color: #82909d;
+    font-size: 10px;
+    margin-top: 5px;
+    white-space:nowrap
+}
+
+.fleet-access>a>.bi {
+    font-size: 11px;
+    color: #9baab7;
+    margin-left:auto
+}
+
+.fleet-notice {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-top: 28px;
+    font-size:12px
+}
+
+.fleet-notice>span {
+    color: #92743b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .09em;
+    flex-shrink:0
+}
+
+.fleet-notice>span i {
+    margin-right:7px
+}
+
+.fleet-notice>a {
+    color: #637588;
+    text-decoration:none
+}
+
+.fleet-notice .fleet-notice-all {
+    margin-left: auto;
+    flex-shrink: 0;
+    color: #284e6d;
+    font-weight: 700;
+    font-size:11px
+}
+
+
+/* Editorial content. */
+.fleet-section {
+    padding:88px 0
+}
+
+.fleet-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    margin-bottom:32px
+}
+
+.fleet-section-heading h2 {
+    font-size: 34px;
+    line-height: 1.3;
+    letter-spacing: -.045em;
+    color: #16324c;
+    margin:10px 0 0
+}
+
+.fleet-section-heading p {
+    color: #7e8c99;
+    font-size: 14px;
+    line-height: 1.8;
+    margin:12px 0 0
+}
+
+.fleet-section-heading>.fleet-button {
+    flex-shrink: 0;
+    margin-bottom:3px
+}
+
+.fleet-text-link {
+    display: inline-block;
+    color: #1f4b6d;
+    font-size: 12px;
+    font-weight: 750;
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom:1px solid #c9ac6a
+}
+
+.fleet-text-link:hover {
+    color:#9c7733
+}
+
+.fleet-news {
+    padding-top:68px
+}
+
+.fleet-news-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap:38px
+}
+
+.fleet-news-feature {
+    background: #fff;
+    border: 1px solid #e6ecf1;
+    border-radius: 14px;
+    overflow:hidden
+}
+
+.fleet-news-cover {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.95;
+    background:#eef2f7
+}
+
+.fleet-news-cover>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:transform .4s
+}
+
+.fleet-news-cover:hover>img {
+    transform:scale(1.035)
+}
+
+.fleet-category {
+    position: absolute;
+    left: 22px;
+    bottom: 19px;
+    background: #fff;
+    color: #284b65;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-weight: 750;
+    font-size:10px
+}
+
+.fleet-feature-body {
+    padding:25px 27px
+}
+
+.fleet-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 11px;
+    line-height: 1.6;
+    color:#8a97a4
+}
+
+.fleet-feature-body h3 {
+    font-size: 24px;
+    line-height: 1.4;
+    margin:13px 0
+}
+
+.fleet-feature-body h3 a,.fleet-news-list h3 a {
+    color: #193850;
+    text-decoration:none
+}
+
+.fleet-feature-body h3 a:hover,.fleet-news-list h3 a:hover {
+    color:#996f29
+}
+
+.fleet-feature-body p {
+    color: #7a8a99;
+    font-size: 14px;
+    line-height: 1.85;
+    margin-bottom:18px
+}
+
+.fleet-news-list>article {
+    display: grid;
+    grid-template-columns: 120px minmax(0,1fr);
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom:1px solid #e7edf2
+}
+
+.fleet-news-list>article:first-child {
+    padding-top:0
+}
+
+.fleet-news-list-image {
+    display: block;
+    aspect-ratio: 1.13;
+    border-radius: 10px;
+    overflow: hidden;
+    background:#eef2f7
+}
+
+.fleet-news-list-image>img {
+    width: 100%;
+    height: 100%;
+    object-fit:cover
+}
+
+.fleet-news-list h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    margin:8px 0
+}
+
+.fleet-news-unit {
+    color: #9a8150;
+    font-size:10px
+}
+
+.fleet-news-list-footer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 22px;
+    color: #8d9aa7;
+    font-size:10px
+}
+
+.fleet-news-list-footer>i {
+    font-size:16px
+}
+
+.fleet-news-list-footer a {
+    color: #355b78;
+    font-weight: 750;
+    margin-left: auto;
+    text-decoration:none
+}
+
+.fleet-report-section {
+    background: #f5f8fb;
+    border-block:1px solid #eaf0f5
+}
+
+.fleet-report-welcome {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: #fff;
+    border: 1px solid #e1e9f0;
+    border-radius: 14px;
+    padding:34px
+}
+
+.fleet-report-symbol {
+    display: grid;
+    place-items: center;
+    width: 110px;
+    height: 130px;
+    flex-shrink: 0;
+    background: #ecf2f8;
+    color: #456d8a;
+    border-radius: 14px;
+    font-size:43px
+}
+
+.fleet-report-welcome>div:nth-child(2) {
+    max-width:590px
+}
+
+.fleet-report-welcome h3 {
+    font-size: 25px;
+    line-height: 1.4;
+    margin: 12px 0;
+    color:#193851
+}
+
+.fleet-report-welcome p {
+    color: #7a8b9c;
+    font-size: 13px;
+    line-height: 1.9;
+    margin:0
+}
+
+.fleet-report-welcome>a {
+    margin-left: auto;
+    flex-shrink:0
+}
+
+.fleet-topic-links {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    font-size:11px
+}
+
+.fleet-topic-links>span {
+    color: #8393a3;
+    margin-right:6px
+}
+
+.fleet-topic-links a {
+    background: #fff;
+    border: 1px solid #e2e9ef;
+    border-radius: 6px;
+    padding: 7px 13px;
+    text-decoration: none;
+    color:#5e788e
+}
+
+.fleet-topic-links a:hover {
+    color: #244963;
+    border-color:#a8bdce
+}
+
+.fleet-about-layout {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 84px;
+    align-items:center
+}
+
+.fleet-about-visual {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 440px;
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#edf3f8,#f9fbfd);
+    border: 1px solid #e6edf4;
+    overflow:hidden
+}
+
+.fleet-about-visual::before,.fleet-about-visual::after {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid #d6e3ef;
+    border-radius: 50%;
+    z-index:-1
+}
+
+.fleet-about-visual::before {
+    right: -170px;
+    top:-150px
+}
+
+.fleet-about-visual::after {
+    bottom: -190px;
+    left:-160px
+}
+
+.fleet-about-seal img {
+    width: 205px;
+    height: 210px;
+    object-fit: contain;
+    filter:drop-shadow(0 15px 16px #31476715)
+}
+
+.fleet-about-name {
+    text-align: center;
+    margin-top:24px
+}
+
+.fleet-about-name span {
+    display: block;
+    color: #7890a5;
+    font-size: 9px;
+    letter-spacing:.2em
+}
+
+.fleet-about-name strong {
+    display: block;
+    color: #2d4960;
+    font-size: 25px;
+    letter-spacing: -.03em;
+    font-weight: 650;
+    margin:9px 0
+}
+
+.fleet-about-name>span:last-child {
+    font-size:8px
+}
+
+.fleet-about-mark {
+    position: absolute;
+    bottom: -60px;
+    right: -8px;
+    font-size: 190px;
+    font-weight: 800;
+    color: #bfd0df22;
+    line-height: 1;
+    letter-spacing: -.1em;
+    z-index:-1
+}
+
+.fleet-about-copy h2 {
+    font-size: 35px;
+    line-height: 1.35;
+    margin: 17px 0 21px;
+    color:#183750
+}
+
+.fleet-about-copy h2 span {
+    color:#7c91a2
+}
+
+.fleet-about-copy>p {
+    color: #7a8b9b;
+    font-size: 14px;
+    line-height: 1.95;
+    margin-bottom:22px
+}
+
+.fleet-values {
+    display: grid;
+    gap: 13px;
+    margin-bottom:28px
+}
+
+.fleet-values>div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #465f74;
+    font-size:13px
+}
+
+.fleet-values i {
+    color: #a88844;
+    font-size:18px
+}
+
+.fleet-gallery {
+    background: #112c44;
+    position:relative
+}
+
+.fleet-gallery .fleet-eyebrow {
+    color:#d3b779
+}
+
+.fleet-gallery .fleet-section-heading h2 {
+    color:#fff
+}
+
+.fleet-gallery .fleet-section-heading p {
+    color:#91a6b9
+}
+
+.fleet-gallery-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-rows: repeat(2,190px);
+    gap:20px
+}
+
+.fleet-gallery-item {
+    position: relative;
+    display: block;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #29465f;
+    color:#fff
+}
+
+.fleet-gallery-item:first-child {
+    grid-row:span 2
+}
+
+.fleet-gallery-item::after {
+    position: absolute;
+    content: '';
+    inset: 0;
+    background: linear-gradient(transparent 25%,#071c32b3);
+    z-index:-1
+}
+
+.fleet-gallery-item>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition:transform .4s
+}
+
+.fleet-gallery-item:hover>img {
+    transform:scale(1.04)
+}
+
+.fleet-image-label {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    background: #ffffffed;
+    color: #39546b;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight:700
+}
+
+.fleet-image-label>i {
+    margin-right:5px
+}
+
+.fleet-gallery-item>div {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    bottom:24px
+}
+
+.fleet-gallery-item>div>span {
+    font-size: 10px;
+    color:#c5d1dc
+}
+
+.fleet-gallery-item h3 {
+    font-size: 21px;
+    line-height: 1.4;
+    color: #fff;
+    margin:8px 0 0
+}
+
+.fleet-gallery-item:first-child h3 {
+    font-size: 28px;
+    max-width:430px
+}
+
+.fleet-gallery-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 45px;
+    border: 1px solid #4b69804f;
+    border-radius: 12px;
+    color: #95a9bb;
+    font-size:14px
+}
+
+.fleet-gallery-empty>i {
+    font-size: 35px;
+    color:#c4aa74
+}
+
+.fleet-gallery-empty>p {
+    margin:20px 0 0
+}
+
+.fleet-videos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top:28px
+}
+
+.fleet-videos>article {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    background: #1d3b54;
+    border-radius:12px
+}
+
+.fleet-videos .video-thumb {
+    width: 145px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    aspect-ratio:16/10
+}
+
+.fleet-videos h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    color: #e0e9f1;
+    margin:9px 0 0
+}
+
+.fleet-information-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap:65px
+}
+
+.fleet-information-layout h2 {
+    font-size:29px
+}
+
+.fleet-information-layout .fleet-section-heading {
+    margin-bottom:22px
+}
+
+.fleet-agenda-item {
+    display: flex;
+    gap: 23px;
+    align-items: center;
+    border-top: 1px solid #e8eef3;
+    padding:22px 0
+}
+
+.fleet-date {
+    background: #f1f5f9;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    min-height: 69px;
+    flex-shrink: 0;
+    line-height:1.1
+}
+
+.fleet-date strong {
+    font-size: 25px;
+    font-weight: 750;
+    color:#2c506e
+}
+
+.fleet-date span {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #8c9cac;
+    margin-top:8px
+}
+
+.fleet-agenda-item h3 {
+    font-size: 16px;
+    line-height: 1.6;
+    margin:0 0 8px
+}
+
+.fleet-agenda-item p {
+    font-size: 12px;
+    color: #8a9aaa;
+    margin:0
+}
+
+.fleet-agenda-empty {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #f8fafc;
+    border: 1px dashed #dce6ee;
+    border-radius:12px
+}
+
+.fleet-agenda-empty i {
+    font-size: 28px;
+    color:#7b95aa
+}
+
+.fleet-agenda-empty p {
+    font-size: 13px;
+    color: #8395a5;
+    margin:0
+}
+
+.fleet-education {
+    background: #f5f8fb;
+    border: 1px solid #e8eef4;
+    border-radius: 16px;
+    padding:31px
+}
+
+.fleet-education h2 {
+    color: #1f405a;
+    margin:11px 0 16px
+}
+
+.fleet-education>p {
+    font-size: 13px;
+    color: #8394a4;
+    line-height:1.9
+}
+
+.fleet-education-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px 0;
+    border-bottom: 1px solid #dfe8f0;
+    color: #45627a;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.8;
+    text-decoration:none
+}
+
+.fleet-education-item i {
+    font-size: 18px;
+    color:#a98d53
+}
+
+.fleet-education>.fleet-text-link {
+    margin-top:22px
+}
+
+.fleet-highlights {
+    padding: 35px 0;
+    background: #f7f9fc;
+    border-top:1px solid #e7edf3
+}
+
+.fleet-highlights h2 {
+    font-size: 24px;
+    margin:10px 0
+}
+
+.fleet-highlights p {
+    font-size: 14px;
+    color:#8495a5
+}
+
+.fleet-highlights article+article {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top:1px solid #e3eaf1
+}
+
+.fleet-connect {
+    padding:0 0 65px
+}
+
+.fleet-connect-panel {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    background: #173b58;
+    border: 1px solid #244c69;
+    border-radius: 16px;
+    padding:38px
+}
+
+.fleet-connect-icon {
+    display: grid;
+    place-items: center;
+    width: 75px;
+    height: 85px;
+    border: 1px solid #809db44a;
+    border-radius: 12px;
+    flex-shrink: 0;
+    font-size: 32px;
+    color:#d7bc81
+}
+
+.fleet-connect .fleet-eyebrow {
+    color:#d2b77a
+}
+
+.fleet-connect h2 {
+    color: #fff;
+    font-size: 26px;
+    line-height: 1.45;
+    margin:10px 0
+}
+
+.fleet-connect p {
+    color: #a2b7c8;
+    font-size: 12px;
+    margin:0
+}
+
+.fleet-connect .fleet-actions {
+    margin-left: auto;
+    flex-shrink:0
+}
+
+.fleet-connect .fleet-button {
+    font-size: 11px;
+    padding-inline:18px
+}
+
+
+/* Interior pages share the same bright identity. */
+.public-inner {
+    background:#f8fafc
+}
+
+.public-inner .section {
+    padding-block:62px
+}
+
+.public-inner .page-hero {
+    padding: 29px 0 47px;
+    background: #eef3f8;
+    color: #16364f;
+    border-bottom: 1px solid #e0e8f0;
+    overflow:hidden
+}
+
+.page-hero-pattern {
+    background: radial-gradient(ellipse at 90% 30%,#d8e6f485,transparent 50%);
+    opacity:.8
+}
+
+.public-inner .page-hero .breadcrumb {
+    color: #7e94a5;
+    font-size: 11px;
+    margin-bottom:29px
+}
+
+.public-inner .page-hero .breadcrumb a {
+    color:#8096a8
+}
+
+.public-inner .page-hero .breadcrumb-item.active {
+    color:#7f6737
+}
+
+.public-inner .page-hero .breadcrumb .text-white-50 {
+    color:#8096a8!important
+}
+
+.public-inner .page-hero .breadcrumb-item+.breadcrumb-item::before {
+    color:#9cadbb
+}
+
+.page-hero-copy {
+    max-width:900px
+}
+
+.page-hero-copy .eyebrow {
+    font-size: 10px;
+    color: #8b713b;
+    letter-spacing: .13em;
+    margin-bottom:14px
+}
+
+.page-hero-copy .eyebrow>span {
+    display:none
+}
+
+.public-inner .page-hero .page-hero-title {
+    color: #173953;
+    font-size: clamp(31px,3.5vw,45px);
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing:-.045em
+}
+
+.public-inner .page-hero .page-hero-description {
+    font-size: 15px;
+    color: #7c91a3;
+    margin-top: 17px;
+    max-width: 700px;
+    line-height:1.9
+}
+
+.page-hero-mark {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 150px;
+    border: 0;
+    border-radius: 0;
+    background:transparent
+}
+
+.page-hero-mark img {
+    width: 106px;
+    height: 112px;
+    object-fit: contain;
+    opacity:.85
+}
+
+.page-mark-caption {
+    position: static;
+    font-size: 8px;
+    color: #8b9cac;
+    margin-top: 13px;
+    letter-spacing:.13em
+}
+
+.section-navigation {
+    border-bottom: 1px solid #e5ecf3;
+    background:#fff
+}
+
+.section-navigation-links {
+    gap:28px
+}
+
+.section-navigation-links a {
+    font-size: 12px;
+    padding-block: 20px;
+    color:#899aaa
+}
+
+.section-navigation-links a.active {
+    color:#274f6d
+}
+
+.section-navigation-links a.active::after {
+    background: #c6a462;
+    height:2px
+}
+
+.public-site .card-clean {
+    border: 1px solid #e2eaf1;
+    border-radius: 13px;
+    box-shadow: 0 3px 10px #17354d03;
+    background: #fff;
+    overflow:hidden
+}
+
+.public-site a.card-clean {
+    text-decoration: none;
+    color: #234762;
+    transition:box-shadow .2s,transform .2s,border-color .2s
+}
+
+.public-site a.card-clean:hover {
+    border-color: #c5d5e3;
+    box-shadow: 0 12px 28px #193d5710;
+    transform:translateY(-3px)
+}
+
+.public-site .card-body-clean {
+    padding:24px
+}
+
+.public-site .card-title-clean {
+    color: #24455f;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing:-.025em
+}
+
+.public-site .card-text-clean {
+    font-size: 14px;
+    line-height: 1.9;
+    color:#8192a2
+}
+
+.public-site .card-meta {
+    font-size: 11px;
+    color: #8b9baa;
+    gap:13px
+}
+
+.public-site .card-tag {
+    border-radius: 5px;
+    background: #f4eedf;
+    color: #9a7c40;
+    font-size:10px
+}
+
+.public-site .card-read-more {
+    font-size: 12px;
+    color:#426680
+}
+
+.public-inner .prose {
+    color: #657e91;
+    font-size: 16px;
+    line-height:2
+}
+
+.public-inner .detail-panel,.public-inner .article-panel,.public-inner .profile-section,.public-inner .sidebar-card,.public-inner .service-summary,.public-inner .service-directory-card,.public-inner .profile-navigation {
+    border-radius: 13px;
+    border-color: #e1e9f1;
+    box-shadow:none
+}
+
+.public-inner .section-title {
+    font-size:30px
+}
+
+.public-inner .section-sub {
+    font-size:15px
+}
+
+.public-inner .small {
+    font-size:13px
+}
+
+.public-inner .empty-state {
+    border: 1px dashed #d1dfe9;
+    background: #fff;
+    border-radius: 13px;
+    padding: 42px 25px;
+    color: #8b9baa;
+    font-size:14px
+}
+
+.public-inner .empty-state>i {
+    color: #a3b5c5;
+    font-size:34px
+}
+
+.public-site .badge {
+    border-radius: 5px;
+    font-size: 10px;
+    line-height: 1.6;
+    font-weight: 650;
+    white-space:normal
+}
+
+.public-site .bg-primary-subtle {
+    background:#edf3f8!important
+}
+
+.public-site .text-primary {
+    color:#355e7e!important
+}
+
+.public-site .btn-primary {
+    --bs-btn-bg: #1e4869;
+    --bs-btn-border-color: #1e4869;
+    --bs-btn-hover-bg: #316287;
+    --bs-btn-hover-border-color: #316287;
+    --bs-btn-active-bg:#173c5b
+}
+
+.public-site .btn-outline-primary {
+    --bs-btn-color: #365f7f;
+    --bs-btn-border-color: #c0d0de;
+    --bs-btn-hover-bg: #244e6e;
+    --bs-btn-hover-border-color: #244e6e;
+    --bs-btn-active-bg:#173c5b
+}
+
+.public-inner main .btn {
+    border-radius: 7px;
+    font-size: 12px;
+    padding:13px 21px
+}
+
+.public-site .form-control,.public-site .form-select {
+    border-radius: 7px;
+    border-color: #d8e2eb;
+    background-color: #fff;
+    font-size: 14px;
+    padding:12px 14px
+}
+
+.public-site .form-select {
+    padding-right:35px
+}
+
+.public-site .form-label {
+    font-size: 12px;
+    font-weight: 650;
+    color:#638096
+}
+
+.public-site .form-control:focus,.public-site .form-select:focus {
+    border-color: #9bb6ce;
+    box-shadow:0 0 0 3px #769cc11a
+}
+
+.public-site .page-link {
+    color: #3e6685;
+    border-color: #e1e9f0;
+    border-radius: 6px!important;
+    margin-inline: 3px;
+    font-size:13px
+}
+
+.public-site .active>.page-link {
+    background: #244e6f;
+    border-color: #244e6f;
+    color:#fff
+}
+
+.public-site .gallery-grid img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius:9px!important
+}
+
+.public-site .eyebrow {
+    color: #927540;
+    font-size:10px
+}
+
+.public-site .modal-content {
+    border-radius: 15px;
+    border:0
+}
+
+
+/* Institutional footer. */
+.public-site .site-footer {
+    background: #0e263d;
+    border-top: 0;
+    color:#8ca3b7
+}
+
+.naval-footer-motto {
+    padding: 26px 0;
+    border-bottom:1px solid #68839a29
+}
+
+.naval-footer-motto>.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap:20px
+}
+
+.naval-footer-motto .container>span:first-child {
+    color: #7995ad;
+    font-size: 9px;
+    letter-spacing:.18em
+}
+
+.naval-footer-motto strong {
+    color: #cfb478;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing:-.02em
+}
+
+.naval-footer-motto .container>span:last-child {
+    color: #6e8ba3;
+    font-size:10px
+}
+
+.public-site .footer-main {
+    padding-top:50px
+}
+
+.public-site .footer-brand {
+    font-size: 21px;
+    font-weight: 750;
+    color:#e7edf3
+}
+
+.public-site .footer-title {
+    color: #c9d4df;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom:20px
+}
+
+.public-site .footer-links li {
+    margin-bottom:11px
+}
+
+.public-site .footer-links a,.public-site .site-footer a {
+    color: #8ba3b8;
+    font-size:12px
+}
+
+.public-site .footer-links a:hover,.public-site .site-footer a:hover {
+    color:#e3c88e
+}
+
+.public-site .site-footer .small {
+    font-size: 12px;
+    line-height:1.9
+}
+
+.public-site .footer-bottom {
+    border-top-color: #68839a29;
+    padding-block: 23px;
+    margin-top: 38px;
+    color: #66839b;
+    font-size:10px
+}
+
+
+/* Unit profile and publication scope. */
+.fleet-scope-section {
+    margin-top: 75px;
+}
+
+.fleet-scope-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.fleet-scope-card {
+    border: 1px solid #e1e9f1;
+    background: #fff;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.fleet-scope-icon {
+    display: grid;
+    place-items: center;
+    width: 47px;
+    height: 50px;
+    color: #4c7290;
+    background: #edf3f8;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+.fleet-scope-card:nth-child(2) .fleet-scope-icon {
+    background: #f5f0e5;
+    color: #a38a51;
+}
+
+.fleet-scope-card:nth-child(3) .fleet-scope-icon {
+    background: #edf5f3;
+    color: #5d8880;
+}
+
+.fleet-scope-card h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    color: #385972;
+    margin: 0 0 14px;
+}
+
+.fleet-scope-card > p {
+    color: #8497a7;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 22px;
+}
+
+.fleet-scope-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #55748c;
+    font-size: 11px;
+    font-weight: 700;
+    width: 100%;
+    text-align: left;
+}
+
+.fleet-scope-toggle > i {
+    font-size: 10px;
+    transition: transform .2s;
+}
+
+.fleet-scope-toggle[aria-expanded="true"] > i {
+    transform: rotate(180deg);
+}
+
+.fleet-scope-card ul {
+    padding: 18px 0 0 17px;
+    margin: 20px 0 0;
+    border-top: 1px solid #e8eef4;
+    font-size: 12px;
+    color: #8eabc0;
+}
+
+.fleet-scope-card li + li {
+    margin-top: 11px;
+}
+
+.fleet-scope-card li a {
+    color: #6b879c;
+    text-decoration: none;
+}
+
+.fleet-scope-card li a:hover {
+    color: #2a536f;
+}
+
+.fleet-about-callout {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #edf3f8;
+    padding: 30px;
+    border-radius: 13px;
+    margin-top: 42px;
+    border: 1px solid #e0e9f1;
+}
+
+.fleet-about-callout .fleet-access-icon {
+    background: #fff;
+    width: 55px;
+    height: 60px;
+    font-size: 26px;
+}
+
+.fleet-about-callout h2 {
+    font-size: 23px;
+    line-height: 1.5;
+    margin: 0 0 9px;
+    color: #365770;
+}
+
+.fleet-about-callout p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #7e95a7;
+    max-width: 650px;
+    margin: 0;
+}
+
+.fleet-about-callout > a {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+@media(max-width:1199.98px) {
+    .fleet-scope-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .fleet-about-callout {
+        flex-wrap: wrap;
+    }
+    .fleet-about-callout > a {
+        margin-left: 77px;
+    }
+}
+
+@media(max-width:767.98px) {
+    .fleet-scope-section {
+        margin-top: 55px;
+    }
+    .fleet-about-callout {
+        padding: 25px;
+    }
+    .fleet-about-callout > div:nth-child(2) {
+        flex-basis: 100%;
+    }
+    .fleet-about-callout > a {
+        margin-left: 0;
+    }
+}
+
+@media(max-width:479.98px) {
+    .fleet-scope-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+    .fleet-scope-card {
+        padding: 24px;
+    }
+    .fleet-scope-card h3 {
+        font-size: 20px;
+    }
+    .fleet-about-callout h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* Responsive layouts. */
+@media(max-width:1559.98px) {
+    .fleet-hero {
+        margin-inline:24px
+    }
+}
+
+@media(min-width:1200px) and (max-width:1399.98px) {
+    .public-site .site-header .nav-link {
+        font-size: 11px;
+        padding-inline:9px!important
+    }
+    .public-site .navbar-brand {
+        margin-right: 15px;
+        gap:10px!important
+    }
+    .public-site .brand-name {
+        font-size:18px
+    }
+    .public-site .navbar-brand img {
+        width: 42px;
+        height:49px
+    }
+    .public-site .naval-portal {
+        padding-inline: 12px;
+        font-size:10px
+    }
+    .fleet-access>a {
+        gap: 11px;
+        padding-inline:18px
+    }
+    .fleet-access-icon {
+        width: 39px;
+        height:43px
+    }
+    .fleet-access>a>.bi {
+        display:none
+    }
+}
+
+@media(max-width:1199.98px) {
+    .public-site .site-header .navbar-collapse {
+        padding-top:18px
+    }
+    .public-site .site-header .nav-link {
+        font-size: 14px;
+        padding: 14px 12px!important;
+        margin-bottom:3px
+    }
+    .public-site .site-header .dropdown-menu {
+        box-shadow: none;
+        border-color:#edf1f5
+    }
+    .fleet-hero-content {
+        padding:70px 45px 105px
+    }
+    .fleet-hero h1 {
+        font-size:56px
+    }
+    .fleet-hero {
+        min-height:550px
+    }
+    .fleet-hero-signature {
+        right: 30px;
+        bottom: 68px;
+        padding:12px 16px
+    }
+    .fleet-hero-signature strong {
+        font-size:17px
+    }
+    .fleet-hero-signature img {
+        width: 39px;
+        height:43px
+    }
+    .fleet-hero-signature span {
+        font-size:7px
+    }
+    .fleet-access {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        padding-block:0
+    }
+    .fleet-access>a {
+        padding:21px 25px
+    }
+    .fleet-access>a:nth-child(2) {
+        border-right:0
+    }
+    .fleet-access>a:nth-child(-n+2) {
+        border-bottom:1px solid #edf0f3
+    }
+    .fleet-access strong {
+        font-size:14px
+    }
+    .fleet-access small {
+        font-size:11px
+    }
+    .fleet-news-layout {
+        gap: 28px;
+        grid-template-columns:1.05fr 1fr
+    }
+    .fleet-news-list>article {
+        gap: 15px;
+        grid-template-columns:100px minmax(0,1fr)
+    }
+    .fleet-news-list h3 {
+        font-size:16px
+    }
+    .fleet-feature-body h3 {
+        font-size:22px
+    }
+    .fleet-feature-body {
+        padding:23px
+    }
+    .fleet-report-welcome {
+        gap: 22px;
+        padding: 28px;
+        flex-wrap:wrap
+    }
+    .fleet-report-welcome>div:nth-child(2) {
+        max-width:calc(100% - 135px)
+    }
+    .fleet-report-welcome>a {
+        margin-left:132px
+    }
+    .fleet-about-layout {
+        gap:45px
+    }
+    .fleet-about-copy h2 {
+        font-size:30px
+    }
+    .fleet-connect-panel {
+        flex-wrap:wrap
+    }
+    .fleet-connect .fleet-actions {
+        margin-left:100px
+    }
+    .fleet-information-layout {
+        gap:40px
+    }
+}
+
+@media(max-width:991.98px) {
+    .public-site .container {
+        padding-inline:28px
+    }
+    .public-site .site-header .navbar {
+        min-height: 86px;
+        padding-block:13px
+    }
+    .fleet-hero {
+        margin: 16px 18px 0;
+        border-radius: 16px;
+        min-height:535px
+    }
+    .fleet-hero-content {
+        padding:65px 36px 110px
+    }
+    .fleet-hero h1 {
+        font-size:49px
+    }
+    .fleet-hero-content>p {
+        max-width: 430px;
+        font-size:14px
+    }
+    .fleet-hero-signature {
+        bottom: 53px;
+        right: 25px;
+        gap: 9px;
+        padding:8px 12px
+    }
+    .fleet-hero-signature span {
+        display:none
+    }
+    .fleet-hero-signature strong {
+        font-size:15px
+    }
+    .fleet-hero-signature img {
+        width: 30px;
+        height:35px
+    }
+    .fleet-section {
+        padding-block:65px
+    }
+    .fleet-news {
+        padding-top:55px
+    }
+    .fleet-section-heading h2 {
+        font-size:30px
+    }
+    .fleet-news-layout {
+        grid-template-columns: 1fr;
+        gap:28px
+    }
+    .fleet-news-cover {
+        aspect-ratio:2
+    }
+    .fleet-news-list>article {
+        grid-template-columns:120px minmax(0,1fr)
+    }
+    .fleet-news-list h3 {
+        font-size:18px
+    }
+    .fleet-news-list-footer {
+        font-size:12px
+    }
+    .fleet-about-layout {
+        gap:35px
+    }
+    .fleet-about-copy h2 {
+        font-size:28px
+    }
+    .fleet-about-visual {
+        min-height: 420px;
+        padding:25px
+    }
+    .fleet-about-seal img {
+        width: 170px;
+        height:175px
+    }
+    .fleet-about-name strong {
+        font-size:23px
+    }
+    .fleet-gallery-layout {
+        grid-template-rows: repeat(2,165px);
+        gap:16px
+    }
+    .fleet-gallery-item h3 {
+        font-size:17px
+    }
+    .fleet-gallery-item:first-child h3 {
+        font-size:23px
+    }
+    .fleet-gallery-item>div {
+        left: 20px;
+        right: 20px;
+        bottom:20px
+    }
+    .fleet-videos {
+        gap:20px
+    }
+    .fleet-videos>article {
+        flex-direction: column;
+        align-items: flex-start;
+        gap:16px
+    }
+    .fleet-videos .video-thumb {
+        width: 100%;
+        aspect-ratio:16/9
+    }
+    .fleet-information-layout {
+        gap:30px
+    }
+    .fleet-information-layout h2 {
+        font-size:25px
+    }
+    .fleet-information-layout .fleet-section-heading {
+        flex-wrap: wrap;
+        gap:16px
+    }
+    .fleet-education {
+        padding:25px
+    }
+    .public-inner .section {
+        padding-block:50px
+    }
+    .page-hero-mark {
+        width: 120px;
+        height:125px
+    }
+    .page-hero-mark img {
+        width: 85px;
+        height:90px
+    }
+}
+
+@media(max-width:767.98px) {
+    .public-site .container {
+        padding-inline:24px
+    }
+    .public-site .brand-name {
+        font-size:19px
+    }
+    .public-site .navbar-brand img {
+        width: 44px;
+        height:49px
+    }
+    .fleet-hero {
+        min-height: 565px;
+        margin-inline:14px
+    }
+    .fleet-hero-content {
+        padding:55px 30px 125px
+    }
+    .fleet-hero h1 {
+        font-size:47px
+    }
+    .fleet-hero .fleet-eyebrow {
+        font-size: 8px;
+        gap: 9px;
+        letter-spacing:.1em
+    }
+    .fleet-hero-content>p {
+        max-width: 410px;
+        line-height:1.9
+    }
+    .fleet-hero-signature {
+        left: 30px;
+        right: auto;
+        bottom:53px
+    }
+    .fleet-hero-signature span {
+        display:block
+    }
+    .fleet-hero-signature strong {
+        font-size:16px
+    }
+    .fleet-hero-signature img {
+        width: 32px;
+        height:37px
+    }
+    .fleet-hero-shade {
+        background:linear-gradient(90deg,#061b33ef,#0a2544b8 55%,#0a25445e),linear-gradient(0deg,#0a254499,transparent 40%)
+    }
+    .fleet-hero-photo {
+        object-position:58% 58%
+    }
+    .fleet-access-wrap {
+        margin-top:-15px
+    }
+    .fleet-access {
+        border-radius:12px
+    }
+    .fleet-access>a {
+        padding: 20px 17px;
+        gap:12px
+    }
+    .fleet-access-icon {
+        width: 38px;
+        height: 42px;
+        font-size:19px
+    }
+    .fleet-access strong {
+        font-size:12px
+    }
+    .fleet-access small {
+        font-size:10px
+    }
+    .fleet-access>a>.bi {
+        display:none
+    }
+    .fleet-notice {
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 11px;
+        padding-top:23px
+    }
+    .fleet-notice>span {
+        font-size: 8px;
+        padding-top:3px
+    }
+    .fleet-notice .fleet-notice-all {
+        display:none
+    }
+    .fleet-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap:22px
+    }
+    .fleet-section-heading h2 {
+        font-size:30px
+    }
+    .fleet-section-heading p {
+        font-size:13px
+    }
+    .fleet-section-heading .fleet-button {
+        min-height: 41px;
+        padding: 10px 17px;
+        font-size:11px
+    }
+    .fleet-eyebrow {
+        font-size:9px
+    }
+    .fleet-news-layout {
+        gap:25px
+    }
+    .fleet-news-cover {
+        aspect-ratio:1.65
+    }
+    .fleet-feature-body h3 {
+        font-size:23px
+    }
+    .fleet-news-list>article {
+        grid-template-columns: 105px minmax(0,1fr);
+        gap:17px
+    }
+    .fleet-news-list h3 {
+        font-size:17px
+    }
+    .fleet-report-welcome {
+        padding: 26px;
+        gap:20px
+    }
+    .fleet-report-symbol {
+        width: 65px;
+        height: 70px;
+        font-size: 29px;
+        border-radius:11px
+    }
+    .fleet-report-welcome>div:nth-child(2) {
+        max-width: 100%;
+        flex-basis:100%
+    }
+    .fleet-report-welcome>a {
+        margin-left:0
+    }
+    .fleet-report-welcome h3 {
+        font-size:24px
+    }
+    .fleet-topic-links {
+        gap:9px
+    }
+    .fleet-topic-links>span {
+        flex-basis: 100%;
+        font-size:11px
+    }
+    .fleet-topic-links a {
+        font-size:10px
+    }
+    .fleet-about-layout {
+        grid-template-columns: 1fr;
+        gap:35px
+    }
+    .fleet-about-visual {
+        min-height:360px
+    }
+    .fleet-about-seal img {
+        width: 175px;
+        height:185px
+    }
+    .fleet-about-copy h2 {
+        font-size:30px
+    }
+    .fleet-about-copy>p {
+        font-size:14px
+    }
+    .fleet-gallery-layout {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 300px 200px;
+        gap:14px
+    }
+    .fleet-gallery-item:first-child {
+        grid-column: span 2;
+        grid-row:auto
+    }
+    .fleet-gallery-item:first-child h3 {
+        font-size:25px
+    }
+    .fleet-gallery-item h3 {
+        font-size:16px
+    }
+    .fleet-gallery-item>div {
+        left: 16px;
+        right: 16px;
+        bottom:16px
+    }
+    .fleet-image-label {
+        top: 13px;
+        left: 13px;
+        font-size:8px
+    }
+    .fleet-gallery-item>div>span {
+        font-size:9px
+    }
+    .fleet-videos {
+        grid-template-columns:1fr
+    }
+    .fleet-videos>article {
+        flex-direction: row;
+        align-items:center
+    }
+    .fleet-videos .video-thumb {
+        width: 130px;
+        flex-shrink:0
+    }
+    .fleet-videos h3 {
+        font-size:16px
+    }
+    .fleet-information-layout {
+        grid-template-columns: 1fr;
+        gap:40px
+    }
+    .fleet-information-layout .fleet-section-heading {
+        flex-direction: row;
+        align-items:flex-end
+    }
+    .fleet-information-layout h2 {
+        font-size:28px
+    }
+    .fleet-education {
+        padding:28px
+    }
+    .fleet-connect {
+        padding-bottom:45px
+    }
+    .fleet-connect-panel {
+        padding: 28px;
+        gap:23px
+    }
+    .fleet-connect-icon {
+        width: 55px;
+        height: 60px;
+        font-size:25px
+    }
+    .fleet-connect h2 {
+        font-size:25px
+    }
+    .fleet-connect-panel>div:nth-child(2) {
+        flex-basis:100%
+    }
+    .fleet-connect .fleet-actions {
+        margin-left:0
+    }
+    .fleet-connect .fleet-button {
+        font-size: 11px;
+        padding-inline:16px
+    }
+    .public-inner .page-hero {
+        padding:23px 0 34px
+    }
+    .public-inner .page-hero .breadcrumb {
+        font-size: 10px;
+        margin-bottom:22px
+    }
+    .public-inner .page-hero .page-hero-title {
+        font-size:32px
+    }
+    .public-inner .page-hero .page-hero-description {
+        font-size:14px
+    }
+    .page-hero-mark {
+        display:none
+    }
+    .page-hero-copy .eyebrow {
+        font-size:9px
+    }
+    .section-navigation-links {
+        gap:24px
+    }
+    .section-navigation-links a {
+        font-size: 11px;
+        padding-block:18px
+    }
+    .public-site .card-body-clean {
+        padding:22px
+    }
+    .naval-footer-motto>.container {
+        justify-content: flex-start;
+        gap: 17px;
+        flex-wrap:wrap
+    }
+    .naval-footer-motto .container>span:last-child {
+        display:none
+    }
+    .naval-footer-motto strong {
+        font-size:22px
+    }
+    .public-site .footer-main {
+        padding-top:38px
+    }
+    .public-site .footer-brand {
+        font-size:20px
+    }
+}
+
+@media(max-width:479.98px) {
+    .public-site .container {
+        padding-inline:20px
+    }
+    .public-site .site-header .navbar {
+        min-height: 77px;
+        padding-block:12px
+    }
+    .public-site .navbar-brand {
+        gap: 9px!important;
+        margin-right:7px
+    }
+    .public-site .navbar-brand img {
+        width: 36px;
+        height:42px
+    }
+    .public-site .brand-name {
+        font-size:17px
+    }
+    .public-site .naval-portal {
+        width: 34px;
+        min-height: 35px;
+        justify-content: center;
+        padding:0
+    }
+    .public-site .naval-portal>span {
+        display:none
+    }
+    .public-site .btn-icon,.public-site .navbar-toggler {
+        width: 34px;
+        height:35px
+    }
+    .public-site .site-header .order-xl-last {
+        gap:6px!important
+    }
+    .fleet-hero {
+        margin: 10px 10px 0;
+        min-height: 550px;
+        border-radius:13px
+    }
+    .fleet-hero-content {
+        padding:44px 23px 130px
+    }
+    .fleet-hero h1 {
+        font-size: 40px;
+        margin: 22px 0;
+        line-height:1.2
+    }
+    .fleet-hero-content>p {
+        font-size: 13px;
+        margin-bottom:25px
+    }
+    .fleet-hero .fleet-eyebrow {
+        font-size: 7px;
+        letter-spacing:.08em
+    }
+    .fleet-rule {
+        width:17px
+    }
+    .fleet-button {
+        font-size: 11px;
+        padding: 12px 17px;
+        min-height:43px
+    }
+    .fleet-actions {
+        gap:9px
+    }
+    .fleet-hero-signature {
+        left: 23px;
+        bottom:51px
+    }
+    .fleet-access>a {
+        gap: 9px;
+        padding:19px 13px
+    }
+    .fleet-access-icon {
+        width: 32px;
+        height: 38px;
+        font-size: 17px;
+        border-radius:8px
+    }
+    .fleet-access strong {
+        font-size:11px
+    }
+    .fleet-access small {
+        font-size:8px
+    }
+    .fleet-section {
+        padding-block:55px
+    }
+    .fleet-news {
+        padding-top:45px
+    }
+    .fleet-section-heading h2 {
+        font-size:27px
+    }
+    .fleet-section-heading p {
+        font-size:12px
+    }
+    .fleet-feature-body {
+        padding:22px
+    }
+    .fleet-feature-body h3 {
+        font-size:21px
+    }
+    .fleet-feature-body p {
+        font-size:13px
+    }
+    .fleet-news-list>article {
+        grid-template-columns: 92px minmax(0,1fr);
+        gap:15px
+    }
+    .fleet-news-list h3 {
+        font-size:15px
+    }
+    .fleet-meta {
+        font-size:10px
+    }
+    .fleet-news-list-footer {
+        font-size:10px
+    }
+    .fleet-report-welcome {
+        padding:23px
+    }
+    .fleet-report-welcome h3 {
+        font-size:23px
+    }
+    .fleet-report-welcome p {
+        font-size:12px
+    }
+    .fleet-about-copy h2 {
+        font-size:28px
+    }
+    .fleet-gallery-layout {
+        grid-template-rows: 260px 210px;
+        gap:12px
+    }
+    .fleet-gallery-item:first-child h3 {
+        font-size:23px
+    }
+    .fleet-gallery-item h3 {
+        font-size:15px
+    }
+    .fleet-videos .video-thumb {
+        width:108px
+    }
+    .fleet-videos {
+        gap:17px
+    }
+    .fleet-videos>article {
+        padding: 14px;
+        gap:15px
+    }
+    .fleet-videos h3 {
+        font-size:14px
+    }
+    .fleet-information-layout h2 {
+        font-size:26px
+    }
+    .fleet-education {
+        padding:24px
+    }
+    .fleet-connect-panel {
+        padding:25px
+    }
+    .fleet-connect h2 {
+        font-size:23px
+    }
+    .public-inner .page-hero .page-hero-title {
+        font-size:29px
+    }
+    .public-inner .prose {
+        font-size:15px
+    }
+    .public-site .card-title-clean {
+        font-size:19px
+    }
+    .public-inner .section {
+        padding-block:42px
+    }
+    .naval-footer-motto strong {
+        font-size:20px
+    }
+    .naval-footer-motto .container>span:first-child {
+        font-size:8px
+    }
+}
+
+@media(max-width:359.98px) {
+    .public-site .container {
+        padding-inline:16px
+    }
+    .public-site .brand-name {
+        font-size:15px
+    }
+    .public-site .navbar-brand img {
+        width: 31px;
+        height:37px
+    }
+    .public-site .navbar-brand {
+        gap:7px!important
+    }
+    .public-site .btn-icon,.public-site .navbar-toggler,.public-site .naval-portal {
+        width:30px
+    }
+    .fleet-hero-content {
+        padding-inline:20px
+    }
+    .fleet-hero h1 {
+        font-size:35px
+    }
+    .fleet-hero .fleet-eyebrow {
+        font-size:6px
+    }
+    .fleet-hero-content>p {
+        font-size:12px
+    }
+    .fleet-hero-signature {
+        left:20px
+    }
+    .fleet-button {
+        padding-inline: 13px;
+        font-size:10px
+    }
+    .fleet-access>a {
+        padding: 17px 10px;
+        gap:7px
+    }
+    .fleet-access-icon {
+        width:29px
+    }
+    .fleet-access strong {
+        font-size:10px
+    }
+    .fleet-access small {
+        font-size:7px
+    }
+    .fleet-news-list h3 {
+        font-size:14px
+    }
+    .fleet-gallery-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows:repeat(3,230px)
+    }
+    .fleet-gallery-item:first-child {
+        grid-column:auto
+    }
+    .fleet-gallery-item h3,.fleet-gallery-item:first-child h3 {
+        font-size:20px
+    }
+    .fleet-news-list-footer a {
+        margin-left:0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .public-site *,.public-site *::before,.public-site *::after {
+        scroll-behavior: auto!important;
+        transition: none!important;
+        animation:none!important
+    }
+}
+
+.fleet-photo-credit {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+    bottom: auto;
+    left: auto;
+    padding: 5px 8px;
+    border-radius: 4px;
+    background: #08233a75;
+    color: #d2dfea;
+    font-size: 9px;
+    line-height: 1.6;
+    text-decoration: none;
+    max-width: calc(100% - 44px);
+}
+
+@media (max-width: 767.98px) {
+    .fleet-photo-credit {
+        top: 10px;
+        left: 23px;
+        right: auto;
+        bottom: auto;
+        padding: 3px 6px;
+        font-size: 7px;
+        max-width: calc(100% - 46px);
+    }
+}

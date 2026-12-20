@@ -16,12 +16,12 @@ class AdminAccessTest extends TestCase
 
     private function super(): User
     {
-        return User::where('email', 'admin@polrestts.test')->first();
+        return User::where('email', 'admin@puslatdiksarmil.test')->first();
     }
 
     private function operator(): User
     {
-        return User::where('email', 'operator.lantas@polrestts.test')->first();
+        return User::where('email', 'operator@puslatdiksarmil.test')->first();
     }
 
     public function test_guest_is_redirected_to_login(): void
@@ -32,7 +32,7 @@ class AdminAccessTest extends TestCase
 
     public function test_login_works(): void
     {
-        $this->post(route('admin.login.store'), ['email' => 'admin@polrestts.test', 'password' => 'password'])
+        $this->post(route('admin.login.store'), ['email' => 'admin@puslatdiksarmil.test', 'password' => 'password'])
             ->assertRedirect(route('admin.dashboard'));
         $this->assertAuthenticated();
     }
@@ -40,7 +40,7 @@ class AdminAccessTest extends TestCase
     public function test_inactive_user_cannot_login(): void
     {
         $this->operator()->update(['is_active' => false]);
-        $this->post(route('admin.login.store'), ['email' => 'operator.lantas@polrestts.test', 'password' => 'password']);
+        $this->post(route('admin.login.store'), ['email' => 'operator@puslatdiksarmil.test', 'password' => 'password']);
         $this->assertGuest();
     }
 

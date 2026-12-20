@@ -18,6 +18,19 @@ return [
             'logo' => ['label' => 'Logo', 'type' => 'image'],
             'og_image' => ['label' => 'Gambar bagikan default (Open Graph)', 'type' => 'image'],
         ],
+        'Beranda' => [
+            'hero_image' => ['label' => 'Foto latar beranda', 'type' => 'image', 'help' => 'Gunakan foto mendatar. Kosongkan untuk memakai foto gedung bawaan.'],
+            'hero_title' => ['label' => 'Judul utama beranda', 'type' => 'text', 'rules' => 'nullable|string|max:150'],
+            'hero_description' => ['label' => 'Deskripsi beranda', 'type' => 'textarea', 'rules' => 'nullable|string|max:1000'],
+        ],
+        'Sambutan Komandan' => [
+            'commander_photo' => ['label' => 'Foto Komandan', 'type' => 'image', 'help' => 'Gunakan foto tegak. Kosongkan untuk memakai foto Komandan bawaan.'],
+            'commander_name' => ['label' => 'Nama lengkap Komandan', 'type' => 'text', 'rules' => 'nullable|string|max:150', 'help' => 'Isi nama lengkap beserta gelar sesuai profil resmi.'],
+            'commander_rank' => ['label' => 'Pangkat Komandan', 'type' => 'text', 'rules' => 'nullable|string|max:100'],
+            'commander_position' => ['label' => 'Jabatan Komandan', 'type' => 'text', 'rules' => 'nullable|string|max:150'],
+            'welcome_title' => ['label' => 'Judul sambutan', 'type' => 'text', 'rules' => 'nullable|string|max:150'],
+            'welcome_text' => ['label' => 'Isi sambutan', 'type' => 'textarea', 'rules' => 'nullable|string|max:15000', 'rows' => 14, 'help' => 'Pisahkan paragraf dengan satu baris kosong. Sambutan ini tampil di beranda.'],
+        ],
         'Kontak' => [
             'alamat' => ['label' => 'Alamat kantor', 'type' => 'textarea', 'rules' => 'nullable|string|max:500'],
             'telepon' => ['label' => 'Telepon kantor', 'type' => 'text', 'rules' => 'nullable|string|max:50'],

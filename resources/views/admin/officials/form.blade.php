@@ -22,7 +22,7 @@
             <div class="col-lg-4">
                 <div class="card"><div class="card-body">
                     <x-admin.select name="level" label="Level" :options="App\Models\Official::LEVELS" :value="$official->level" required
-                                    help="Kapolres & Wakapolres tampil di halaman Profil Pimpinan dan puncak bagan." />
+                                    help="Komandan & Wakil Komandan tampil di halaman Profil Pimpinan dan puncak bagan." />
                     <x-admin.select name="unit_id" label="Unit" :options="$units->pluck('name', 'id')->all()" :value="$official->unit_id" placeholder="— Tanpa unit —" />
                     <x-admin.image name="foto" label="Foto" :current="$official->foto" />
                     <x-admin.input type="number" name="urutan" label="Urutan" :value="$official->urutan ?? 0" min="0" />

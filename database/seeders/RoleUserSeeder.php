@@ -19,15 +19,15 @@ class RoleUserSeeder extends Seeder
         }
 
         $super = User::updateOrCreate(
-            ['email' => 'admin@polrestts.test'],
-            ['name' => 'Super Admin (Sie Humas/TIK)', 'password' => 'password', 'is_active' => true, 'unit_id' => null]
+            ['email' => 'admin@puslatdiksarmil.test'],
+            ['name' => 'Super Admin Puslatdiksarmil', 'password' => 'password', 'is_active' => true, 'unit_id' => null]
         );
         $super->syncRoles([User::SUPER_ADMIN]);
 
-        $unit = Unit::where('slug', 'sat-lantas')->first();
+        $unit = Unit::where('slug', 'sekolah-bintara')->first();
         $operator = User::updateOrCreate(
-            ['email' => 'operator.lantas@polrestts.test'],
-            ['name' => 'Operator Sat Lantas', 'password' => 'password', 'is_active' => true, 'unit_id' => $unit?->id]
+            ['email' => 'operator@puslatdiksarmil.test'],
+            ['name' => 'Operator Sekolah Bintara', 'password' => 'password', 'is_active' => true, 'unit_id' => $unit?->id]
         );
         $operator->syncRoles([User::ADMIN_UNIT]);
     }

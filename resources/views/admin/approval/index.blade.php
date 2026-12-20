@@ -5,6 +5,20 @@
     <x-admin.page-header title="Menunggu Approval" subtitle="Konten dari Admin Unit yang perlu ditinjau sebelum tayang." />
 
     <div class="card mb-4">
+        <div class="card-header">Laporan Kegiatan Satuan <span class="badge bg-secondary ms-2">{{ $reports->count() }}</span></div>
+        <div class="list-group list-group-flush">
+            @forelse ($reports as $report)
+                <a href="{{ route('admin.reports.edit', $report) }}" class="list-group-item list-group-item-action d-flex justify-content-between gap-3">
+                    <span><strong>{{ $report->judul }}</strong><br><span class="text-muted">{{ $report->unit?->name }} · {{ $report->author?->name }}</span></span>
+                    <span class="btn btn-sm btn-light align-self-center">Tinjau</span>
+                </a>
+            @empty
+                <p class="p-3 mb-0 text-muted">Tidak ada laporan yang menunggu persetujuan.</p>
+            @endforelse
+        </div>
+    </div>
+
+    <div class="card mb-4">
         <div class="card-header d-flex align-items-center">Konten <span class="badge bg-secondary ms-2">{{ $posts->count() }}</span></div>
         <div class="table-responsive">
             <table class="table mb-0 align-middle">

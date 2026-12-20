@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', $archive ? 'Arsip Agenda' : 'Agenda')
-@section('description', 'Jadwal kegiatan dan agenda '.setting('site_name', 'Polres TTS').'.')
+@section('description', 'Jadwal kegiatan dan agenda '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').'.')
 
 @section('content')
     <x-site.page-hero title="Agenda" :crumbs="['Publikasi' => null, 'Agenda' => null]" subtitle="Jadwal kegiatan mendatang dan arsip agenda." />

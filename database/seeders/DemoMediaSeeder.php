@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Storage;
 /**
  * KHUSUS DEMO — mengisi logo + gambar dummy agar tampilan terlihat penuh.
  *
- * Logo diambil dari database/seeders/assets/logo-polres-tts.png.
+ * Logo memakai aset Puslatdiksarmil yang disertakan dalam proyek.
  * Foto dummy diunduh dari Lorem Picsum (https://picsum.photos, foto Unsplash berlisensi bebas)
  * dan diproses seperti upload biasa (resize 1600px + thumbnail 600px).
  *
@@ -50,24 +50,16 @@ class DemoMediaSeeder extends Seeder
 
     private function logo(): void
     {
-        $source = database_path('seeders/assets/logo-polres-tts.png');
-        if (! File::exists($source)) {
-            $this->command?->warn('Logo tidak ditemukan: '.$source);
-
-            return;
-        }
-        Storage::disk('public')->delete((string) setting('logo'));
-        Storage::disk('public')->put('settings/logo-polres-tts.png', File::get($source));
-        Setting::put('logo', 'settings/logo-polres-tts.png');
+        Setting::put('logo', 'img/logo-puslatdiksarmil.png');
         $this->command?->line('  ✓ Logo');
     }
 
     private function sliders(): void
     {
         $slides = [
-            ['Melayani dengan Sepenuh Hati', 'Informasi layanan SIM, SKCK, izin keramaian, dan surat kehilangan dalam satu tempat.', '/layanan'],
-            ['Bersama Menjaga Kamtibmas Timor Tengah Selatan', 'Sampaikan informasi dan pengaduan melalui kanal resmi. Darurat? Hubungi 110.', '/pengaduan'],
-            ['Kabar Terkini dari Polres TTS', 'Ikuti berita, kegiatan, dan agenda terbaru kepolisian di wilayah Anda.', '/berita'],
+            ['Membentuk Prajurit Tangguh', 'Informasi pendidikan, latihan, dan pembinaan siswa Puslatdiksarmil.', '/sekolah-pendidikan'],
+            ['Pengabdian kepada Bangsa dan Negara', 'Kenali kegiatan prajurit dan pengabdian satuan TNI Angkatan Laut.', '/pelaporan-kegiatan'],
+            ['Kabar Terkini dari Puslatdiksarmil', 'Ikuti berita, kegiatan, dan agenda terbaru satuan.', '/berita'],
         ];
         foreach ($slides as $i => [$judul, $sub, $link]) {
             $old = Slider::where('judul', $judul)->first();
@@ -114,7 +106,7 @@ class DemoMediaSeeder extends Seeder
 
     private function albums(): void
     {
-        $admin = \App\Models\User::where('email', 'admin@polrestts.test')->first();
+        $admin = \App\Models\User::where('email', 'admin@puslatdiksarmil.test')->first();
         $definitions = [
             'Contoh Album Kegiatan' => 9,
             'Contoh Album Patroli dan Pelayanan' => 6,
@@ -142,12 +134,12 @@ class DemoMediaSeeder extends Seeder
 
     private function units(): void
     {
-        $units = Unit::where('type', 'polsek')->orWhereIn('slug', ['sat-lantas', 'sat-samapta', 'sat-binmas', 'sat-reskrim', 'spkt'])->get();
+        $units = Unit::where('type', 'sekolah')->orWhereIn('slug', ['sekolah-bintara', 'sekolah-tamtama', 'sekolah-tamtama', 'sekolah-perwira', 'departemen-operasi-pendidikan'])->get();
         foreach ($units as $unit) {
             $this->images->delete($unit->foto);
             $unit->update(['foto' => $this->fetch('unit-'.$unit->id, 1600, 1000, 'units')]);
         }
-        $this->command?->line('  ✓ Foto unit/polsek');
+        $this->command?->line('  ✓ Foto satuan pendidikan');
     }
 
     private function pages(): void
@@ -165,7 +157,7 @@ class DemoMediaSeeder extends Seeder
     private function fetch(string $seed, int $w, int $h, string $dir): ?string
     {
         try {
-            $res = Http::timeout(40)->retry(2, 1000)->get("https://picsum.photos/seed/polrestts-$seed/$w/$h.jpg");
+            $res = Http::timeout(40)->retry(2, 1000)->get("https://picsum.photos/seed/puslatdiksarmil-$seed/$w/$h.jpg");
             if (! $res->successful() || ! str_starts_with((string) $res->header('Content-Type'), 'image/')) {
                 return null;
             }

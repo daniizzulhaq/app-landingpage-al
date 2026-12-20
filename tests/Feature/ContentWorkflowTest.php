@@ -20,12 +20,12 @@ class ContentWorkflowTest extends TestCase
 
     private function super(): User
     {
-        return User::where('email', 'admin@polrestts.test')->first();
+        return User::where('email', 'admin@puslatdiksarmil.test')->first();
     }
 
     private function operator(): User
     {
-        return User::where('email', 'operator.lantas@polrestts.test')->first();
+        return User::where('email', 'operator@puslatdiksarmil.test')->first();
     }
 
     private function payload(array $extra = []): array

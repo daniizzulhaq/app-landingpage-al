@@ -19,8 +19,8 @@
         'image' => $image ? [$image] : [],
         'datePublished' => optional($post->published_at)->toIso8601String(),
         'dateModified' => $post->updated_at->toIso8601String(),
-        'author' => ['@type' => 'Organization', 'name' => $post->unit?->name ?? setting('site_name', 'Polres TTS')],
-        'publisher' => ['@type' => 'Organization', 'name' => setting('site_name', 'Polres TTS'),
+        'author' => ['@type' => 'Organization', 'name' => $post->unit?->name ?? setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL')],
+        'publisher' => ['@type' => 'Organization', 'name' => setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL'),
             'logo' => ['@type' => 'ImageObject', 'url' => site_logo_url()]],
         'mainEntityOfPage' => url()->current(),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
@@ -37,7 +37,7 @@
                     <h1 class="article-title mb-3">{{ $post->judul }}</h1>
                     <div class="article-meta mb-4">
                         <span><i class="bi bi-calendar3"></i><time datetime="{{ optional($post->published_at)->toDateString() }}">{{ tgl($post->displayDate(), 'dddd, D MMMM YYYY') }}</time></span>
-                        <span><i class="bi bi-diagram-3"></i>{{ $post->unit?->name ?? setting('site_name', 'Polres TTS') }}</span>
+                        <span><i class="bi bi-diagram-3"></i>{{ $post->unit?->name ?? setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL') }}</span>
                         @if ($post->author)<span><i class="bi bi-person"></i>{{ $post->author->name }}</span>@endif
                         <span><i class="bi bi-eye"></i>{{ number_format($post->views) }} kali dilihat</span>
                     </div>

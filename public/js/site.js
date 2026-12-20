@@ -104,16 +104,16 @@
         btn.appendChild(iframe);
     });
 
-    /* ---------- Filter instan direktori Polsek ---------- */
-    const polsekSearch = document.getElementById('polsekSearch');
-    if (polsekSearch) {
-        const cards = document.querySelectorAll('[data-polsek]');
-        const empty = document.getElementById('polsekEmpty');
-        polsekSearch.addEventListener('input', function () {
-            const q = polsekSearch.value.trim().toLowerCase();
+    /* ---------- Filter instan direktori sekolah ---------- */
+    const schoolSearch = document.getElementById('schoolSearch');
+    if (schoolSearch) {
+        const cards = document.querySelectorAll('[data-school]');
+        const empty = document.getElementById('schoolEmpty');
+        schoolSearch.addEventListener('input', function () {
+            const q = schoolSearch.value.trim().toLowerCase();
             let shown = 0;
             cards.forEach(function (c) {
-                const match = c.dataset.polsek.includes(q);
+                const match = c.dataset.school.includes(q);
                 c.classList.toggle('d-none', !match);
                 if (match) shown++;
             });

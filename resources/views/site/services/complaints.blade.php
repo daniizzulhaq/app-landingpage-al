@@ -1,19 +1,15 @@
 @extends('layouts.public')
 @section('title', 'Pengaduan dan Bantuan')
-@section('description', 'Kanal pengaduan resmi, layanan darurat 110, dan kontak pelayanan '.setting('site_name', 'Polres TTS').'.')
+@section('description', 'Kanal pengaduan, pertanyaan, dan kontak resmi '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').'.')
 
 @section('content')
     <x-site.page-hero title="Pengaduan dan Bantuan" :crumbs="['Layanan' => null, 'Pengaduan dan Bantuan' => null]"
                       subtitle="Sampaikan laporan atau pengaduan melalui kanal resmi berikut." />
     <section class="section">
         <div class="container">
-            <div class="call-110 mb-5">
-                <span class="num">110</span>
-                <div class="flex-grow-1">
-                    <div class="fw-bold fs-5 text-white">Layanan Darurat Kepolisian</div>
-                    <div class="text-white-50">Untuk kejadian darurat, kejahatan yang sedang berlangsung, atau kecelakaan. Aktif 24 jam dan bebas pulsa.</div>
-                </div>
-                <a href="tel:110" class="btn btn-gold btn-lg"><i class="bi bi-telephone-fill me-1"></i>Telepon 110</a>
+            <div class="fleet-connect-panel mb-5">
+                <div><h2>Hubungi Puslatdiksarmil</h2><p>Sampaikan pertanyaan atau masukan melalui kontak resmi yang tercantum pada situs.</p></div>
+                <a href="{{ route('site.contact') }}" class="fleet-button primary">Kontak dan lokasi</a>
             </div>
 
             <x-site.section-head title="Kanal Pengaduan Resmi" />

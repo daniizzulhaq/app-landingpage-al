@@ -11,10 +11,10 @@ use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
-    /** Profil Polres: sejarah, visi misi, tugas & fungsi, wilayah hukum. */
+    /** Profil Puslatdiksarmil: sejarah, visi misi, tugas & fungsi, lingkup pendidikan. */
     public function profile()
     {
-        $keys = ['sejarah', 'visi_misi', 'tugas_fungsi', 'wilayah_hukum'];
+        $keys = ['sejarah', 'visi_misi', 'tugas_fungsi', 'lingkup_pendidikan'];
         $pages = Page::whereIn('key', $keys)->get()->keyBy('key');
 
         return view('site.profile.index', [
@@ -25,11 +25,11 @@ class ProfileController extends Controller
     public function leaders()
     {
         return view('site.profile.leaders', [
-            'kapolres' => Official::kapolresForDisplay(),
-            'wakapolres' => Official::where('level', 'wakapolres')->orderBy('urutan')->first(),
-            'sambutan' => Page::sambutanKapolresForDisplay(),
+            'komandan' => Official::komandanForDisplay(),
+            'wadan' => Official::where('level', 'wadan')->orderBy('urutan')->first(),
+            'sambutan' => Page::sambutanKomandanForDisplay(),
             'pejabat' => Official::with('unit')->where('level', 'pejabat')
-                ->whereHas('unit', fn ($q) => $q->where('type', '!=', 'polsek'))
+                ->whereHas('unit', fn ($q) => $q->where('type', '!=', 'pendukung'))
                 ->get()->sortBy(fn ($o) => [array_search($o->unit->type, array_keys(Unit::TYPES)), $o->unit->urutan, $o->urutan])->values(),
         ]);
     }
@@ -40,8 +40,8 @@ class ProfileController extends Controller
         $units = Unit::with(['officials' => fn ($q) => $q->where('level', 'pejabat')])->ordered()->get()->groupBy('type');
 
         return view('site.profile.structure', [
-            'kapolres' => Official::kapolresForDisplay(),
-            'wakapolres' => Official::where('level', 'wakapolres')->orderBy('urutan')->first(),
+            'komandan' => Official::komandanForDisplay(),
+            'wadan' => Official::where('level', 'wadan')->orderBy('urutan')->first(),
             'groups' => collect(Unit::TYPES)->map(fn ($label, $type) => ['label' => $label, 'units' => $units[$type] ?? collect()]),
             'bagan' => setting('bagan_struktur'),
         ]);
@@ -49,10 +49,10 @@ class ProfileController extends Controller
 
     public function units()
     {
-        $units = Unit::whereIn('type', ['bag', 'sat', 'sie'])->ordered()->get()->groupBy('type');
+        $units = Unit::ordered()->get()->groupBy('type');
 
         return view('site.profile.units', [
-            'groups' => collect(['bag', 'sat', 'sie'])->mapWithKeys(fn ($t) => [$t => $units[$t] ?? collect()]),
+            'groups' => collect(array_keys(Unit::TYPES))->mapWithKeys(fn ($t) => [$t => $units[$t] ?? collect()]),
         ]);
     }
 
@@ -67,12 +67,12 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function polsek(Request $request)
+    public function schools(Request $request)
     {
         $q = trim((string) $request->input('q'));
 
-        return view('site.profile.polsek', [
-            'polseks' => Unit::where('type', 'polsek')
+        return view('site.profile.schools', [
+            'schools' => Unit::where('type', 'sekolah')
                 ->when($q !== '', fn ($query) => $query->where('name', 'like', '%'.$q.'%'))
                 ->with(['officials' => fn ($o) => $o->orderBy('urutan')])
                 ->ordered()->get(),

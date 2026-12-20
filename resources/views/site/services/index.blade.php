@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', 'Informasi Layanan')
-@section('description', 'Persyaratan, prosedur, biaya, jadwal, dan lokasi layanan kepolisian di '.setting('site_name', 'Polres TTS').'.')
+@section('description', 'Persyaratan, prosedur, biaya, jadwal, dan lokasi informasi pendidikan dan layanan di '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').'.')
 
 @section('content')
     <x-site.page-hero title="Informasi Layanan" :crumbs="['Layanan' => null, 'Informasi Layanan' => null]"
@@ -35,11 +35,6 @@
                     @endforeach
                 </div>
             @endif
-            <div class="call-110 mt-5">
-                <span class="num">110</span>
-                <div class="flex-grow-1"><div class="fw-bold fs-5 text-white">Butuh bantuan darurat?</div><div class="text-white-50">Hubungi layanan darurat kepolisian 24 jam, bebas pulsa.</div></div>
-                <a href="tel:110" class="btn btn-gold btn-lg"><i class="bi bi-telephone-fill me-1"></i>Telepon 110</a>
-            </div>
         </div>
     </section>
 @endsection

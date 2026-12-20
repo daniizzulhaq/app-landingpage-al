@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', $service->nama)
-@section('description', $service->deskripsi ?: 'Persyaratan dan prosedur '.$service->nama.' di '.setting('site_name', 'Polres TTS').'.')
+@section('description', $service->deskripsi ?: 'Persyaratan dan prosedur '.$service->nama.' di '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').'.')
 
 @section('content')
     @php

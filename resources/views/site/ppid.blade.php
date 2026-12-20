@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', 'PPID — Informasi Publik')
-@section('description', 'Pejabat Pengelola Informasi dan Dokumentasi (PPID) '.setting('site_name', 'Polres TTS').': dokumen informasi publik dan permohonan informasi.')
+@section('description', 'Pejabat Pengelola Informasi dan Dokumentasi (PPID) '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').': dokumen informasi publik dan permohonan informasi.')
 
 @section('content')
     <x-site.page-hero title="PPID" :crumbs="['Informasi Publik' => null, 'PPID' => null]"

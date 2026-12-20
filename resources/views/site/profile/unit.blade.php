@@ -1,11 +1,11 @@
 @extends('layouts.public')
 @section('title', $unit->name)
-@section('description', $unit->deskripsi ?: $unit->name.' '.setting('site_tagline', 'Polres TTS'))
+@section('description', $unit->deskripsi ?: $unit->name.' '.setting('site_tagline', 'Puslatdiksarmil'))
 @section('og_image', $unit->foto ? media_url($unit->foto) : '')
 
 @section('content')
     @php
-        $parent = $unit->type === 'polsek' ? ['Direktori Polsek' => route('site.polsek')] : ['Satuan Kerja' => route('site.units.index')];
+        $parent = $unit->type === 'sekolah' ? ['Sekolah Pendidikan' => route('site.schools')] : ['Satuan Kerja' => route('site.units.index')];
     @endphp
     <x-site.page-hero :title="$unit->name" :subtitle="$unit->deskripsi" :crumbs="['Profil' => null] + $parent + [$unit->name => null]" />
 
@@ -66,7 +66,7 @@
                             @if ($unit->wilayah_pelayanan)<li><span class="ic"><i class="bi bi-map"></i></span><div><div class="lbl">Wilayah Pelayanan</div><div class="val" style="white-space:pre-line">{{ $unit->wilayah_pelayanan }}</div></div></li>@endif
                             <li><span class="ic"><i class="bi bi-telephone-fill"></i></span><div><div class="lbl">Darurat</div><a href="tel:110" class="val">110</a></div></li>
                         </ul>
-                        @if ($unit->type === 'polsek' || $unit->maps_url)
+                        @if ($unit->type === 'sekolah' || $unit->maps_url)
                             <a href="{{ $unit->directionsUrl() }}" target="_blank" rel="noopener" class="btn btn-navy w-100 mt-3"><i class="bi bi-sign-turn-right me-1"></i>Petunjuk Arah</a>
                         @endif
                     </div>

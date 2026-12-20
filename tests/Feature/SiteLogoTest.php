@@ -15,9 +15,9 @@ class SiteLogoTest extends TestCase
 
         $url = site_logo_url();
 
-        $this->assertStringStartsWith(asset('img/logo-polda-ntt.png').'?v=', $url);
+        $this->assertStringStartsWith(asset('img/logo-puslatdiksarmil.png').'?v=', $url);
         $this->assertStringNotContainsString('/storage/', $url);
-        $version = substr(hash_file('sha256', public_path('img/logo-polda-ntt.png')), 0, 12);
+        $version = substr(hash_file('sha256', public_path('img/logo-puslatdiksarmil.png')), 0, 12);
         $this->assertStringEndsWith('?v='.$version, $url);
     }
 
@@ -26,7 +26,7 @@ class SiteLogoTest extends TestCase
         Storage::fake('public');
         app()->instance('settings.memo', ['logo' => 'settings/logo-polda-ntt.png']);
 
-        $this->assertStringStartsWith(asset('img/logo-polda-ntt.png').'?v=', site_logo_url());
+        $this->assertStringStartsWith(asset('img/logo-puslatdiksarmil.png').'?v=', site_logo_url());
     }
 
     public function test_admin_uploaded_logo_is_preserved(): void
@@ -45,7 +45,7 @@ class SiteLogoTest extends TestCase
         foreach ([null, 'settings/missing.webp'] as $path) {
             app()->instance('settings.memo', ['logo' => $path]);
 
-            $this->assertStringStartsWith(asset('img/logo-polda-ntt.png').'?v=', site_logo_url());
+            $this->assertStringStartsWith(asset('img/logo-puslatdiksarmil.png').'?v=', site_logo_url());
         }
     }
 }

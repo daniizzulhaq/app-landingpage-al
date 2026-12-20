@@ -21,7 +21,7 @@ class PageController extends Controller
             Page::firstOrCreate(['key' => $key], ['judul' => $judul]);
         }
 
-        return view('admin.pages.index', ['pages' => Page::orderByRaw("FIELD(`key`, '".implode("','", array_keys(Page::KEYS))."')")->get()]);
+        return view('admin.pages.index', ['pages' => Page::whereIn('key', array_keys(Page::KEYS))->orderByRaw("FIELD(`key`, '".implode("','", array_keys(Page::KEYS))."')")->get()]);
     }
 
     public function edit(Page $page)

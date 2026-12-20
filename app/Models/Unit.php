@@ -11,10 +11,10 @@ class Unit extends Model
     use HasSlug;
 
     public const TYPES = [
-        'bag' => 'Bagian',
-        'sat' => 'Satuan',
-        'sie' => 'Seksi',
-        'polsek' => 'Polsek',
+        'departemen' => 'Departemen',
+        'sekolah' => 'Sekolah Pendidikan',
+        'staf' => 'Staf',
+        'pendukung' => 'Satuan Pendukung',
     ];
 
     protected string $slugSource = 'name';

@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\Agenda;
 use App\Models\Album;
-use App\Models\Official;
-use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Slider;
@@ -20,11 +18,10 @@ class HomeController extends Controller
             ->with(['category', 'unit'])->latestPublished()->limit($limit)->get();
 
         return view('site.home', [
+            'reports' => \App\Models\ActivityReport::published()->with('unit')->orderByDesc('tanggal')->limit(3)->get(),
             'sliders' => Slider::active()->get(),
             'announcements' => Post::published()->ofType(Post::TYPE_PENGUMUMAN)->where('is_penting', true)->latestPublished()->limit(5)->get(),
             'services' => Service::ordered()->limit(4)->get(),
-            'kapolres' => Official::kapolresForDisplay(),
-            'sambutan' => Page::sambutanKapolresForDisplay(),
             'berita' => $posts(Post::TYPE_BERITA, 5),
             'kegiatan' => $posts(Post::TYPE_KEGIATAN, 4),
             'agendas' => Agenda::published()->upcoming()->limit(4)->get(),

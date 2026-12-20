@@ -58,7 +58,7 @@
                 <div class="card mb-3"><div class="card-body">
                     <x-admin.select name="category_id" label="Kategori" :options="$categories" :value="$post->category_id" placeholder="— Tanpa kategori —" />
                     @if ($super)
-                        <x-admin.select name="unit_id" label="Unit" :options="$units" :value="$post->unit_id" placeholder="— Polres (umum) —" />
+                        <x-admin.select name="unit_id" label="Unit" :options="$units" :value="$post->unit_id" placeholder="— Puslatdiksarmil (umum) —" />
                     @else
                         <div class="mb-3">
                             <label class="form-label">Unit</label>

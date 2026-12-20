@@ -1,4 +1,18 @@
-# Website Profil Polres TTS
+# Portal Puslatdiksarmil TNI Angkatan Laut
+
+## Pelaporan kegiatan satuan
+
+Tampilan publik menggunakan header putih, foto kapal TNI AL, biru laut dengan aksen emas, kartu konten, dan galeri berbentuk mosaik. Beranda menampilkan laporan satuan yang sudah tayang, berita, galeri, agenda, dan edukasi. Gaya publik berada di `public/css/naval.css`, panel admin di `public/css/naval-admin.css`. Foto hero `public/img/navy-martadinata.jpg` merupakan dokumentasi historis KRI Raden Eddy Martadinata pada RIMPAC 2024, karya Terrin Hartman / U.S. Navy berstatus domain publik. Sumber dan ketentuan penggunaan dicatat pada `public/img/navy-martadinata.LICENSE.txt`; kredit sumber juga tampil pada foto.
+
+Jalankan `php artisan migrate --force` setelah memperbarui kode. Migrasi menambahkan tabel laporan, halaman Tentang TNI Angkatan Laut, serta identitas dan logo Puslatdiksarmil. Logo sumber tersedia sebagai `public/img/logo-puslatdiksarmil.png` dan otomatis digunakan pada situs, panel admin, favicon, serta gambar bagikan bawaan.
+
+Admin satuan masuk ke **Pelaporan Kegiatan Satuan**, memilih jenis kegiatan, mengisi tanggal, lokasi, uraian, serta mengunggah foto/video atau tautan YouTube. **Simpan Draf** menyimpan tanpa publikasi; **Kirim untuk Persetujuan** meneruskan laporan ke Super Admin. Super Admin meninjau melalui **Menunggu Approval** atau daftar laporan, lalu menyetujui atau mengembalikan dengan catatan revisi. Pengaturan wajib persetujuan yang sudah ada tetap berlaku.
+
+Laporan yang tayang dapat diakses di `/pelaporan-kegiatan`, dengan filter satuan, jenis kegiatan, dan dokumentasi. Foto otomatis muncul di `/galeri/foto`; video di `/galeri/video`. Konten draf, menunggu persetujuan, dikembalikan, atau dijadwalkan di masa depan tidak muncul di halaman publik. Isi Tentang dapat diubah melalui **Halaman Statis → Tentang TNI Angkatan Laut**.
+
+Foto: JPG/PNG/WebP, maksimal 5 MB per foto dan 20 foto per laporan. Video: MP4/WebM, maksimal 50 MB, atau gunakan tautan YouTube. `public/.user.ini` mengatur batas PHP untuk hosting FPM/CGI; sesuaikan batas unggahan di panel hosting jika pengaturannya dikunci. Untuk server lokal dengan video hingga 50 MB, jalankan dari folder `public`: `php -d upload_max_filesize=50M -d post_max_size=160M -S 127.0.0.1:8000 ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php`.
+
+Bagian di bawah merupakan dokumentasi dasar aplikasi asal dan masih memuat contoh data Polres yang dapat disesuaikan lewat panel admin.
 
 Website profil resmi **Polres Timor Tengah Selatan**: halaman publik model landing page + panel admin dengan alur persetujuan konten.
 

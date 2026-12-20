@@ -1,6 +1,6 @@
 @extends('layouts.public')
 @section('title', $album->judul)
-@section('description', $album->deskripsi ?: 'Album foto '.$album->judul.' — '.setting('site_name', 'Polres TTS').'.')
+@section('description', $album->deskripsi ?: 'Album foto '.$album->judul.' — '.setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL').'.')
 @section('og_image', $album->photos->first() ? media_url($album->photos->first()->path) : '')
 
 @section('content')

@@ -28,9 +28,9 @@ class PublicSiteTest extends TestCase
         $urls = [
             route('home'),
             route('site.profile'), route('site.leaders'), route('site.structure'),
-            route('site.units.index'), route('site.units.show', Unit::where('type', 'sat')->first()->slug),
-            route('site.units.show', Unit::where('type', 'polsek')->first()->slug),
-            route('site.polsek'), route('site.polsek', ['q' => 'Contoh 2']),
+            route('site.units.index'), route('site.units.show', Unit::where('type', 'sekolah')->first()->slug),
+            route('site.units.show', Unit::where('type', 'departemen')->first()->slug),
+            route('site.schools'), route('site.schools', ['q' => 'Contoh 2']),
             route('site.services.index'), route('site.services.show', Service::first()->slug),
             route('site.complaints'), route('site.faq'),
             route('site.agenda'), route('site.agenda', ['arsip' => 1]),
@@ -40,7 +40,7 @@ class PublicSiteTest extends TestCase
         ];
         foreach (array_keys(Post::TYPES) as $type) {
             $urls[] = route('site.posts.index', $type);
-            $urls[] = route('site.posts.index', [$type, 'kategori' => 'kamtibmas', 'q' => 'contoh']);
+            $urls[] = route('site.posts.index', [$type, 'kategori' => 'pendidikan-militer', 'q' => 'contoh']);
             $urls[] = $post($type)->url();
         }
 
@@ -63,7 +63,7 @@ class PublicSiteTest extends TestCase
 
         $this->get(route('home'))->assertOk()->assertSee('Slide Uji')->assertSee('Video Uji')
             ->assertSee('Contoh Pengumuman: Jadwal Pelayanan')
-            ->assertSee('Berita terbaru')->assertSee('Agenda')->assertSee('Edukasi kamtibmas')->assertSee('Galeri');
+            ->assertSee('Berita terbaru')->assertSee('Agenda')->assertSee('Edukasi & pembinaan', false)->assertSee('Galeri');
         $this->get(route('site.gallery.album', $album->slug))->assertOk()->assertSee('Keterangan uji');
         $this->get(route('site.gallery.videos'))->assertOk()->assertSee('youtube-nocookie.com/embed/dQw4w9WgXcQ', false);
         $this->get($post->url())->assertOk()->assertSee('Foto galeri uji')->assertSee('wa.me', false);
@@ -110,7 +110,7 @@ class PublicSiteTest extends TestCase
 
     public function test_ppid_request_form(): void
     {
-        $data = ['nama' => 'Warga Uji', 'kontak' => '08123456789', 'informasi_diminta' => 'Data statistik layanan SKCK tahun lalu', 'tujuan' => 'Penelitian skripsi'];
+        $data = ['nama' => 'Warga Uji', 'kontak' => '08123456789', 'informasi_diminta' => 'Data kegiatan pendidikan tahun lalu', 'tujuan' => 'Penelitian skripsi'];
 
         $this->post(route('site.ppid.store'), $data)->assertRedirect();
         $this->assertDatabaseHas('information_requests', ['nama' => 'Warga Uji', 'status' => 'baru']);

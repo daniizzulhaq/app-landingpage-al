@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\OfficialRequest;
 use App\Models\Official;
+use App\Models\Setting;
 use App\Models\Unit;
 use App\Services\ImageService;
 use App\Support\Html;
@@ -22,7 +23,7 @@ class OfficialController extends Controller
             ->when($request->filled('q'), fn ($q) => $q->where(fn ($w) => $w->where('nama', 'like', '%'.$request->q.'%')->orWhere('jabatan', 'like', '%'.$request->q.'%')))
             ->when($request->filled('level'), fn ($q) => $q->where('level', $request->level))
             ->when($request->filled('unit_id'), fn ($q) => $q->where('unit_id', $request->unit_id))
-            ->orderByRaw("FIELD(level, 'kapolres', 'wakapolres', 'pejabat')")
+            ->orderByRaw("FIELD(level, 'komandan', 'wadan', 'pejabat')")
             ->orderBy('urutan')
             ->paginate(20)->withQueryString();
 
@@ -38,7 +39,8 @@ class OfficialController extends Controller
     {
         $data = $this->payload($request);
         $data['foto'] = $request->hasFile('foto') ? $this->images->store($request->file('foto'), 'officials') : null;
-        Official::create($data);
+        $official = Official::create($data);
+        $this->syncCommander($official);
 
         return redirect()->route('admin.officials.index')->with('success', 'Data pejabat berhasil ditambahkan.');
     }
@@ -59,6 +61,7 @@ class OfficialController extends Controller
             $data['foto'] = $this->images->replace($request->file('foto'), $official->foto, 'officials');
         }
         $official->update($data);
+        $this->syncCommander($official);
 
         return redirect()->route('admin.officials.index')->with('success', 'Data pejabat berhasil diperbarui.');
     }
@@ -77,5 +80,15 @@ class OfficialController extends Controller
         $data['urutan'] = $data['urutan'] ?? 0;
 
         return Html::cleanFields($data, ['tugas']);
+    }
+
+    private function syncCommander(Official $official): void
+    {
+        if ($official->level !== 'komandan') {
+            return;
+        }
+        foreach (['commander_name' => 'nama', 'commander_rank' => 'pangkat', 'commander_position' => 'jabatan', 'commander_photo' => 'foto'] as $key => $attribute) {
+            Setting::put($key, $official->{$attribute});
+        }
     }
 }
