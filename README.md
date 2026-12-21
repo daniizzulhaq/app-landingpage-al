@@ -2,6 +2,8 @@
 
 ## RB/ZI, Profil, Satuan, dan Galeri
 
+Jika migrasi RB/ZI di hosting pernah gagal dengan `foreach() argument must be of type array|object, null given`, unggah versi terbaru `database/migrations/2026_12_21_000001_add_rbzi_and_gallery_sections.php` beserta `config/rbzi.php` dan `config/satuan.php`. Jalankan `php artisan optimize:clear` sebelum `php artisan migrate --force`. Migrasi yang diperbaiki tidak bergantung pada cache konfigurasi dan dapat melanjutkan kolom yang sudah terbuat, tanpa menimpa konten halaman yang telah disunting admin.
+
 Jalankan `php artisan migrate --force` dan `php artisan optimize:clear` setelah memperbarui kode. Menu **RB/ZI → Bidang** (`/bidang-rb/zi`) berisi video pengantar, enam bidang perubahan, berita, dan dokumen Zona Integritas. `/zona-integritas` mengarah ke halaman ini. **Survei Kepuasan** (`/survey`) membuka formulir SKM resmi Kodiklatal sesuai referensi; judul, tautan formulir, video MP4/WebM, dan sampulnya dapat diganti melalui **Pengaturan → RB/ZI**. Video bawaan menggunakan sumber daring Kodiklatal.
 
 Pengantar dan enam bidang RB/ZI, profil satuan Kodiklatal, serta Visi & Misi, Tugas & Fungsi, dan Sejarah dapat disunting melalui **Halaman Statis**. Profil satuan baru berisi pengantar singkat dan tautan profil resmi; lengkapi isinya dengan materi resmi melalui admin. Pada **Berita/Kegiatan**, pilih **Bidang RB/ZI** untuk memasukkan publikasi ke bidang yang sesuai; pilihan **Publikasi Umum Zona Integritas** tampil pada halaman utama RB/ZI. Alur persetujuan dan jadwal publikasi tetap berlaku.
