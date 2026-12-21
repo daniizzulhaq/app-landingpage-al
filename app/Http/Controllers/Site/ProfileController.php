@@ -11,6 +11,25 @@ use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
+    public function section(string $section)
+    {
+        $key = ['visi-misi' => 'visi_misi', 'tugas-fungsi' => 'tugas_fungsi', 'sejarah-singkat' => 'sejarah'][$section] ?? null;
+        abort_unless($key, 404);
+
+        return view('site.profile.section', [
+            'page' => Page::byKey($key) ?? new Page(['key' => $key, 'judul' => Page::KEYS[$key]]),
+            'title' => ['visi-misi' => 'Visi & Misi', 'tugas-fungsi' => 'Tugas & Fungsi', 'sejarah-singkat' => 'Sejarah Singkat'][$section],
+        ]);
+    }
+
+    public function relatedUnit(string $slug)
+    {
+        $unit = config('satuan')[$slug] ?? null;
+        abort_unless($unit, 404);
+
+        return view('site.profile.related-unit', ['unit' => $unit, 'slug' => $slug, 'page' => Page::byKey('satuan_'.str_replace('-', '_', $slug))]);
+    }
+
     /** Profil Puslatdiksarmil: sejarah, visi misi, tugas & fungsi, lingkup pendidikan. */
     public function profile()
     {

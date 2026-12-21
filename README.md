@@ -1,5 +1,19 @@
 # Portal Puslatdiksarmil TNI Angkatan Laut
 
+## RB/ZI, Profil, Satuan, dan Galeri
+
+Jalankan `php artisan migrate --force` dan `php artisan optimize:clear` setelah memperbarui kode. Menu **RB/ZI → Bidang** (`/bidang-rb/zi`) berisi video pengantar, enam bidang perubahan, berita, dan dokumen Zona Integritas. `/zona-integritas` mengarah ke halaman ini. **Survei Kepuasan** (`/survey`) membuka formulir SKM resmi Kodiklatal sesuai referensi; judul, tautan formulir, video MP4/WebM, dan sampulnya dapat diganti melalui **Pengaturan → RB/ZI**. Video bawaan menggunakan sumber daring Kodiklatal.
+
+Pengantar dan enam bidang RB/ZI, profil satuan Kodiklatal, serta Visi & Misi, Tugas & Fungsi, dan Sejarah dapat disunting melalui **Halaman Statis**. Profil satuan baru berisi pengantar singkat dan tautan profil resmi; lengkapi isinya dengan materi resmi melalui admin. Pada **Berita/Kegiatan**, pilih **Bidang RB/ZI** untuk memasukkan publikasi ke bidang yang sesuai; pilihan **Publikasi Umum Zona Integritas** tampil pada halaman utama RB/ZI. Alur persetujuan dan jadwal publikasi tetap berlaku.
+
+**Bidang & Ikon RB/ZI → Ubah** menyediakan unggahan ikon tersendiri (JPG/PNG/WebP, maks. 5 MB) dan ukuran 80–240 piksel per bidang, dengan ukuran awal 150 piksel. Ikon tampil besar dalam lingkaran navy di tengah atas kartu. Menghapus ikon mengembalikan logo Zona Integritas bawaan; gambar pendukung pada isi halaman tetap terpisah. Jalankan migrasi tambahan `2026_12_21_000002_add_rbzi_page_icons` melalui perintah migrasi biasa.
+
+**Pengantar RB/ZI** (`/admin/rbzi`) menyatukan label kecil, judul, paragraf pengantar, video, dan sampul. Pilih tautan berkas MP4/WebM, video unggahan (maks. 50 MB sesuai batas server), atau sembunyikan video. Judul mendukung baris baru. HTML isi pengantar dibersihkan sebelum disimpan. Video dan sampul unggahan disimpan di disk publik dan dapat diganti/dihapus dari halaman yang sama.
+
+**Komandan dari Masa ke Masa** dapat dibuka di samping Satuan Kerja pada navigasi Profil/Satuan (`/profil/komandan-dari-masa-ke-masa`). Super Admin menambahkan nama, pangkat, jabatan, foto, tahun mulai/akhir, serta keterangan melalui menu dengan nama yang sama. Kosongkan tahun akhir jika masih menjabat. Hanya entri yang diaktifkan tampil, diurutkan dari masa jabatan terbaru. Riwayat ini dikelola terpisah dari profil Komandan aktif pada beranda. Jalankan migrasi `2026_12_21_000003_create_commander_histories_table` melalui perintah migrasi biasa.
+
+Pada **Foto, Penpas & Ucapan**, pilih jenis galeri saat mengunggah album. **Majalah Digital** dan **Dokumen RB/ZI** dikelola lewat dokumen publik dengan kategori masing-masing. Daftar baru menampilkan keadaan kosong sampai admin mengunggah konten. Menu Profil, Galeri, dan Satuan mengikuti susunan referensi Kodiklatal, dengan halaman lokal dan tautan sumber resmi pada setiap profil satuan.
+
 ## Pelaporan kegiatan satuan
 
 Tampilan publik menggunakan header putih, foto kapal TNI AL, biru laut dengan aksen emas, kartu konten, dan galeri berbentuk mosaik. Beranda menampilkan laporan satuan yang sudah tayang, berita, galeri, agenda, dan edukasi. Gaya publik berada di `public/css/naval.css`, panel admin di `public/css/naval-admin.css`. Foto hero `public/img/navy-martadinata.jpg` merupakan dokumentasi historis KRI Raden Eddy Martadinata pada RIMPAC 2024, karya Terrin Hartman / U.S. Navy berstatus domain publik. Sumber dan ketentuan penggunaan dicatat pada `public/img/navy-martadinata.LICENSE.txt`; kredit sumber juga tampil pada foto.

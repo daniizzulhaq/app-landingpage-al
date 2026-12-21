@@ -1,21 +1,34 @@
 @php
     $siteName = setting('site_name', 'PUSLATDIKSARMIL KODIKLATAL');
     $tagline = setting('site_tagline', 'Pusat Latihan Pendidikan Dasar Militer');
-    $pageTitle = trim($__env->yieldContent('title'));
+    $pageTitle = html_entity_decode(trim($__env->yieldContent('title')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
     $fullTitle = $pageTitle ? $pageTitle.' | '.$siteName : $siteName.' — '.$tagline;
     $metaDesc = Str::limit(trim($__env->yieldContent('description')) ?: setting('meta_description', $tagline), 160);
     $ogImage = trim($__env->yieldContent('og_image')) ?: (setting('og_image') ? media_url(setting('og_image')) : site_logo_url());
     $logo = site_logo_url();
     $nav = [
         ['Beranda', route('home'), 'home', []],
-        ['Tentang Puslatdiksarmil', null, 'site.about|site.profile*|site.leaders|site.structure|site.units.*|site.schools', [
+        ['Profil', null, 'site.about|site.profile*|site.leaders|site.structure', [
+            ['Visi & Misi', route('site.profile.section', 'visi-misi')],
+            ['Tugas & Fungsi', route('site.profile.section', 'tugas-fungsi')],
+            ['Sejarah Singkat', route('site.profile.section', 'sejarah-singkat')],
+            ['Struktur Organisasi', route('site.structure')],
             ['Tentang Puslatdiksarmil Kodiklatal', route('site.about')],
             ['Profil Puslatdiksarmil', route('site.profile')],
             ['Profil Pimpinan', route('site.leaders')],
-            ['Struktur Organisasi', route('site.structure')],
-            ['Satuan Kerja', route('site.units.index')],
-            ['Sekolah Pendidikan', route('site.schools')],
+            ['Komandan dari Masa ke Masa', route('site.commanders')],
         ]],
+        ['Galeri', null, 'site.gallery.*', [
+            ['Video', route('site.gallery.videos')],
+            ['Penpas', route('site.gallery.collection', 'penpas')],
+            ['Ucapan', route('site.gallery.collection', 'ucapan')],
+            ['Majalah', route('site.gallery.magazines')],
+            ['Foto', route('site.gallery.photos')],
+        ]],
+        ['Satuan', null, 'site.related-units.*|site.units.*|site.schools', array_merge(
+            collect(config('satuan'))->map(fn ($unit, $slug) => [$unit['name'], route('site.related-units.show', $slug)])->values()->all(),
+            [['Satuan Kerja Puslatdiksarmil', route('site.units.index')], ['Komandan dari Masa ke Masa', route('site.commanders')], ['Sekolah Pendidikan', route('site.schools')]]
+        )],
         ['Publikasi', null, 'site.posts.*|site.agenda', [
             ['Berita dan Siaran Pers', route('site.posts.index', 'berita')],
             ['Kegiatan', route('site.posts.index', 'kegiatan')],
@@ -24,9 +37,9 @@
             ['Edukasi dan Pembinaan', route('site.posts.index', 'edukasi')],
         ]],
         ['Pelaporan Kegiatan', route('site.reports.index'), 'site.reports.*', []],
-        ['Galeri', null, 'site.gallery.*', [
-            ['Foto', route('site.gallery.photos')],
-            ['Video', route('site.gallery.videos')],
+        ['RB/ZI', null, 'site.rbzi.*', [
+            ['Bidang', route('site.rbzi.index')],
+            ['Survei Kepuasan', route('site.rbzi.survey')],
         ]],
         ['Informasi Publik', null, 'site.ppid*|site.contact|site.services.*|site.complaints|site.faq', [
             ['PPID', route('site.ppid')],
@@ -70,7 +83,7 @@
     @unless ($isHome)
         <link href="{{ asset('css/pages.css') }}?v=3" rel="stylesheet">
     @endunless
-    <link href="{{ asset('css/naval.css') }}?v=3" rel="stylesheet">
+    <link href="{{ asset('css/naval.css') }}?v=6" rel="stylesheet">
     @stack('styles')
 </head>
 <body @class(['public-site', 'home-page' => $isHome, 'public-inner' => ! $isHome])>
@@ -98,7 +111,7 @@
     <nav class="navbar navbar-expand-xl" aria-label="Navigasi utama">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
-                <img src="{{ $logo }}" alt="Logo {{ $siteName }}" width="60" height="60">
+                <img src="{{ $logo }}" alt="Logo {{ $siteName }}" width="88" height="96">
                 <span class="brand-text">
                     <span class="brand-name">PUSLATDIKSARMIL KODIKLATAL</span>
                     <span class="brand-tagline d-none d-sm-block">SEMANGAT, BERANI DAN SETIA</span>
@@ -165,6 +178,7 @@
                     <li><a href="{{ route('site.reports.index') }}">Pelaporan Kegiatan Satuan</a></li>
                     <li><a href="{{ route('site.structure') }}">Struktur Organisasi</a></li>
                     <li><a href="{{ route('site.units.index') }}">Satuan Kerja</a></li>
+                    <li><a href="{{ route('site.rbzi.index') }}">Reformasi Birokrasi / Zona Integritas</a></li>
                 </ul>
             </div>
             <div class="col-6 col-lg-2">
@@ -241,7 +255,7 @@
 </div>
 
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
-<script src="{{ asset('js/site.js') }}?v=2"></script>
+<script src="{{ asset('js/site.js') }}?v=3"></script>
 @stack('scripts')
 </body>
 </html>

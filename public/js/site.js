@@ -2,6 +2,39 @@
 (function () {
     'use strict';
 
+    /* Navy click feedback, including touch and keyboard activation. */
+    const feedbackSelector = '.site-header .nav-link, .site-header .dropdown-item, .section-navigation-links a, .btn, .fleet-button';
+    document.querySelectorAll(feedbackSelector).forEach(function (element) {
+        element.classList.add('naval-interactive');
+    });
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const showClickFeedback = function (element, clientX, clientY) {
+        if (reducedMotion.matches || element.matches(':disabled, [aria-disabled="true"]')) return;
+        const rect = element.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'naval-ripple';
+        ripple.setAttribute('aria-hidden', 'true');
+        ripple.style.setProperty('--ripple-size', (Math.hypot(rect.width, rect.height) * 2) + 'px');
+        ripple.style.setProperty('--ripple-x', (clientX - rect.left) + 'px');
+        ripple.style.setProperty('--ripple-y', (clientY - rect.top) + 'px');
+        element.querySelectorAll('.naval-ripple').forEach(function (old) { old.remove(); });
+        element.appendChild(ripple);
+        element.classList.add('is-pressed');
+        window.setTimeout(function () { ripple.remove(); element.classList.remove('is-pressed'); }, 650);
+    };
+    document.addEventListener('pointerdown', function (event) {
+        if (event.button !== 0) return;
+        const element = event.target.closest(feedbackSelector);
+        if (element) showClickFeedback(element, event.clientX, event.clientY);
+    }, { passive: true });
+    document.addEventListener('click', function (event) {
+        if (event.detail !== 0) return;
+        const element = event.target.closest(feedbackSelector);
+        if (!element) return;
+        const rect = element.getBoundingClientRect();
+        showClickFeedback(element, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+
     /* Keep the current section visible in horizontally scrollable navigation. */
     const sectionNav = document.querySelector('.section-navigation-links');
     if (sectionNav) {

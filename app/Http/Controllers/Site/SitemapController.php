@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityReport;
 use App\Models\Album;
 use App\Models\Post;
 use App\Models\Service;
@@ -27,12 +28,27 @@ class SitemapController extends Controller
             foreach (array_keys(Post::TYPES) as $type) {
                 $add(route('site.posts.index', $type), null, 'daily', '0.8');
             }
+            foreach (['site.rbzi.index', 'site.rbzi.survey', 'site.gallery.magazines', 'site.commanders'] as $name) {
+                $add(route($name), null, 'monthly', '0.7');
+            }
+            foreach (array_keys(config('rbzi.areas')) as $slug) {
+                $add(route('site.rbzi.area', $slug));
+            }
+            foreach (array_keys(config('satuan')) as $slug) {
+                $add(route('site.related-units.show', $slug));
+            }
+            foreach (['visi-misi', 'tugas-fungsi', 'sejarah-singkat'] as $section) {
+                $add(route('site.profile.section', $section));
+            }
+            foreach (['penpas', 'ucapan'] as $jenis) {
+                $add(route('site.gallery.collection', $jenis));
+            }
             Post::published()->select(['type', 'slug', 'updated_at'])->latest('published_at')->limit(5000)->get()
                 ->each(fn ($p) => $add($p->url(), $p->updated_at, 'monthly', '0.6'));
             Service::select(['slug', 'updated_at'])->get()->each(fn ($s) => $add(route('site.services.show', $s->slug), $s->updated_at, 'monthly', '0.8'));
             Unit::select(['slug', 'updated_at'])->get()->each(fn ($u) => $add(route('site.units.show', $u->slug), $u->updated_at, 'monthly', '0.5'));
             Album::published()->select(['slug', 'updated_at'])->get()->each(fn ($a) => $add(route('site.gallery.album', $a->slug), $a->updated_at, 'monthly', '0.4'));
-            \App\Models\ActivityReport::published()->select(['slug', 'updated_at'])->get()->each(fn ($report) => $add(route('site.reports.show', $report->slug), $report->updated_at));
+            ActivityReport::published()->select(['slug', 'updated_at'])->get()->each(fn ($report) => $add(route('site.reports.show', $report->slug), $report->updated_at));
 
             return view('site.sitemap', ['urls' => $urls])->render();
         });

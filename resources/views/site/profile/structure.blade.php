@@ -6,48 +6,39 @@
     <x-site.page-hero title="Struktur Organisasi" :crumbs="['Profil' => null, 'Struktur Organisasi' => null]" />
     <section class="section">
         <div class="container">
-            {{-- Pimpinan --}}
-            <div class="org-top mb-4">
-                <div class="org-node lead">
-                    <img src="{{ $komandan->fotoUrl() }}" alt="{{ $komandan->namaLengkap() }}" loading="lazy">
-                    <div class="role">{{ $komandan?->jabatan ?? 'Komandan' }}</div>
-                    <div class="who">{{ $komandan?->namaLengkap() ?? '(diisi admin)' }}</div>
+            <div class="organisation-chart" aria-label="Bagan struktur organisasi dari atas ke bawah">
+                <ol class="organisation-leadership">
+                    <li>
+                        <article class="organisation-leader">
+                            <img src="{{ $komandan->fotoUrl() }}" alt="{{ $komandan->namaLengkap() }}" loading="lazy" width="96" height="120">
+                            <div><span class="organisation-role">{{ $komandan->jabatan ?: 'Komandan' }}</span><h2>{{ $komandan->nama ?: 'Nama belum tersedia' }}</h2>@if ($komandan->pangkat)<p>{{ $komandan->pangkat }}</p>@endif</div>
+                        </article>
+                    </li>
+                    <li>
+                        <article class="organisation-leader is-deputy">
+                            <img src="{{ thumb_url($wadan?->foto, 'img/avatar.svg') }}" alt="" loading="lazy" width="80" height="100">
+                            <div><span class="organisation-role">{{ $wadan?->jabatan ?: 'Wakil Komandan' }}</span><h2>{{ $wadan?->namaLengkap() ?: 'Nama belum tersedia' }}</h2></div>
+                        </article>
+                    </li>
+                </ol>
+                <div class="organisation-groups">
+                    @foreach ($groups->filter(fn ($group) => $group['units']->isNotEmpty()) as $group)
+                        <section class="organisation-group" aria-labelledby="organisation-group-{{ $loop->iteration }}">
+                            <header><span class="organisation-group-number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><h2 id="organisation-group-{{ $loop->iteration }}">{{ $group['label'] }}</h2><span class="organisation-group-count">{{ $group['units']->count() }} satuan</span></header>
+                            <div class="organisation-unit-grid">
+                                @foreach ($group['units'] as $unit)
+                                    @php $head = $unit->officials->first(); @endphp
+                                    <a href="{{ route('site.units.show', $unit->slug) }}" class="organisation-unit">
+                                        <img src="{{ thumb_url($head?->foto, 'img/avatar.svg') }}" alt="" loading="lazy" width="60" height="72">
+                                        <span><strong>{{ $unit->name }}</strong>@if ($head?->jabatan)<span class="organisation-unit-role">{{ $head->jabatan }}</span>@endif @if ($head?->namaLengkap())<span class="organisation-unit-name">{{ $head->namaLengkap() }}</span>@endif</span>
+                                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                                    </a>
+                                @endforeach
+                            </div>
+                        </section>
+                    @endforeach
                 </div>
-                <div class="connector d-none d-lg-block"></div>
-                <div class="org-node lead mt-3 mt-lg-0">
-                    <img src="{{ thumb_url($wadan?->foto, 'img/avatar.svg') }}" alt="" loading="lazy">
-                    <div class="role">{{ $wadan?->jabatan ?? 'Wakil Komandan' }}</div>
-                    <div class="who">{{ $wadan?->namaLengkap() ?? '(diisi admin)' }}</div>
-                </div>
-                <div class="connector d-none d-lg-block"></div>
             </div>
-
-            {{-- Unit per kelompok --}}
-            <ul class="org-tree">
-                <li>
-                    <ul>
-                        @foreach ($groups as $type => $group)
-                            @continue($group['units']->isEmpty())
-                            <li>
-                                <span class="org-group-title">{{ $group['label'] }}</span>
-                                <div class="org-units">
-                                    @foreach ($group['units'] as $unit)
-                                        @php $head = $unit->officials->first(); @endphp
-                                        <div class="org-node">
-                                            <img src="{{ thumb_url($head?->foto, 'img/avatar.svg') }}" alt="" loading="lazy">
-                                            <a href="{{ route('site.units.show', $unit->slug) }}" class="min-w-0">
-                                                <div class="role">{{ $unit->name }}</div>
-                                                @if ($head)<div class="who">{{ $head->jabatan }}</div>@endif
-                                                @if ($head?->namaLengkap())<div class="who text-truncate">{{ $head->namaLengkap() }}</div>@endif
-                                            </a>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                </li>
-            </ul>
 
             @if ($bagan)
                 <div class="mt-5">

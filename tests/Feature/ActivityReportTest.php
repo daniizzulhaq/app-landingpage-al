@@ -50,7 +50,7 @@ class ActivityReportTest extends TestCase
     {
         $this->get(route('site.about'))->assertOk()->assertSee('Tentang Puslatdiksarmil Kodiklatal')->assertSee('logo-puslatdiksarmil.png')->assertSee('Puslatdiksarmil');
         $this->get(route('site.reports.index'))->assertOk()->assertSee('Pelaporan Kegiatan Satuan');
-        $this->get('/zona-integritas')->assertRedirect('/pelaporan-kegiatan');
+        $this->get('/zona-integritas')->assertRedirect('/bidang-rb/zi');
         $this->get(route('admin.reports.create'))->assertRedirect(route('admin.login'));
     }
 

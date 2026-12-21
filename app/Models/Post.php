@@ -33,7 +33,7 @@ class Post extends Model
 
     protected $fillable = [
         'type', 'unit_id', 'user_id', 'category_id', 'judul', 'slug', 'ringkasan', 'isi', 'thumbnail', 'lokasi',
-        'tanggal_kegiatan', 'lampiran', 'is_penting', 'status', 'catatan_revisi', 'approved_by', 'published_at', 'views',
+        'tanggal_kegiatan', 'lampiran', 'is_penting', 'status', 'catatan_revisi', 'approved_by', 'published_at', 'views', 'rb_bidang',
     ];
 
     protected function casts(): array

@@ -14,9 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class AlbumController extends Controller
 {
-    public function __construct(private ImageService $images, private ContentWorkflow $workflow)
-    {
-    }
+    public function __construct(private ImageService $images, private ContentWorkflow $workflow) {}
 
     public function index(Request $request)
     {
@@ -26,6 +24,7 @@ class AlbumController extends Controller
         $albums = Album::ownedBy($user)->with(['unit', 'cover'])->withCount('photos')
             ->when($request->filled('q'), fn ($q) => $q->where('judul', 'like', '%'.$request->q.'%'))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
+            ->when($request->filled('jenis'), fn ($q) => $q->where('jenis', $request->jenis))
             ->when($request->filled('unit_id') && $user->isSuperAdmin(), fn ($q) => $q->where('unit_id', $request->unit_id))
             ->orderByDesc('updated_at')
             ->paginate(15)->withQueryString();
@@ -40,7 +39,7 @@ class AlbumController extends Controller
     {
         $this->authorize('create', Album::class);
 
-        return view('admin.albums.form', $this->formData(new Album(['unit_id' => $request->user()->unit_id, 'tanggal' => now()])));
+        return view('admin.albums.form', $this->formData(new Album(['unit_id' => $request->user()->unit_id, 'tanggal' => now(), 'jenis' => in_array($request->query('jenis'), array_keys(Album::TYPES), true) ? $request->query('jenis') : 'foto'])));
     }
 
     public function store(AlbumRequest $request)
@@ -48,7 +47,7 @@ class AlbumController extends Controller
         $user = $request->user();
 
         $album = DB::transaction(function () use ($request, $user) {
-            $album = new Album($request->safe()->only(['judul', 'deskripsi', 'tanggal']));
+            $album = new Album($request->safe()->only(['judul', 'deskripsi', 'tanggal', 'jenis']));
             $album->user_id = $user->id;
             $album->unit_id = $user->isSuperAdmin() ? $request->validated('unit_id') : $user->unit_id;
             $album->forceFill($this->workflow->statusFor($user, $request->validated('action')));
@@ -74,7 +73,7 @@ class AlbumController extends Controller
         $user = $request->user();
 
         DB::transaction(function () use ($request, $album, $user) {
-            $album->fill($request->safe()->only(['judul', 'deskripsi', 'tanggal']));
+            $album->fill($request->safe()->only(['judul', 'deskripsi', 'tanggal', 'jenis']));
             if ($user->isSuperAdmin()) {
                 $album->unit_id = $request->validated('unit_id');
             }

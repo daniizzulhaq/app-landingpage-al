@@ -26,6 +26,7 @@
                         <x-admin.input type="date" name="tanggal" label="Tanggal" :value="optional($album->tanggal)->format('Y-m-d')" col="col-md-4 mb-3" />
                     </div>
                     <x-admin.textarea name="deskripsi" label="Deskripsi" :value="$album->deskripsi" rows="2" />
+                    <x-admin.select name="jenis" label="Jenis galeri" :options="App\Models\Album::TYPES" :value="$album->jenis ?: 'foto'" required />
                     @if ($super)
                         <x-admin.select name="unit_id" label="Unit" :options="$units" :value="$album->unit_id" placeholder="— Puslatdiksarmil (umum) —" />
                     @else

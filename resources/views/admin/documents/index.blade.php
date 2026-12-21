@@ -1,9 +1,9 @@
 @extends('layouts.admin')
-@section('title', 'Dokumen PPID')
+@section('title', App\Models\Document::CATEGORIES[request('kategori')] ?? 'Dokumen Publik')
 
 @section('content')
-    <x-admin.page-header title="Dokumen PPID">
-        <a href="{{ route('admin.documents.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Dokumen</a>
+    <x-admin.page-header :title="App\Models\Document::CATEGORIES[request('kategori')] ?? 'Dokumen Publik'">
+        <a href="{{ route('admin.documents.create', request()->only('kategori')) }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Dokumen</a>
     </x-admin.page-header>
     <x-admin.filter placeholder="Cari judul dokumen...">
         <div class="col-6 col-md-3">

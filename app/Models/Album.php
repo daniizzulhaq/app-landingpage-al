@@ -13,8 +13,10 @@ class Album extends Model
 {
     use BelongsToUnit, HasApproval, HasSlug;
 
+    public const TYPES = ['foto' => 'Foto', 'penpas' => 'Penpas', 'ucapan' => 'Ucapan'];
+
     protected $fillable = [
-        'unit_id', 'user_id', 'judul', 'slug', 'deskripsi', 'tanggal', 'status', 'catatan_revisi', 'approved_by', 'published_at',
+        'unit_id', 'user_id', 'judul', 'slug', 'deskripsi', 'tanggal', 'status', 'catatan_revisi', 'approved_by', 'published_at', 'jenis',
     ];
 
     protected function casts(): array

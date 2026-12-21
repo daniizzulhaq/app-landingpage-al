@@ -10,7 +10,9 @@
     $group = match (true) {
         request()->routeIs('site.about') => 'tentang',
         request()->routeIs('site.reports.*') => 'laporan',
-        request()->routeIs('site.profile', 'site.leaders', 'site.structure', 'site.units.*', 'site.schools') => 'profil',
+        request()->routeIs('site.related-units.*') => 'satuan',
+        request()->routeIs('site.profile*', 'site.leaders', 'site.structure', 'site.units.*', 'site.schools', 'site.commanders') => 'profil',
+        request()->routeIs('site.rbzi.*') => 'rbzi',
         request()->routeIs('site.services.*', 'site.complaints', 'site.faq') => 'layanan',
         request()->routeIs('site.posts.*', 'site.agenda') => 'publikasi',
         request()->routeIs('site.gallery.*') => 'galeri',
@@ -21,6 +23,8 @@
         'tentang' => ['TNI ANGKATAN LAUT', 'bi-compass', 'Mengenal kegiatan satuan dan keterbukaan informasi publik.'],
         'laporan' => ['KETERBUKAAN INFORMASI PUBLIK', 'bi-clipboard-data', 'Laporan kegiatan satuan dalam dokumentasi foto dan video yang dapat diakses masyarakat.'],
         'profil' => ['MENGENAL KESATUAN', 'bi-compass', 'Mengenal lebih dekat organisasi dan pengabdian Puslatdiksarmil.'],
+        'satuan' => ['SATUAN KODIKLATAL', 'bi-building', 'Mengenal satuan di lingkungan Kodiklatal.'],
+        'rbzi' => ['BERSIH, AKUNTABEL, MELAYANI', 'bi-shield-check', 'Reformasi Birokrasi dan Zona Integritas melalui enam bidang perubahan.'],
         'layanan' => ['LAYANAN & INFORMASI', 'bi-person-vcard', 'Akses informasi layanan dan kanal komunikasi yang tersedia.'],
         'publikasi' => ['INFORMASI & PUBLIKASI', 'bi-newspaper', 'Kabar, kegiatan, dan informasi terkini dari satuan.'],
         'galeri' => ['CERITA DALAM LENSA', 'bi-camera', 'Dokumentasi kebersamaan, pelayanan, dan pengabdian di tengah masyarakat.'],
@@ -39,10 +43,15 @@
             ['Galeri Video', route('site.gallery.videos'), false],
         ],
         'profil' => [
+            ['Visi & Misi', route('site.profile.section', 'visi-misi'), request()->route('section') === 'visi-misi'],
+            ['Tugas & Fungsi', route('site.profile.section', 'tugas-fungsi'), request()->route('section') === 'tugas-fungsi'],
+            ['Sejarah Singkat', route('site.profile.section', 'sejarah-singkat'), request()->route('section') === 'sejarah-singkat'],
             ['Tentang Puslatdiksarmil', route('site.about'), request()->routeIs('site.about')],
             ['Struktur Organisasi', route('site.structure'), request()->routeIs('site.structure')],
             ['Satuan Kerja', route('site.units.index'), request()->routeIs('site.units.*') && ! $isSekolah],
+            ['Komandan dari Masa ke Masa', route('site.commanders'), request()->routeIs('site.commanders')],
         ],
+        'satuan' => collect(config('satuan'))->map(fn ($unit, $slug) => [$unit['name'], route('site.related-units.show', $slug), request()->route('slug') === $slug])->values()->all(),
         'layanan' => [
             ['Informasi Layanan', route('site.services.index'), request()->routeIs('site.services.*')],
             ['Pengaduan & Bantuan', route('site.complaints'), request()->routeIs('site.complaints')],
@@ -58,6 +67,13 @@
         'galeri' => [
             ['Galeri Foto', route('site.gallery.photos'), request()->routeIs('site.gallery.photos', 'site.gallery.album')],
             ['Galeri Video', route('site.gallery.videos'), request()->routeIs('site.gallery.videos')],
+            ['Penpas', route('site.gallery.collection', 'penpas'), request()->route('jenis') === 'penpas'],
+            ['Ucapan', route('site.gallery.collection', 'ucapan'), request()->route('jenis') === 'ucapan'],
+            ['Majalah', route('site.gallery.magazines'), request()->routeIs('site.gallery.magazines')],
+        ],
+        'rbzi' => [
+            ['Bidang RB/ZI', route('site.rbzi.index'), request()->routeIs('site.rbzi.index', 'site.rbzi.area')],
+            ['Survei Kepuasan', route('site.rbzi.survey'), request()->routeIs('site.rbzi.survey')],
         ],
         'informasi' => [
             ['PPID & Informasi Publik', route('site.ppid'), request()->routeIs('site.ppid*')],

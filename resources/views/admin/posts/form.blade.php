@@ -57,6 +57,7 @@
             <div class="col-lg-4">
                 <div class="card mb-3"><div class="card-body">
                     <x-admin.select name="category_id" label="Kategori" :options="$categories" :value="$post->category_id" placeholder="— Tanpa kategori —" />
+                    <x-admin.select name="rb_bidang" label="Bidang RB/ZI (opsional)" :options="['umum' => 'Publikasi Umum Zona Integritas'] + collect(config('rbzi.areas'))->mapWithKeys(fn ($area, $slug) => [$slug => $area['title']])->all()" :value="$post->rb_bidang" placeholder="— Bukan publikasi RB/ZI —" />
                     @if ($super)
                         <x-admin.select name="unit_id" label="Unit" :options="$units" :value="$post->unit_id" placeholder="— Puslatdiksarmil (umum) —" />
                     @else

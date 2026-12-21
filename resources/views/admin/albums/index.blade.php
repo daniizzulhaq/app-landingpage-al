@@ -1,14 +1,15 @@
 @extends('layouts.admin')
-@section('title', 'Album Foto')
+@section('title', 'Galeri Foto, Penpas & Ucapan')
 
 @section('content')
-    <x-admin.page-header title="Album Foto">
+    <x-admin.page-header title="Galeri Foto, Penpas & Ucapan">
         @can('create', App\Models\Album::class)
-            <a href="{{ route('admin.albums.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Album</a>
+            <a href="{{ route('admin.albums.create', request()->only('jenis')) }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Album</a>
         @endcan
     </x-admin.page-header>
 
     <x-admin.filter placeholder="Cari judul album...">
+        <div class="col-6 col-md-2"><select name="jenis" class="form-select" aria-label="Jenis galeri"><option value="">Semua jenis galeri</option>@foreach (App\Models\Album::TYPES as $key => $label)<option value="{{ $key }}" @selected(request('jenis') === $key)>{{ $label }}</option>@endforeach</select></div>
         <div class="col-6 col-md-2">
             <select name="status" class="form-select" aria-label="Status">
                 <option value="">Semua status</option>
@@ -38,6 +39,7 @@
                     <tr>
                         <td><img src="{{ thumb_url($a->cover?->path) }}" class="table-thumb" alt="" loading="lazy"></td>
                         <td><div class="fw-semibold">{{ $a->judul }}</div><div class="small text-muted">{{ tgl($a->tanggal) }}</div>
+                            <span class="badge text-bg-light">{{ App\Models\Album::TYPES[$a->jenis] ?? 'Foto' }}</span>
                             @if ($a->status === 'rejected' && $a->catatan_revisi)<div class="small text-danger"><i class="bi bi-chat-left-text"></i> {{ Str::limit($a->catatan_revisi, 100) }}</div>@endif
                         </td>
                         <td class="d-none d-md-table-cell small">{{ $a->unit?->name ?? '-' }}</td>

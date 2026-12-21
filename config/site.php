@@ -51,6 +51,12 @@ return [
             'bagan_struktur' => ['label' => 'Gambar bagan struktur organisasi', 'type' => 'image'],
             'ppid_standar_pelayanan' => ['label' => 'Standar pelayanan PPID', 'type' => 'editor', 'rules' => 'nullable|string|max:30000'],
         ],
+        'RB/ZI' => [
+            'rbzi_video_url' => ['label' => 'URL video pengantar RB/ZI (MP4/WebM)', 'type' => 'url', 'rules' => 'nullable|url:http,https|max:2000', 'help' => 'Gunakan URL berkas video, bukan halaman YouTube. Bawaan: video resmi Kodiklatal.'],
+            'rbzi_video_poster' => ['label' => 'URL sampul video RB/ZI', 'type' => 'url', 'rules' => 'nullable|url:http,https|max:2000'],
+            'rbzi_survey_title' => ['label' => 'Judul survei kepuasan', 'type' => 'text', 'rules' => 'nullable|string|max:200'],
+            'rbzi_survey_url' => ['label' => 'URL formulir survei kepuasan', 'type' => 'url', 'rules' => 'nullable|url:http,https|max:2000', 'help' => 'Bawaan: formulir SKM Kodiklatal pada halaman referensi. Ganti dengan formulir satuan jika tersedia.'],
+        ],
         'Sistem' => [
             'require_approval' => ['label' => 'Konten Admin Unit wajib disetujui Super Admin sebelum tampil', 'type' => 'boolean'],
         ],

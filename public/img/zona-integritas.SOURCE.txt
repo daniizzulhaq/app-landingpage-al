@@ -1,0 +1,5 @@
+Logo Zona Integritas, digunakan sebagai ikon bawaan bidang RB/ZI sesuai referensi pengguna.
+Sumber: https://kodiklatal.tnial.mil.id/frontend/assets/img/logo/logozi.png
+Halaman referensi: https://kodiklatal.tnial.mil.id/bidang-rb/zi
+Diambil: 21 Desember 2026.
+Logo dapat diganti per bidang melalui Admin > Bidang & Ikon RB/ZI.

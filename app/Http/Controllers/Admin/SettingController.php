@@ -4,22 +4,25 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\SettingRequest;
-use App\Models\Setting;
 use App\Models\Official;
+use App\Models\Setting;
 use App\Services\ImageService;
 use App\Support\Html;
 
 class SettingController extends Controller
 {
-    public function __construct(private ImageService $images)
-    {
-    }
+    public function __construct(private ImageService $images) {}
 
     public function edit()
     {
         return view('admin.settings.edit', [
             'groups' => config('site.settings'),
-            'values' => array_replace(config('homepage'), Setting::pluck('value', 'key')->all()),
+            'values' => array_replace(config('homepage'), [
+                'rbzi_video_url' => config('rbzi.video_url'),
+                'rbzi_video_poster' => config('rbzi.video_poster'),
+                'rbzi_survey_url' => config('rbzi.survey_url'),
+                'rbzi_survey_title' => 'Survei Kepuasan Masyarakat (SKM) Kodiklatal',
+            ], Setting::pluck('value', 'key')->all()),
         ]);
     }
 

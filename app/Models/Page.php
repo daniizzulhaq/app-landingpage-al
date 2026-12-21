@@ -12,9 +12,40 @@ class Page extends Model
         'visi_misi' => 'Visi dan Misi',
         'tugas_fungsi' => 'Tugas dan Fungsi',
         'lingkup_pendidikan' => 'Lingkup Pendidikan',
+        'rb_zi' => 'Reformasi Birokrasi / Zona Integritas',
+        'rb_manajemen_perubahan' => 'RB/ZI — Manajemen Perubahan',
+        'rb_penataan_tata_laksana' => 'RB/ZI — Penataan Tata Laksana',
+        'rb_penataan_manajemen_sdm' => 'RB/ZI — Penataan Manajemen SDM',
+        'rb_penguatan_akuntabilitas' => 'RB/ZI — Penguatan Akuntabilitas',
+        'rb_penguatan_pengawasan' => 'RB/ZI — Penguatan Pengawasan',
+        'rb_peningkatan_kualitas_layanan_publik' => 'RB/ZI — Peningkatan Kualitas Layanan Publik',
+        'satuan_kodikopsla' => 'Satuan — Kodikopsla',
+        'satuan_kodikmar' => 'Satuan — Kodikmar',
+        'satuan_kodikdukum' => 'Satuan — Kodikdukum',
+        'satuan_puslatdiksarmil' => 'Satuan — Puslatdiksarmil',
+        'satuan_satdik_1' => 'Satuan — Satdik 1',
+        'satuan_satdik_2' => 'Satuan — Satdik 2',
+        'satuan_satdik_3' => 'Satuan — Satdik 3',
+        'satuan_satdik_4' => 'Satuan — Satdik 4',
     ];
 
-    protected $fillable = ['key', 'judul', 'isi', 'gambar'];
+    protected $fillable = ['key', 'judul', 'isi', 'gambar', 'icon_image', 'icon_size'];
+
+    public function isRbziArea(): bool
+    {
+        return collect(array_keys(config('rbzi.areas')))
+            ->contains(fn ($slug) => $this->key === 'rb_'.str_replace('-', '_', $slug));
+    }
+
+    public function rbziIconUrl(): string
+    {
+        return media_url($this->icon_image, 'img/zona-integritas.png');
+    }
+
+    public function rbziIconSize(): int
+    {
+        return max(80, min(240, (int) ($this->icon_size ?: 150)));
+    }
 
     public static function byKey(string $key): ?self
     {

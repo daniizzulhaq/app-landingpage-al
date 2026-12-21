@@ -44,6 +44,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // ---- Khusus Super Admin ----
         Route::middleware('role:super-admin')->group(function () {
+            Route::get('rbzi', [Admin\RbziIntroController::class, 'edit'])->name('rbzi.edit');
+            Route::put('rbzi', [Admin\RbziIntroController::class, 'update'])->name('rbzi.update');
+            Route::resource('commander-histories', Admin\CommanderHistoryController::class)->except('show');
             Route::post('reports/{report}/approve', [Admin\ActivityReportController::class, 'approve'])->name('reports.approve');
             Route::post('reports/{report}/reject', [Admin\ActivityReportController::class, 'reject'])->name('reports.reject');
             Route::get('approval', [Admin\ApprovalController::class, 'index'])->name('approval.index');

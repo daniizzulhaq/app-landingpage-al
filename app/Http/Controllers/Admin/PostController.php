@@ -18,9 +18,7 @@ use Illuminate\Support\Facades\DB;
  */
 class PostController extends Controller
 {
-    public function __construct(private ImageService $images, private ContentWorkflow $workflow)
-    {
-    }
+    public function __construct(private ImageService $images, private ContentWorkflow $workflow) {}
 
     public function index(Request $request, string $type)
     {
@@ -28,7 +26,10 @@ class PostController extends Controller
         abort_if($type === Post::TYPE_PENGUMUMAN && ! $user->isSuperAdmin(), 403);
         $this->authorize('viewAny', Post::class);
 
-        $posts = Post::ofType($type)->ownedBy($user)
+        $posts = Post::query()->ownedBy($user)
+            ->when($request->boolean('rbzi'),
+                fn ($q) => $q->whereNotNull('rb_bidang')->when(! $user->isSuperAdmin(), fn ($q) => $q->where('type', '!=', Post::TYPE_PENGUMUMAN)),
+                fn ($q) => $q->ofType($type))
             ->with(['unit', 'category', 'author'])
             ->when($request->filled('q'), fn ($q) => $q->where('judul', 'like', '%'.$request->q.'%'))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->status))
@@ -50,6 +51,9 @@ class PostController extends Controller
         $this->authorize('createType', [Post::class, $type]);
 
         $post = new Post(['type' => $type, 'unit_id' => $request->user()->unit_id]);
+        if ($request->boolean('rbzi')) {
+            $post->rb_bidang = 'umum';
+        }
 
         return view('admin.posts.form', $this->formData($type, $post));
     }
@@ -155,7 +159,7 @@ class PostController extends Controller
 
     private function payload(PostRequest $request, string $type): array
     {
-        $data = $request->safe()->only(['judul', 'ringkasan', 'isi', 'category_id', 'lokasi', 'tanggal_kegiatan']);
+        $data = $request->safe()->only(['judul', 'ringkasan', 'isi', 'category_id', 'lokasi', 'tanggal_kegiatan', 'rb_bidang']);
         $data['isi'] = Html::clean($data['isi'] ?? null);
         // Penanda "penting" (tampil di strip pengumuman beranda) hanya untuk Super Admin.
         $data['is_penting'] = $request->user()->isSuperAdmin() && $request->boolean('is_penting');

@@ -7,6 +7,14 @@
                       subtitle="Departemen, sekolah, dan staf beserta tugas dan layanannya." />
     <section class="section">
         <div class="container">
+            <div class="mb-5">
+                <x-site.section-head title="Satuan Kodiklatal" />
+                <div class="row g-3">
+                    @foreach (config('satuan') as $slug => $related)
+                        <div class="col-sm-6 col-lg-4"><a href="{{ route('site.related-units.show', $slug) }}" class="quick-card"><span class="quick-icon"><i class="bi bi-building" aria-hidden="true"></i></span><span class="min-w-0"><span class="t d-block">{{ $related['name'] }}</span><span class="d">{{ $related['description'] }}</span></span></a></div>
+                    @endforeach
+                </div>
+            </div>
             @php $labels = App\Models\Unit::TYPES; @endphp
             @foreach ($groups as $type => $units)
                 @continue($units->isEmpty())

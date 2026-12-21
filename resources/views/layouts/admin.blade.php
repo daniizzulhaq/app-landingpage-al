@@ -29,19 +29,25 @@
             ['admin.posts.index', 'bi-megaphone', 'Pengumuman', $isSuper, null, ['type' => 'pengumuman']],
             ['admin.posts.index', 'bi-lightbulb', 'Edukasi', true, null, ['type' => 'edukasi']],
             ['admin.categories.index', 'bi-tags', 'Kategori', $isSuper],
-            ['admin.albums.index', 'bi-images', 'Album Foto', true],
+            ['admin.albums.index', 'bi-images', 'Foto, Penpas & Ucapan', true],
             ['admin.videos.index', 'bi-youtube', 'Video', $isSuper],
             ['admin.agendas.index', 'bi-calendar-event', 'Agenda', true],
         ]],
         ['Profil & Layanan', [
             ['admin.units.index', 'bi-diagram-3', $isSuper ? 'Unit' : 'Profil Unit', true],
             ['admin.officials.index', 'bi-person-badge', 'Pejabat', $isSuper],
+            ['admin.commander-histories.index', 'bi-clock-history', 'Komandan dari Masa ke Masa', $isSuper],
             ['admin.services.index', 'bi-card-checklist', 'Layanan', $isSuper],
             ['admin.complaint-channels.index', 'bi-headset', 'Kanal Pengaduan', $isSuper],
             ['admin.faqs.index', 'bi-question-circle', 'FAQ', $isSuper],
         ]],
         ['Informasi Publik', [
             ['admin.documents.index', 'bi-folder2-open', 'Dokumen PPID', $isSuper],
+            ['admin.documents.index', 'bi-journal-bookmark', 'Majalah Digital', $isSuper, null, ['kategori' => 'majalah']],
+            ['admin.posts.index', 'bi-shield-check', 'Publikasi RB/ZI', true, null, ['type' => 'berita', 'rbzi' => 1]],
+            ['admin.pages.index', 'bi-palette', 'Bidang & Ikon RB/ZI', $isSuper, null, ['rbzi' => 1]],
+            ['admin.rbzi.edit', 'bi-play-btn', 'Pengantar RB/ZI', $isSuper],
+            ['admin.documents.index', 'bi-file-earmark-check', 'Dokumen RB/ZI', $isSuper, null, ['kategori' => 'rb_zi']],
             ['admin.information-requests.index', 'bi-envelope-paper', 'Permohonan Informasi', $isSuper, 'requests'],
         ]],
         ['Tampilan & Sistem', [
@@ -84,6 +90,16 @@
                                 ? request()->routeIs('admin.dashboard')
                                 : request()->routeIs(Str::beforeLast($item[0], '.').'.*'));
                         $count = isset($item[4]) ? ($badges[$item[4]] ?? 0) : 0;
+                        if ($item[0] === 'admin.posts.index') {
+                            $active = $active && request()->boolean('rbzi') === isset($params['rbzi']);
+                        }
+                        if ($item[0] === 'admin.documents.index') {
+                            $active = $active && (string) request('kategori', '') === ($params['kategori'] ?? '');
+                        }
+                        if ($item[0] === 'admin.pages.index') {
+                            $isRbziPage = request()->boolean('rbzi') || (request()->route('page') instanceof \App\Models\Page && request()->route('page')->isRbziArea());
+                            $active = $active && $isRbziPage === isset($params['rbzi']);
+                        }
                     @endphp
                     <a href="{{ $url }}" class="sidebar-link {{ $active ? 'active' : '' }}">
                         <i class="bi {{ $item[1] }}"></i><span>{{ $item[2] }}</span>

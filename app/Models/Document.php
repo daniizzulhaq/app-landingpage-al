@@ -13,6 +13,8 @@ class Document extends Model
         'serta_merta' => 'Informasi Serta Merta',
         'setiap_saat' => 'Informasi Tersedia Setiap Saat',
         'lainnya' => 'Dokumen Lainnya',
+        'majalah' => 'Majalah Digital',
+        'rb_zi' => 'Publikasi Zona Integritas',
     ];
 
     protected $fillable = ['judul', 'kategori', 'deskripsi', 'path', 'tahun'];

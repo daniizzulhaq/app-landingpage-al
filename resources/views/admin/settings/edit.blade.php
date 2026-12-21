@@ -12,6 +12,7 @@
                     <div class="card h-100">
                         <div class="card-header">{{ $group }}</div>
                         <div class="card-body">
+                            @if ($group === 'RB/ZI')<p class="small">Untuk mengganti tulisan, mengunggah video, atau memilih sumber video, buka <a href="{{ route('admin.rbzi.edit') }}">Pengantar RB/ZI</a>.</p>@endif
                             @foreach ($fields as $key => $f)
                                 @php $val = $values[$key] ?? config('homepage.'.$key); @endphp
                                 @switch($f['type'])

@@ -10,9 +10,7 @@ use Illuminate\Http\Request;
 
 class DocumentController extends Controller
 {
-    public function __construct(private ImageService $images)
-    {
-    }
+    public function __construct(private ImageService $images) {}
 
     public function index(Request $request)
     {
@@ -29,9 +27,11 @@ class DocumentController extends Controller
         ]);
     }
 
-    public function create()
+    public function create(Request $request)
     {
-        return view('admin.documents.form', ['document' => new Document(['kategori' => 'berkala', 'tahun' => now()->year])]);
+        $kategori = $request->query('kategori');
+
+        return view('admin.documents.form', ['document' => new Document(['kategori' => array_key_exists((string) $kategori, Document::CATEGORIES) ? $kategori : 'berkala', 'tahun' => now()->year])]);
     }
 
     public function store(DocumentRequest $request)

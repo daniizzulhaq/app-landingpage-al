@@ -19,6 +19,7 @@ class AlbumRequest extends FormRequest
     {
         return [
             'judul' => ['required', 'string', 'max:200'],
+            'jenis' => ['sometimes', 'required', Rule::in(array_keys(Album::TYPES))],
             'deskripsi' => ['nullable', 'string', 'max:2000'],
             'tanggal' => ['nullable', 'date'],
             'unit_id' => [$this->user()->isSuperAdmin() ? 'nullable' : 'prohibited', 'exists:units,id'],

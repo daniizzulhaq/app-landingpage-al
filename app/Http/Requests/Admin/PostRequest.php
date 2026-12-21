@@ -30,6 +30,7 @@ class PostRequest extends FormRequest
             'ringkasan' => ['nullable', 'string', 'max:500'],
             'isi' => ['required', 'string', 'max:200000'],
             'category_id' => ['nullable', 'exists:categories,id'],
+            'rb_bidang' => ['nullable', Rule::in(array_merge(['umum'], array_keys(config('rbzi.areas'))))],
             'unit_id' => [$super ? 'nullable' : 'prohibited', 'exists:units,id'],
             'lokasi' => ['nullable', 'string', 'max:200'],
             'tanggal_kegiatan' => [$type === Post::TYPE_KEGIATAN ? 'required' : 'nullable', 'date'],
