@@ -23,6 +23,7 @@
             ['admin.approval.index', 'bi-hourglass-split', 'Menunggu Approval', $isSuper, 'approval'],
         ]],
         ['Konten', [
+            ['admin.featured-products.index', 'bi-award', 'Produk Unggulan', $isSuper],
             ['admin.reports.index', 'bi-clipboard-data', 'Pelaporan Kegiatan Satuan', true],
             ['admin.posts.index', 'bi-newspaper', 'Berita', true, null, ['type' => 'berita']],
             ['admin.posts.index', 'bi-camera-reels', 'Kegiatan', true, null, ['type' => 'kegiatan']],

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Models\FeaturedProduct;
 use App\Models\Post;
 use App\Models\Service;
 use Illuminate\Http\Request;
@@ -33,6 +34,15 @@ class SearchController extends Controller
                         ]),
                     ]);
                 }
+            }
+
+            $products = FeaturedProduct::published()
+                ->where(fn ($w) => $w->where('judul', 'like', $like)->orWhere('caption', 'like', $like)->orWhere('isi', 'like', $like))
+                ->ordered()->limit(20)->get();
+            if ($products->isNotEmpty()) {
+                $results->push(['label' => 'Produk Unggulan', 'icon' => 'bi-award', 'items' => $products->map(fn ($product) => [
+                    'title' => $product->judul, 'url' => $product->url(), 'text' => $product->excerpt(180), 'meta' => tgl($product->published_at),
+                ])]);
             }
 
             $services = Service::where(fn ($w) => $w->where('nama', 'like', $like)->orWhere('deskripsi', 'like', $like)

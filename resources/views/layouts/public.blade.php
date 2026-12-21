@@ -37,6 +37,7 @@
             ['Edukasi dan Pembinaan', route('site.posts.index', 'edukasi')],
         ]],
         ['Pelaporan Kegiatan', route('site.reports.index'), 'site.reports.*', []],
+        ['PRODUK UNGGULAN', route('site.products.index'), 'site.products.*', []],
         ['RB/ZI', null, 'site.rbzi.*', [
             ['Bidang', route('site.rbzi.index')],
             ['Survei Kepuasan', route('site.rbzi.survey')],
@@ -83,7 +84,7 @@
     @unless ($isHome)
         <link href="{{ asset('css/pages.css') }}?v=3" rel="stylesheet">
     @endunless
-    <link href="{{ asset('css/naval.css') }}?v=6" rel="stylesheet">
+    <link href="{{ asset('css/naval.css') }}?v=7" rel="stylesheet">
     @stack('styles')
 </head>
 <body @class(['public-site', 'home-page' => $isHome, 'public-inner' => ! $isHome])>
@@ -176,6 +177,7 @@
                 <ul class="footer-links">
                     <li><a href="{{ route('site.about') }}">Tentang Puslatdiksarmil Kodiklatal</a></li>
                     <li><a href="{{ route('site.reports.index') }}">Pelaporan Kegiatan Satuan</a></li>
+                    <li><a href="{{ route('site.products.index') }}">Produk Unggulan</a></li>
                     <li><a href="{{ route('site.structure') }}">Struktur Organisasi</a></li>
                     <li><a href="{{ route('site.units.index') }}">Satuan Kerja</a></li>
                     <li><a href="{{ route('site.rbzi.index') }}">Reformasi Birokrasi / Zona Integritas</a></li>

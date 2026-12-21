@@ -2,7 +2,14 @@
 
 namespace App\Providers;
 
+use App\Models\ActivityReport;
+use App\Models\Album;
+use App\Models\FeaturedProduct;
+use App\Models\Post;
+use App\Models\Service;
+use App\Models\Unit;
 use App\Models\User;
+use App\Observers\ContentCacheObserver;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
@@ -23,8 +30,8 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrapFive();
         Carbon::setLocale('id');
 
-        foreach ([\App\Models\Post::class, \App\Models\Service::class, \App\Models\Unit::class, \App\Models\Album::class, \App\Models\ActivityReport::class] as $model) {
-            $model::observe(\App\Observers\ContentCacheObserver::class);
+        foreach ([Post::class, Service::class, Unit::class, Album::class, ActivityReport::class, FeaturedProduct::class] as $model) {
+            $model::observe(ContentCacheObserver::class);
         }
 
         // Super Admin memiliki semua akses.

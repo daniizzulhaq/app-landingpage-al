@@ -10,6 +10,7 @@
     $group = match (true) {
         request()->routeIs('site.about') => 'tentang',
         request()->routeIs('site.reports.*') => 'laporan',
+        request()->routeIs('site.products.*') => 'produk',
         request()->routeIs('site.related-units.*') => 'satuan',
         request()->routeIs('site.profile*', 'site.leaders', 'site.structure', 'site.units.*', 'site.schools', 'site.commanders') => 'profil',
         request()->routeIs('site.rbzi.*') => 'rbzi',
@@ -22,6 +23,7 @@
     $identity = [
         'tentang' => ['TNI ANGKATAN LAUT', 'bi-compass', 'Mengenal kegiatan satuan dan keterbukaan informasi publik.'],
         'laporan' => ['KETERBUKAAN INFORMASI PUBLIK', 'bi-clipboard-data', 'Laporan kegiatan satuan dalam dokumentasi foto dan video yang dapat diakses masyarakat.'],
+        'produk' => ['KARYA & KEGIATAN UNGGULAN', 'bi-award', 'Dokumentasi dan rilis produk unggulan Puslatdiksarmil.'],
         'profil' => ['MENGENAL KESATUAN', 'bi-compass', 'Mengenal lebih dekat organisasi dan pengabdian Puslatdiksarmil.'],
         'satuan' => ['SATUAN KODIKLATAL', 'bi-building', 'Mengenal satuan di lingkungan Kodiklatal.'],
         'rbzi' => ['BERSIH, AKUNTABEL, MELAYANI', 'bi-shield-check', 'Reformasi Birokrasi dan Zona Integritas melalui enam bidang perubahan.'],
@@ -41,6 +43,10 @@
             ['Laporan Kegiatan', route('site.reports.index'), true],
             ['Galeri Foto', route('site.gallery.photos'), false],
             ['Galeri Video', route('site.gallery.videos'), false],
+        ],
+        'produk' => [
+            ['Produk Unggulan', route('site.products.index'), true],
+            ['Berita', route('site.posts.index', 'berita'), false],
         ],
         'profil' => [
             ['Visi & Misi', route('site.profile.section', 'visi-misi'), request()->route('section') === 'visi-misi'],

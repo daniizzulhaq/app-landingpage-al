@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Site;
 use App\Http\Controllers\Controller;
 use App\Models\ActivityReport;
 use App\Models\Album;
+use App\Models\FeaturedProduct;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Unit;
@@ -28,7 +29,7 @@ class SitemapController extends Controller
             foreach (array_keys(Post::TYPES) as $type) {
                 $add(route('site.posts.index', $type), null, 'daily', '0.8');
             }
-            foreach (['site.rbzi.index', 'site.rbzi.survey', 'site.gallery.magazines', 'site.commanders'] as $name) {
+            foreach (['site.rbzi.index', 'site.rbzi.survey', 'site.gallery.magazines', 'site.commanders', 'site.products.index'] as $name) {
                 $add(route($name), null, 'monthly', '0.7');
             }
             foreach (array_keys(config('rbzi.areas')) as $slug) {
@@ -45,6 +46,8 @@ class SitemapController extends Controller
             }
             Post::published()->select(['type', 'slug', 'updated_at'])->latest('published_at')->limit(5000)->get()
                 ->each(fn ($p) => $add($p->url(), $p->updated_at, 'monthly', '0.6'));
+            FeaturedProduct::published()->select(['slug', 'updated_at'])->ordered()->limit(1000)->get()
+                ->each(fn ($product) => $add($product->url(), $product->updated_at));
             Service::select(['slug', 'updated_at'])->get()->each(fn ($s) => $add(route('site.services.show', $s->slug), $s->updated_at, 'monthly', '0.8'));
             Unit::select(['slug', 'updated_at'])->get()->each(fn ($u) => $add(route('site.units.show', $u->slug), $u->updated_at, 'monthly', '0.5'));
             Album::published()->select(['slug', 'updated_at'])->get()->each(fn ($a) => $add(route('site.gallery.album', $a->slug), $a->updated_at, 'monthly', '0.4'));

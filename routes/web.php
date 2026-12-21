@@ -21,6 +21,8 @@ Route::name('site.')->group(function () {
     })->name('about');
     Route::get('pelaporan-kegiatan', [Site\ActivityReportController::class, 'index'])->name('reports.index');
     Route::get('pelaporan-kegiatan/{slug}', [Site\ActivityReportController::class, 'show'])->name('reports.show');
+    Route::get('produk-unggulan', [Site\FeaturedProductController::class, 'index'])->name('products.index');
+    Route::get('produk-unggulan/{slug}', [Site\FeaturedProductController::class, 'show'])->name('products.show');
     Route::redirect('zona-integritas', '/bidang-rb/zi', 301);
     Route::get('bidang-rb/zi', [Site\RbziController::class, 'index'])->name('rbzi.index');
     Route::get('bidang/{bidang}', [Site\RbziController::class, 'area'])->name('rbzi.area');

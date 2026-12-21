@@ -1,5 +1,13 @@
 # Portal Puslatdiksarmil TNI Angkatan Laut
 
+## Produk Unggulan
+
+Menu publik **PRODUK UNGGULAN** (`/produk-unggulan`) menampilkan setiap judul di atas foto kegiatan, keterangan foto, dan isi rilis lengkap di bawahnya. Ukuran teks rilis 20 piksel pada desktop dan 18 piksel pada ponsel. Foto bisa diperbesar, dan setiap rilis memiliki tautan sendiri.
+
+Super Admin mengelola konten melalui **Produk Unggulan → Tambah Produk Unggulan** (`/admin/featured-products`). Formulir menyediakan judul, kotak unggah foto besar dengan pratinjau, keterangan foto, editor rilis panjang, dan urutan tampil. **Simpan Draf** dapat digunakan sebelum foto/isi selesai. **Simpan & Tampilkan** mewajibkan foto JPG/PNG/WebP (maks. 5 MB) dan isi berita. Konten draf disembunyikan dari halaman publik, pencarian, dan sitemap. Produk unggulan dimulai kosong agar diisi dengan konten resmi.
+
+Setelah mengunggah perubahan ke hosting, jalankan `php artisan migrate --force` lalu `php artisan optimize:clear`. Migrasi `2026_12_21_000004_create_featured_products_table` hanya menambahkan tabel produk unggulan; fitur ini tidak memerlukan pengisian seeder.
+
 ## RB/ZI, Profil, Satuan, dan Galeri
 
 Jika migrasi RB/ZI di hosting pernah gagal dengan `foreach() argument must be of type array|object, null given`, unggah versi terbaru `database/migrations/2026_12_21_000001_add_rbzi_and_gallery_sections.php` beserta `config/rbzi.php` dan `config/satuan.php`. Jalankan `php artisan optimize:clear` sebelum `php artisan migrate --force`. Migrasi yang diperbaiki tidak bergantung pada cache konfigurasi dan dapat melanjutkan kolom yang sudah terbuat, tanpa menimpa konten halaman yang telah disunting admin.
