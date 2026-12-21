@@ -4,6 +4,7 @@
 @section('content')
     <x-admin.page-header :title="auth()->user()->isSuperAdmin() ? 'Unit / Satuan Kerja' : 'Profil Unit'">
         @can('create', App\Models\Unit::class)
+            <a href="{{ route('admin.satuan-menu.edit') }}" class="btn btn-outline-primary"><i class="bi bi-list-nested me-1"></i>Atur Menu Satuan</a>
             <a href="{{ route('admin.units.create') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah Unit</a>
         @endcan
     </x-admin.page-header>

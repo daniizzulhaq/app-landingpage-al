@@ -7,6 +7,7 @@ use App\Models\Official;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Unit;
+use App\Support\SatuanNavigation;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
@@ -48,7 +49,6 @@ class ProfileController extends Controller
             'wadan' => Official::where('level', 'wadan')->orderBy('urutan')->first(),
             'sambutan' => Page::sambutanKomandanForDisplay(),
             'pejabat' => Official::with('unit')->where('level', 'pejabat')
-                ->whereDoesntHave('unit', fn ($q) => $q->where('type', 'pendukung'))
                 ->get()->sortBy(fn ($o) => [array_search($o->unsur, array_keys(Official::UNSUR)), $o->urutan])->values(),
         ]);
     }
@@ -79,9 +79,12 @@ class ProfileController extends Controller
     public function unit(Request $request, Unit $unit)
     {
         $unit->load('officials');
+        $navigation = SatuanNavigation::menu();
 
         return view('site.profile.unit', [
             'unit' => $unit,
+            'navigationLabel' => $navigation['label'],
+            'navigationGroup' => collect($navigation['groups'])->first(fn ($group) => in_array($unit->slug, array_column($group['children'], 2), true)),
             'kegiatan' => Post::published()->where('unit_id', $unit->id)->whereIn('type', [Post::TYPE_KEGIATAN, Post::TYPE_BERITA])
                 ->latestPublished()->paginate(6)->withQueryString(),
         ]);

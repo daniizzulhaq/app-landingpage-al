@@ -1,4 +1,4 @@
-@props(['title', 'subtitle' => null, 'crumbs' => [], 'headingTag' => 'h1'])
+@props(['title', 'subtitle' => null, 'crumbs' => [], 'headingTag' => 'h1', 'unitGroup' => null])
 {{-- $crumbs: ['Label' => url|null, ...] — item terakhir otomatis aktif --}}
 @php
     $trail = ['Beranda' => route('home')] + $crumbs;
@@ -11,8 +11,8 @@
         request()->routeIs('site.about') => 'tentang',
         request()->routeIs('site.reports.*') => 'laporan',
         request()->routeIs('site.products.*') => 'produk',
-        request()->routeIs('site.related-units.*') => 'satuan',
-        request()->routeIs('site.profile*', 'site.leaders', 'site.structure', 'site.units.*', 'site.schools', 'site.commanders') => 'profil',
+        request()->routeIs('site.related-units.*', 'site.units.*', 'site.schools') => 'satuan',
+        request()->routeIs('site.profile*', 'site.leaders', 'site.structure', 'site.commanders') => 'profil',
         request()->routeIs('site.rbzi.*') => 'rbzi',
         request()->routeIs('site.services.*', 'site.complaints', 'site.faq') => 'layanan',
         request()->routeIs('site.posts.*', 'site.agenda') => 'publikasi',
@@ -25,7 +25,9 @@
         'laporan' => ['KETERBUKAAN INFORMASI PUBLIK', 'bi-clipboard-data', 'Laporan kegiatan satuan dalam dokumentasi foto dan video yang dapat diakses masyarakat.'],
         'produk' => ['KARYA & KEGIATAN UNGGULAN', 'bi-award', 'Dokumentasi dan rilis produk unggulan Puslatdiksarmil.'],
         'profil' => ['MENGENAL KESATUAN', 'bi-compass', 'Mengenal lebih dekat organisasi dan pengabdian Puslatdiksarmil.'],
-        'satuan' => ['SATUAN KODIKLATAL', 'bi-building', 'Mengenal satuan di lingkungan Kodiklatal.'],
+        'satuan' => request()->routeIs('site.related-units.*')
+            ? ['SATUAN KODIKLATAL', 'bi-building', 'Mengenal satuan di lingkungan Kodiklatal.']
+            : ['SATUAN PUSLATDIKSARMIL', 'bi-building', 'Informasi satuan kerja, pejabat, dan kegiatan di lingkungan Puslatdiksarmil.'],
         'rbzi' => ['BERSIH, AKUNTABEL, MELAYANI', 'bi-shield-check', 'Reformasi Birokrasi dan Zona Integritas melalui enam bidang perubahan.'],
         'layanan' => ['LAYANAN & INFORMASI', 'bi-person-vcard', 'Akses informasi layanan dan kanal komunikasi yang tersedia.'],
         'publikasi' => ['INFORMASI & PUBLIKASI', 'bi-newspaper', 'Kabar, kegiatan, dan informasi terkini dari satuan.'],
@@ -34,6 +36,14 @@
         'pencarian' => ['PUSAT INFORMASI', 'bi-search', 'Temukan berita, layanan, dan dokumen yang Anda butuhkan dalam satu tempat.'],
     ][$group];
     $isSekolah = request()->routeIs('site.schools') || array_key_exists('Sekolah Pendidikan', $crumbs);
+    $satuanLinks = $unitGroup
+        ? collect($unitGroup['children'])->map(fn ($child) => [$child[0], route('site.units.show', $child[2]), request()->route('unit')?->slug === $child[2]])->all()
+        : (request()->routeIs('site.related-units.*')
+            ? collect(config('satuan'))->map(fn ($unit, $slug) => [$unit['name'], route('site.related-units.show', $slug), request()->route('slug') === $slug])->values()->all()
+            : [
+                ['Satuan Kerja Puslatdiksarmil', route('site.units.index'), request()->routeIs('site.units.index')],
+                ['Sekolah Pendidikan', route('site.schools'), $isSekolah],
+            ]);
     $sectionLinks = [
         'tentang' => [
             ['Tentang Puslatdiksarmil Kodiklatal', route('site.about'), true],
@@ -57,7 +67,7 @@
             ['Satuan Kerja', route('site.units.index'), request()->routeIs('site.units.*') && ! $isSekolah],
             ['Komandan dari Masa ke Masa', route('site.commanders'), request()->routeIs('site.commanders')],
         ],
-        'satuan' => collect(config('satuan'))->map(fn ($unit, $slug) => [$unit['name'], route('site.related-units.show', $slug), request()->route('slug') === $slug])->values()->all(),
+        'satuan' => $satuanLinks,
         'layanan' => [
             ['Informasi Layanan', route('site.services.index'), request()->routeIs('site.services.*')],
             ['Pengaduan & Bantuan', route('site.complaints'), request()->routeIs('site.complaints')],

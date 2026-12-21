@@ -44,6 +44,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // ---- Khusus Super Admin ----
         Route::middleware('role:super-admin')->group(function () {
+            Route::get('satuan-menu', [Admin\SatuanMenuController::class, 'edit'])->name('satuan-menu.edit');
+            Route::put('satuan-menu', [Admin\SatuanMenuController::class, 'update'])->name('satuan-menu.update');
             Route::resource('featured-products', Admin\FeaturedProductController::class)->except('show');
             Route::get('rbzi', [Admin\RbziIntroController::class, 'edit'])->name('rbzi.edit');
             Route::put('rbzi', [Admin\RbziIntroController::class, 'update'])->name('rbzi.update');

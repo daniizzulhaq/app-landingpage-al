@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Page;
 use App\Models\Unit;
 use App\Support\OrganizationStructure;
+use App\Support\SatuanNavigation;
 use Illuminate\Database\Seeder;
 
 class NavalContentSeeder extends Seeder
@@ -22,5 +23,6 @@ class NavalContentSeeder extends Seeder
             Page::firstOrCreate(['key' => $key], $data);
         }
         OrganizationStructure::fill();
+        SatuanNavigation::fill(config('satuan_navigation'));
     }
 }

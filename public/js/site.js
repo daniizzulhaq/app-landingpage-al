@@ -2,8 +2,42 @@
 (function () {
     'use strict';
 
+    /* Nested Satuan groups stay open while their links are explored. */
+    const satuanMenu = document.querySelector('.satuan-menu');
+    if (satuanMenu) {
+        const groups = Array.from(satuanMenu.querySelectorAll('.satuan-submenu'));
+        const dropdown = satuanMenu.closest('.dropdown');
+        const mainNav = document.getElementById('mainNav');
+        const closeGroups = function () { groups.forEach(function (group) { group.open = false; }); };
+        const sizeMenu = function () {
+            const top = satuanMenu.getBoundingClientRect().top;
+            satuanMenu.style.maxHeight = Math.max(120, window.innerHeight - top - 16) + 'px';
+        };
+        groups.forEach(function (group) {
+            group.addEventListener('toggle', function () {
+                if (!group.open) return;
+                groups.forEach(function (other) { if (other !== group) other.open = false; });
+                sizeMenu();
+            });
+        });
+        dropdown.addEventListener('shown.bs.dropdown', sizeMenu);
+        dropdown.addEventListener('hidden.bs.dropdown', function () { closeGroups(); satuanMenu.scrollTop = 0; });
+        mainNav.addEventListener('hidden.bs.collapse', function () {
+            bootstrap.Dropdown.getInstance(dropdown.querySelector('[data-bs-toggle="dropdown"]'))?.hide();
+        });
+        satuanMenu.addEventListener('click', function (event) {
+            const link = event.target.closest('a[href]');
+            if (!link) return;
+            bootstrap.Dropdown.getInstance(dropdown.querySelector('[data-bs-toggle="dropdown"]'))?.hide();
+            if (window.innerWidth < 1200) {
+                bootstrap.Collapse.getInstance(mainNav)?.hide();
+            }
+        });
+        window.addEventListener('resize', function () { if (satuanMenu.classList.contains('show')) sizeMenu(); });
+    }
+
     /* Navy click feedback, including touch and keyboard activation. */
-    const feedbackSelector = '.site-header .nav-link, .site-header .dropdown-item, .section-navigation-links a, .btn, .fleet-button';
+    const feedbackSelector = '.site-header .nav-link, .site-header .dropdown-item:not(summary), .section-navigation-links a, .btn, .fleet-button';
     document.querySelectorAll(feedbackSelector).forEach(function (element) {
         element.classList.add('naval-interactive');
     });

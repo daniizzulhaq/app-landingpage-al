@@ -52,6 +52,7 @@
             ['admin.information-requests.index', 'bi-envelope-paper', 'Permohonan Informasi', $isSuper, 'requests'],
         ]],
         ['Tampilan & Sistem', [
+            ['admin.satuan-menu.edit', 'bi-list-nested', 'Menu Satuan', $isSuper],
             ['admin.pages.index', 'bi-file-earmark-text', 'Halaman Statis', $isSuper],
             ['admin.sliders.index', 'bi-collection', 'Slider', $isSuper],
             ['admin.settings.edit', 'bi-gear', 'Pengaturan', $isSuper],

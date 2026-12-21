@@ -5,9 +5,9 @@
 
 @section('content')
     @php
-        $parent = $unit->type === 'sekolah' ? ['Sekolah Pendidikan' => route('site.schools')] : ['Satuan Kerja' => route('site.units.index')];
+        $parent = $navigationGroup ? [$navigationGroup['label'] => null] : [];
     @endphp
-    <x-site.page-hero :title="$unit->name" :subtitle="$unit->deskripsi" :crumbs="['Profil' => null] + $parent + [$unit->name => null]" />
+    <x-site.page-hero :title="$unit->name" :subtitle="$unit->deskripsi" :unit-group="$navigationGroup" :crumbs="[$navigationLabel => route('site.units.index')] + $parent + [$unit->name => null]" />
 
     <section class="section">
         <div class="container">

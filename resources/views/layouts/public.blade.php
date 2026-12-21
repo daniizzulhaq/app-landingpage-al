@@ -6,6 +6,8 @@
     $metaDesc = Str::limit(trim($__env->yieldContent('description')) ?: setting('meta_description', $tagline), 160);
     $ogImage = trim($__env->yieldContent('og_image')) ?: (setting('og_image') ? media_url(setting('og_image')) : site_logo_url());
     $logo = site_logo_url();
+    $satuanMenu = App\Support\SatuanNavigation::menu();
+    $satuanPattern = 'site.related-units.*|site.units.*|site.schools';
     $nav = [
         ['Beranda', route('home'), 'home', []],
         ['Profil', null, 'site.about|site.profile*|site.leaders|site.structure', [
@@ -25,10 +27,11 @@
             ['Majalah', route('site.gallery.magazines')],
             ['Foto', route('site.gallery.photos')],
         ]],
-        ['Satuan', null, 'site.related-units.*|site.units.*|site.schools', array_merge(
-            collect(config('satuan'))->map(fn ($unit, $slug) => [$unit['name'], route('site.related-units.show', $slug)])->values()->all(),
-            [['Satuan Kerja Puslatdiksarmil', route('site.units.index')], ['Komandan dari Masa ke Masa', route('site.commanders')], ['Sekolah Pendidikan', route('site.schools')]]
-        )],
+        [$satuanMenu['label'], null, $satuanPattern,
+            collect($satuanMenu['groups'])->map(fn ($group) => [$group['label'], null,
+                collect($group['children'])->map(fn ($child) => [$child[0], route('site.units.show', $child[2])])->all(),
+            ])->all()
+        ],
         ['Publikasi', null, 'site.posts.*|site.agenda', [
             ['Berita dan Siaran Pers', route('site.posts.index', 'berita')],
             ['Kegiatan', route('site.posts.index', 'kegiatan')],
@@ -50,6 +53,7 @@
             ['Kontak dan Lokasi', route('site.contact')],
         ]],
     ];
+    $nav = array_filter($nav, fn ($item) => $item[2] !== $satuanPattern || count($item[3]) > 0);
     $isActive = fn ($patterns) => collect(explode('|', $patterns))->contains(fn ($p) => request()->routeIs($p));
     $socials = collect(config('site.social_icons'))->filter(fn ($icon, $key) => setting($key));
     $isHome = request()->routeIs('home');
@@ -84,7 +88,7 @@
     @unless ($isHome)
         <link href="{{ asset('css/pages.css') }}?v=3" rel="stylesheet">
     @endunless
-    <link href="{{ asset('css/naval.css') }}?v=8" rel="stylesheet">
+    <link href="{{ asset('css/naval.css') }}?v=10" rel="stylesheet">
     @stack('styles')
 </head>
 <body @class(['public-site', 'home-page' => $isHome, 'public-inner' => ! $isHome])>
@@ -132,14 +136,29 @@
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav ms-auto">
                     @foreach ($nav as [$label, $url, $pattern, $children])
+                        @php $isSatuanMenu = $pattern === $satuanPattern; @endphp
                         @if (empty($children))
                             <li class="nav-item"><a class="nav-link {{ $isActive($pattern) ? 'active' : '' }}" href="{{ $url }}" @if ($isActive($pattern)) aria-current="page" @endif>{{ $label }}</a></li>
                         @else
                             <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle {{ $isActive($pattern) ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ $label }}<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
-                                <ul class="dropdown-menu">
-                                    @foreach ($children as [$cLabel, $cUrl])
-                                        <li><a class="dropdown-item {{ url()->current() === $cUrl ? 'active' : '' }}" href="{{ $cUrl }}">{{ $cLabel }}</a></li>
+                                <a class="nav-link dropdown-toggle {{ $isActive($pattern) ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" @if ($isSatuanMenu) data-bs-auto-close="outside" @endif aria-expanded="false">{{ $label }}<i class="bi bi-chevron-down nav-caret" aria-hidden="true"></i></a>
+                                <ul class="dropdown-menu {{ $isSatuanMenu ? 'satuan-menu' : '' }}">
+                                    @foreach ($children as $child)
+                                        @php [$cLabel, $cUrl] = $child; $subChildren = $child[2] ?? []; @endphp
+                                        @if ($subChildren)
+                                            <li>
+                                                <details class="satuan-submenu">
+                                                    <summary class="dropdown-item">{{ $cLabel }}<i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+                                                    <ul class="satuan-submenu-links">
+                                                        @foreach ($subChildren as [$subLabel, $subUrl])
+                                                            <li><a class="dropdown-item" href="{{ $subUrl }}">{{ $subLabel }}</a></li>
+                                                        @endforeach
+                                                    </ul>
+                                                </details>
+                                            </li>
+                                        @else
+                                            <li><a class="dropdown-item {{ url()->current() === $cUrl ? 'active' : '' }}" href="{{ $cUrl }}">{{ $cLabel }}</a></li>
+                                        @endif
                                     @endforeach
                                 </ul>
                             </li>
@@ -257,7 +276,7 @@
 </div>
 
 <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
-<script src="{{ asset('js/site.js') }}?v=3"></script>
+<script src="{{ asset('js/site.js') }}?v=5"></script>
 @stack('scripts')
 </body>
 </html>
