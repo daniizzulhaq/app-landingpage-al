@@ -21,6 +21,10 @@ if (! function_exists('media_url')) {
         if ($path && Storage::disk('public')->exists($path)) {
             return asset('storage/'.ltrim($path, '/'));
         }
+        // Gambar bawaan yang ikut Git, mis. img/pejabat/wadan.webp.
+        if ($path && str_starts_with($path, 'img/') && is_file(public_path($path))) {
+            return asset($path);
+        }
 
         return asset($placeholder);
     }

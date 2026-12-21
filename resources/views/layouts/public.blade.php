@@ -84,7 +84,7 @@
     @unless ($isHome)
         <link href="{{ asset('css/pages.css') }}?v=3" rel="stylesheet">
     @endunless
-    <link href="{{ asset('css/naval.css') }}?v=7" rel="stylesheet">
+    <link href="{{ asset('css/naval.css') }}?v=8" rel="stylesheet">
     @stack('styles')
 </head>
 <body @class(['public-site', 'home-page' => $isHome, 'public-inner' => ! $isHome])>

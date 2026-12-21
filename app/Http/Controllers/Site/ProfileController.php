@@ -48,20 +48,21 @@ class ProfileController extends Controller
             'wadan' => Official::where('level', 'wadan')->orderBy('urutan')->first(),
             'sambutan' => Page::sambutanKomandanForDisplay(),
             'pejabat' => Official::with('unit')->where('level', 'pejabat')
-                ->whereHas('unit', fn ($q) => $q->where('type', '!=', 'pendukung'))
-                ->get()->sortBy(fn ($o) => [array_search($o->unit->type, array_keys(Unit::TYPES)), $o->unit->urutan, $o->urutan])->values(),
+                ->whereDoesntHave('unit', fn ($q) => $q->where('type', 'pendukung'))
+                ->get()->sortBy(fn ($o) => [array_search($o->unsur, array_keys(Official::UNSUR)), $o->urutan])->values(),
         ]);
     }
 
-    /** Bagan otomatis dari data pejabat + unit. */
+    /** Bagan otomatis dari data pejabat, dikelompokkan per unsur. */
     public function structure()
     {
-        $units = Unit::with(['officials' => fn ($q) => $q->where('level', 'pejabat')])->ordered()->get()->groupBy('type');
+        $pejabat = Official::with('unit')->where('level', 'pejabat')->orderBy('urutan')->orderBy('id')->get()->groupBy('unsur');
 
         return view('site.profile.structure', [
             'komandan' => Official::komandanForDisplay(),
             'wadan' => Official::where('level', 'wadan')->orderBy('urutan')->first(),
-            'groups' => collect(Unit::TYPES)->map(fn ($label, $type) => ['label' => $label, 'units' => $units[$type] ?? collect()]),
+            'groups' => collect(Official::UNSUR)->map(fn ($label, $unsur) => ['label' => $label, 'officials' => $pejabat[$unsur] ?? collect()])
+                ->filter(fn ($group) => $group['officials']->isNotEmpty()),
             'bagan' => setting('bagan_struktur'),
         ]);
     }

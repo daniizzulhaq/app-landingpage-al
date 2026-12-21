@@ -78,10 +78,10 @@
                 <div class="row g-3">
                     @foreach ($pejabat as $o)
                         <div class="col-sm-6 col-lg-4 col-xl-3">
-                            <a href="{{ route('site.units.show', $o->unit->slug) }}" class="official-mini text-decoration-none">
+                            <{{ $o->unit ? 'a' : 'div' }} @if ($o->unit) href="{{ route('site.units.show', $o->unit->slug) }}" @endif class="official-mini text-decoration-none">
                                 <img src="{{ thumb_url($o->foto, 'img/avatar.svg') }}" alt="" loading="lazy">
                                 <div class="min-w-0"><div class="j">{{ $o->jabatan }}</div><div class="n">{{ $o->namaLengkap() }}</div></div>
-                            </a>
+                            </{{ $o->unit ? 'a' : 'div' }}>
                         </div>
                     @endforeach
                 </div>

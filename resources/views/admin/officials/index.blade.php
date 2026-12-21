@@ -35,7 +35,7 @@
                 @forelse ($officials as $o)
                     <tr>
                         <td><img src="{{ thumb_url($o->foto, 'img/avatar.svg') }}" alt="" class="table-avatar" loading="lazy"></td>
-                        <td><div class="fw-semibold">{{ $o->nama }}</div><div class="small text-muted">{{ $o->pangkat }}</div></td>
+                        <td><div class="fw-semibold">{{ $o->nama }}</div><div class="small text-muted">{{ $o->pangkatNrp() }}</div></td>
                         <td>{{ $o->jabatan }}</td>
                         <td class="d-none d-md-table-cell">{{ $o->unit?->name ?? '-' }}</td>
                         <td class="d-none d-md-table-cell">{{ App\Models\Official::LEVELS[$o->level] ?? $o->level }}</td>

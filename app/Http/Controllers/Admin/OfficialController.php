@@ -78,6 +78,7 @@ class OfficialController extends Controller
     {
         $data = collect($request->validated())->except(['foto', 'hapus_foto'])->all();
         $data['urutan'] = $data['urutan'] ?? 0;
+        $data['unsur'] = $data['level'] === 'pejabat' ? $data['unsur'] : null;
 
         return Html::cleanFields($data, ['tugas']);
     }

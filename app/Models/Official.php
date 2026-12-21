@@ -13,7 +13,14 @@ class Official extends Model
         'pejabat' => 'Pejabat Utama / Kepala Unit',
     ];
 
-    protected $fillable = ['unit_id', 'nama', 'pangkat', 'jabatan', 'level', 'foto', 'tugas', 'urutan'];
+    /** Lapisan bagan di bawah unsur pimpinan, dari atas ke bawah. */
+    public const UNSUR = [
+        'pembantu_pimpinan' => 'Unsur Pembantu Pimpinan',
+        'pelayanan' => 'Unsur Pelayanan',
+        'pelaksana' => 'Unsur Pelaksana',
+    ];
+
+    protected $fillable = ['unit_id', 'nama', 'pangkat', 'nrp', 'jabatan', 'level', 'unsur', 'foto', 'tugas', 'urutan'];
 
     public function unit(): BelongsTo
     {
@@ -27,6 +34,17 @@ class Official extends Model
         }
 
         return trim(($this->pangkat ? $this->pangkat.' ' : '').$this->nama);
+    }
+
+    /** Nama tanpa pangkat; kosong jika belum diisi admin. */
+    public function namaTampil(): string
+    {
+        return str_contains((string) $this->nama, '(diisi admin)') ? '' : (string) $this->nama;
+    }
+
+    public function pangkatNrp(): string
+    {
+        return trim($this->pangkat.($this->nrp ? ' NRP '.$this->nrp : ''));
     }
 
     public static function komandanForDisplay(): self
@@ -48,6 +66,7 @@ class Official extends Model
                 'nama' => setting('commander_name', config('homepage.commander_name')),
                 'pangkat' => setting('commander_rank', config('homepage.commander_rank')),
                 'jabatan' => setting('commander_position', config('homepage.commander_position')),
+                'nrp' => null,
                 'tugas' => null,
             ]);
         }

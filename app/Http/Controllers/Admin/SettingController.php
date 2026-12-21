@@ -59,8 +59,11 @@ class SettingController extends Controller
             }
         }
 
+        $commanderName = $request->input('commander_name') ?: '(diisi admin)';
+        // NRP milik pejabat lama tidak boleh terbawa saat komandan berganti.
+        Official::where('level', 'komandan')->where('nama', '!=', $commanderName)->update(['nrp' => null]);
         Official::updateOrCreate(['level' => 'komandan'], [
-            'nama' => $request->input('commander_name') ?: '(diisi admin)',
+            'nama' => $commanderName,
             'pangkat' => $request->input('commander_rank'),
             'jabatan' => $request->input('commander_position') ?: config('homepage.commander_position'),
             'foto' => setting('commander_photo'),
