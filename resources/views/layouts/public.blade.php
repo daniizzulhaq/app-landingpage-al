@@ -37,7 +37,7 @@
             ['Edukasi dan Pembinaan', route('site.posts.index', 'edukasi')],
         ]],
         ['Pelaporan Kegiatan', route('site.reports.index'), 'site.reports.*', []],
-        ['PRODUK UNGGULAN', route('site.products.index'), 'site.products.*', []],
+        ['Produk Unggulan', route('site.products.index'), 'site.products.*', []],
         ['RB/ZI', null, 'site.rbzi.*', [
             ['Bidang', route('site.rbzi.index')],
             ['Survei Kepuasan', route('site.rbzi.survey')],

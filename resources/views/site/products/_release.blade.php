@@ -1,7 +1,7 @@
 @php $detail = $detail ?? false; $heading = $detail ? 'h1' : 'h2'; @endphp
 <article class="featured-release">
     <header class="featured-release-heading">
-        <span class="eyebrow">PRODUK UNGGULAN</span>
+        <span class="eyebrow" style="text-transform:none">Produk Unggulan</span>
         <{{ $heading }} class="featured-release-title">@if ($detail){{ $product->judul }}@else<a href="{{ $product->url() }}">{{ $product->judul }}</a>@endif</{{ $heading }}>
         @if ($product->published_at)<div class="featured-release-date"><i class="bi bi-calendar3" aria-hidden="true"></i> {{ tgl($product->published_at) }}</div>@endif
     </header>

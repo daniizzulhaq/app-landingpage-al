@@ -23,7 +23,7 @@ class FeaturedProductTest extends TestCase
 
     public function test_empty_products_page_has_the_photo_box_and_main_navigation(): void
     {
-        $this->get(route('site.products.index'))->assertOk()->assertSee('PRODUK UNGGULAN')->assertSee('Dokumentasi kegiatan belum tersedia.')
+        $this->get(route('site.products.index'))->assertOk()->assertSee('Produk Unggulan')->assertSee('Dokumentasi kegiatan belum tersedia.')
             ->assertSee(route('site.products.index'), false);
         $this->get('/produk-unggulan/tidak-ada')->assertNotFound();
     }

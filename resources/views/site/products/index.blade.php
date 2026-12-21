@@ -1,8 +1,8 @@
 @extends('layouts.public')
-@section('title', 'PRODUK UNGGULAN')
+@section('title', 'Produk Unggulan')
 @section('description', 'Produk unggulan, foto kegiatan, dan rilis berita Puslatdiksarmil Kodiklatal.')
 @section('content')
-    <x-site.page-hero title="PRODUK UNGGULAN" :crumbs="['Produk Unggulan' => null]" subtitle="Dokumentasi kegiatan, karya, dan rilis produk unggulan Puslatdiksarmil." />
+    <x-site.page-hero title="Produk Unggulan" :crumbs="['Produk Unggulan' => null]" subtitle="Dokumentasi kegiatan, karya, dan rilis produk unggulan Puslatdiksarmil." />
     <section class="section featured-products-section"><div class="container">
         @forelse ($products as $product)
             @include('site.products._release', ['product' => $product])

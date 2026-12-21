@@ -2,7 +2,7 @@
 
 ## Produk Unggulan
 
-Menu publik **PRODUK UNGGULAN** (`/produk-unggulan`) menampilkan setiap judul di atas foto kegiatan, keterangan foto, dan isi rilis lengkap di bawahnya. Ukuran teks rilis 20 piksel pada desktop dan 18 piksel pada ponsel. Foto bisa diperbesar, dan setiap rilis memiliki tautan sendiri.
+Menu publik **Produk Unggulan** (`/produk-unggulan`) menampilkan setiap judul di atas foto kegiatan, keterangan foto, dan isi rilis lengkap di bawahnya. Ukuran teks rilis 20 piksel pada desktop dan 18 piksel pada ponsel. Foto bisa diperbesar, dan setiap rilis memiliki tautan sendiri.
 
 Super Admin mengelola konten melalui **Produk Unggulan → Tambah Produk Unggulan** (`/admin/featured-products`). Formulir menyediakan judul, kotak unggah foto besar dengan pratinjau, keterangan foto, editor rilis panjang, dan urutan tampil. **Simpan Draf** dapat digunakan sebelum foto/isi selesai. **Simpan & Tampilkan** mewajibkan foto JPG/PNG/WebP (maks. 5 MB) dan isi berita. Konten draf disembunyikan dari halaman publik, pencarian, dan sitemap. Produk unggulan dimulai kosong agar diisi dengan konten resmi.
 
