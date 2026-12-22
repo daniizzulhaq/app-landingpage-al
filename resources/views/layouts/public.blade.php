@@ -175,7 +175,7 @@
 </main>
 
 <footer class="site-footer">
-    <div class="naval-footer-motto"><div class="container"><span>TNI ANGKATAN LAUT</span><strong>Krida Wira Satya.</strong><span>Disiplin · Kehormatan · Pengabdian</span></div></div>
+    <div class="naval-footer-motto"><div class="container"><span>PUSLATDIKSARMIL</span><strong>Krida Wira Satya.</strong><span>PENUH SEMANGAT, BERANI DAN SETIA</span></div></div>
     <div class="container footer-main">
         <div class="row g-4">
             <div class="col-lg-4">
@@ -186,8 +186,8 @@
                         <div class="small" style="color:var(--brass-light)">{{ $tagline }}</div>
                     </div>
                 </div>
-                <p class="small mb-3">Disiplin dalam latihan. Tangguh dalam pengabdian.</p>
-                <p class="small mb-3">Informasi kegiatan satuan TNI Angkatan Laut dan dokumentasi untuk masyarakat.</p>
+                <p class="small mb-3">Kawah Candradimuka pertama Prajurit TNI Angkatan Laut</p>
+                <p class="small mb-3">Informasi kegiatan Puslatdiksarmil Kodiklatal untuk dipublikasikan kepada Masyarakat</p>
                 @if (setting('alamat'))<p class="small mb-2"><i class="bi bi-geo-alt me-2"></i>{{ setting('alamat') }}</p>@endif
                 @if (setting('jam_pelayanan'))<p class="small mb-0" style="white-space:pre-line"><i class="bi bi-clock me-2"></i>{{ setting('jam_pelayanan') }}</p>@endif
             </div>
