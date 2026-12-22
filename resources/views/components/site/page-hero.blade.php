@@ -124,7 +124,7 @@
             </div>
             <div class="page-hero-mark" aria-hidden="true">
                 <img src="{{ site_logo_url() }}" alt="" width="116" height="116">
-                <span class="page-mark-caption">TNI ANGKATAN LAUT</span>
+                <span class="page-mark-caption">KRIDA WIRA SATYA</span>
             </div>
         </div>
     </div>
