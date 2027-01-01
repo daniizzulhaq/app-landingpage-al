@@ -88,7 +88,7 @@
     @unless ($isHome)
         <link href="{{ asset('css/pages.css') }}?v=3" rel="stylesheet">
     @endunless
-    <link href="{{ asset('css/naval.css') }}?v=11" rel="stylesheet">
+    <link href="{{ asset('css/naval.css') }}?v=13" rel="stylesheet">
     @stack('styles')
 </head>
 <body @class(['public-site', 'home-page' => $isHome, 'public-inner' => ! $isHome])>
@@ -119,7 +119,7 @@
                 <img src="{{ $logo }}" alt="Logo {{ $siteName }}" width="88" height="96">
                 <span class="brand-text">
                     <span class="brand-name">PUSLATDIKSARMIL KODIKLATAL</span>
-                    <span class="brand-tagline d-none d-sm-block">SEMANGAT, BERANI DAN SETIA</span>
+                    <span class="brand-tagline d-none d-sm-block">PENUH SEMANGAT, BERANI DAN SETIA</span>
                 </span>
             </a>
             <div class="d-flex align-items-center gap-2 order-xl-last ms-auto ms-xl-3">

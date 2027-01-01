@@ -11,16 +11,25 @@ class FeaturedProduct extends Model
 {
     use HasSlug;
 
-    protected $fillable = ['judul', 'slug', 'foto', 'fotos', 'caption', 'isi', 'status', 'urutan', 'published_at'];
+    protected $fillable = ['judul', 'slug', 'foto', 'fotos', 'foto_titles', 'foto_captions', 'caption', 'isi', 'status', 'urutan', 'published_at'];
 
     protected function casts(): array
     {
-        return ['fotos' => 'array', 'urutan' => 'integer', 'published_at' => 'datetime'];
+        return ['fotos' => 'array', 'foto_titles' => 'array', 'foto_captions' => 'array', 'urutan' => 'integer', 'published_at' => 'datetime'];
     }
 
     public function photoPaths(): array
     {
         return array_values(array_unique(array_filter([$this->foto, ...($this->fotos ?? [])])));
+    }
+
+    public function activityPhotos(): array
+    {
+        return array_map(fn ($path) => [
+            'path' => $path,
+            'judul' => $this->foto_titles[$path] ?? '',
+            'caption' => $this->foto_captions[$path] ?? '',
+        ], $this->fotos ?? []);
     }
 
     public function scopePublished(Builder $query): Builder
@@ -41,6 +50,11 @@ class FeaturedProduct extends Model
 
     public function excerpt(int $limit = 160): string
     {
-        return Str::limit(trim(html_entity_decode(strip_tags((string) $this->isi))), $limit);
+        $text = trim(html_entity_decode(strip_tags((string) $this->isi)));
+        if ($text === '') {
+            $text = implode(' ', array_map(fn ($activity) => trim($activity['judul'].' '.$activity['caption']), $this->activityPhotos()));
+        }
+
+        return Str::limit($text, $limit);
     }
 }

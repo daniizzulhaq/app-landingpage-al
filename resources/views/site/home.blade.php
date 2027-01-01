@@ -24,10 +24,10 @@
     </section>
 
     <div class="container fleet-access-wrap"><nav class="fleet-access" aria-label="Akses cepat">
-        <a href="{{ route('site.reports.index') }}"><span class="fleet-access-icon"><i class="bi bi-clipboard-data" aria-hidden="true"></i></span><span><strong>Kegiatan satuan</strong><small>Laporan & dokumentasi</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-        <a href="{{ route('site.gallery.photos') }}"><span class="fleet-access-icon"><i class="bi bi-images" aria-hidden="true"></i></span><span><strong>Galeri foto</strong><small>Cerita dalam setiap momen</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-        <a href="{{ route('site.gallery.videos') }}"><span class="fleet-access-icon"><i class="bi bi-play-circle" aria-hidden="true"></i></span><span><strong>Galeri video</strong><small>Pengabdian dalam gerak</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-        <a href="{{ route('site.ppid') }}"><span class="fleet-access-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span><span><strong>Informasi publik</strong><small>Terbuka & mudah diakses</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+        <a href="{{ route('site.reports.index') }}"><span class="fleet-access-icon"><i class="bi bi-clipboard-data" aria-hidden="true"></i></span><span><strong>Kegiatan satuan</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+        <a href="{{ route('site.gallery.photos') }}"><span class="fleet-access-icon"><i class="bi bi-images" aria-hidden="true"></i></span><span><strong>Galeri foto</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+        <a href="{{ route('site.gallery.videos') }}"><span class="fleet-access-icon"><i class="bi bi-play-circle" aria-hidden="true"></i></span><span><strong>Galeri video</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+        <a href="{{ route('site.ppid') }}"><span class="fleet-access-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span><span><strong>Informasi publik</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
     </nav></div>
 
     @if ($announcements->isNotEmpty())

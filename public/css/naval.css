@@ -37,11 +37,14 @@ a.rbzi-card:hover, a.rbzi-card:focus-visible {
 .featured-release-figure { margin: 0; }
 .featured-release-photo { display: block; background: #edf3f8; }
 .featured-release-photo img { display: block; width: 100%; height: auto; max-height: 680px; object-fit: contain; }
-.featured-release-gallery.has-many-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: #edf3f8; }
-.featured-release-gallery.has-many-photos .featured-release-photo:first-child { grid-column: 1 / -1; }
-.featured-release-gallery.has-many-photos .featured-release-photo:not(:first-child) img { aspect-ratio: 4 / 3; height: 100%; object-fit: cover; }
-.featured-release-gallery-help { margin: 0; padding: 12px 22px; color: #5e768b; font-size: 13px; background: #f3f7fb; }
-@media (max-width: 575.98px) { .featured-release-gallery.has-many-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; } }
+.featured-release-activities { padding: 30px 44px; }
+.featured-release-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.featured-activity-figure { min-width: 0; margin: 0; border: 1px solid #dfe8f0; border-radius: 12px; overflow: hidden; background: #f8fafc; }
+.featured-activity-figure .featured-release-photo img { aspect-ratio: 4 / 3; object-fit: contain; }
+.public-site .featured-activity-heading { margin: 0; padding: 22px 26px; color: #163953; font-size: 25px; line-height: 1.5; overflow-wrap: anywhere; }
+.featured-activity-figure figcaption { padding: 22px 26px; color: #36566e; font-size: 20px; line-height: 1.95; white-space: pre-line; overflow-wrap: anywhere; }
+.featured-release-gallery-help { margin: 0 0 18px; color: #5e768b; font-size: 13px; }
+@media (max-width: 575.98px) { .featured-release-activities { padding: 24px 22px; } .featured-release-gallery { gap: 20px; } .public-site .featured-activity-heading { padding: 18px; font-size: 22px; } .featured-activity-figure figcaption { padding: 18px; font-size: 18px; } }
 .featured-release-figure figcaption { padding: 16px 44px; border-bottom: 1px solid #e8eef4; color: #5e768b; font-size: 16px; line-height: 1.8; }
 .public-site .featured-release .featured-release-body { max-width: 960px; margin-inline: auto; padding: 36px 44px 44px; color: #27465e; font-size: 20px; line-height: 1.95; overflow-wrap: anywhere; }
 .featured-release-body p { margin-bottom: 1.2em; }

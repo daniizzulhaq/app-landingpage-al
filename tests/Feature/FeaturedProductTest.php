@@ -59,7 +59,7 @@ class FeaturedProductTest extends TestCase
     {
         Storage::fake('public');
         $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
-        $this->actingAs($admin)->get(route('admin.featured-products.create'))->assertOk()->assertSee('name="judul"', false)->assertSee('name="fotos[]" multiple', false)->assertSee('name="isi"', false);
+        $this->actingAs($admin)->get(route('admin.featured-products.create'))->assertOk()->assertSee('name="judul"', false)->assertSee('name="foto"', false)->assertSee('Kegiatan yang Dilaksanakan')->assertSee('Tambah Kegiatan')->assertSee('Judul kegiatan')->assertSee('Keterangan kegiatan / rilis berita')->assertDontSee('Judul foto / produk unggulan')->assertSee('name="isi"', false);
         $this->post(route('admin.featured-products.store'), $this->payload(['foto' => UploadedFile::fake()->image('kegiatan.jpg', 1200, 800), 'isi' => '<p>Rilis aman <strong>tebal</strong>.</p><script>alert(1)</script>']))
             ->assertRedirect(route('admin.featured-products.index'))->assertSessionHasNoErrors();
         $product = FeaturedProduct::firstOrFail();
@@ -127,12 +127,12 @@ class FeaturedProductTest extends TestCase
             Storage::disk('public')->assertExists([$photo, ImageService::thumbPath($photo)]);
         }
         foreach ([route('site.products.index'), $product->url()] as $url) {
-            $response = $this->get($url)->assertOk()->assertSee('3 foto kegiatan');
+            $response = $this->get($url)->assertOk()->assertSee('2 foto kegiatan');
             foreach ($original as $photo) {
                 $response->assertSee('href="'.media_url($photo).'" data-lightbox="produk-'.$product->id.'"', false);
             }
         }
-        $this->get(route('admin.featured-products.edit', $product))->assertOk()->assertSee('Hapus foto 3');
+        $this->get(route('admin.featured-products.edit', $product))->assertOk()->assertSee('Hapus foto kegiatan ini saat disimpan');
         $this->put(route('admin.featured-products.update', $product), $this->payload([
             'fotos' => [UploadedFile::fake()->image('empat.jpg')],
         ]))->assertSessionHasNoErrors();
@@ -197,7 +197,7 @@ class FeaturedProductTest extends TestCase
         $this->actingAs($admin)->post(route('admin.featured-products.store'), $this->payload([
             'fotos' => [UploadedFile::fake()->image('valid.jpg'), UploadedFile::fake()->create('document.pdf', 10, 'application/pdf')],
         ]))->assertSessionHasErrors('fotos.1');
-        $this->get(route('admin.featured-products.create'))->assertOk()->assertSee('is-invalid');
+        $this->get(route('admin.featured-products.create'))->assertOk()->assertSee('Periksa kembali isian Anda');
         $this->post(route('admin.featured-products.store'), $this->payload([
             'fotos' => [UploadedFile::fake()->image('large.jpg')->size(5121)],
         ]))->assertSessionHasErrors('fotos.0');
@@ -211,5 +211,165 @@ class FeaturedProductTest extends TestCase
         ]))->assertSessionHasErrors('hapus_fotos.0');
         Storage::disk('public')->assertExists($foreign);
         $this->assertSame('draft', $product->fresh()->status);
+    }
+
+    public function test_cover_and_each_activity_photo_keep_their_own_captions_when_created_and_edited(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->post(route('admin.featured-products.store'), $this->payload([
+            'foto' => UploadedFile::fake()->image('sampul.jpg'),
+            'caption' => 'Keterangan khusus sampul.',
+            'kegiatan' => [
+                'new_0' => ['foto' => UploadedFile::fake()->image('kegiatan-satu.jpg'), 'judul' => 'Latihan Baris Berbaris', 'caption' => 'Pelaksanaan latihan baris berbaris.'],
+                'new_2' => ['foto' => UploadedFile::fake()->image('kegiatan-dua.png'), 'judul' => 'Praktik Lapangan', 'caption' => "Praktik lapangan.\nPembinaan kedisiplinan."],
+            ],
+        ]))->assertSessionHasNoErrors()->assertRedirect(route('admin.featured-products.index'));
+        $product = FeaturedProduct::firstOrFail();
+        $cover = $product->foto;
+        [$first, $second] = $product->fotos;
+        $this->assertSame([
+            ['path' => $first, 'judul' => 'Latihan Baris Berbaris', 'caption' => 'Pelaksanaan latihan baris berbaris.'],
+            ['path' => $second, 'judul' => 'Praktik Lapangan', 'caption' => "Praktik lapangan.\nPembinaan kedisiplinan."],
+        ], $product->activityPhotos());
+        foreach ([route('site.products.index'), $product->url()] as $url) {
+            $this->get($url)->assertOk()->assertSeeInOrder([
+                media_url($cover), '<figcaption>Keterangan khusus sampul.</figcaption>',
+                'class="featured-activity-heading">Latihan Baris Berbaris', media_url($first), '<figcaption>Pelaksanaan latihan baris berbaris.</figcaption>',
+                'class="featured-activity-heading">Praktik Lapangan', media_url($second), "<figcaption>Praktik lapangan.\nPembinaan kedisiplinan.</figcaption>",
+            ], false);
+        }
+        $this->get(route('admin.featured-products.edit', $product))->assertOk()
+            ->assertSee('name="kegiatan[0][judul]"', false)->assertSee('value="Latihan Baris Berbaris"', false)
+            ->assertSee('name="kegiatan[0][caption]"', false)->assertSee('Pelaksanaan latihan baris berbaris.');
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'kegiatan' => [
+                ['path' => $first, 'judul' => 'Latihan PBB Diperbarui', 'caption' => 'Keterangan foto pertama diperbarui.'],
+                ['path' => $second, 'caption' => 'Keterangan foto kedua tetap terpisah.'],
+                'new_0' => ['foto' => UploadedFile::fake()->image('kegiatan-tiga.jpg'), 'caption' => 'Dokumentasi foto ketiga.'],
+            ],
+        ]))->assertSessionHasNoErrors();
+        $product->refresh();
+        $this->assertSame($cover, $product->foto);
+        $this->assertCount(3, $product->fotos);
+        $third = $product->fotos[2];
+        $this->assertSame('Keterangan foto pertama diperbarui.', $product->foto_captions[$first]);
+        $this->assertSame('Latihan PBB Diperbarui', $product->foto_titles[$first]);
+        $this->assertSame('Praktik Lapangan', $product->foto_titles[$second]);
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'foto' => UploadedFile::fake()->image('sampul-baru.jpg'),
+            'hapus_fotos' => [$first],
+            'kegiatan' => [
+                ['path' => $first, 'caption' => 'Foto ini dihapus.'],
+                ['path' => $second, 'foto' => UploadedFile::fake()->image('pengganti-kedua.jpg'), 'judul' => '<script>judul biasa</script>', 'caption' => '<script>teks biasa</script>'],
+                ['path' => $third, 'caption' => 'Dokumentasi foto ketiga.'],
+            ],
+        ]))->assertSessionHasNoErrors();
+        $product->refresh();
+        $this->assertNotSame($cover, $product->foto);
+        $this->assertCount(2, $product->fotos);
+        $this->assertEquals([
+            $product->fotos[0] => '<script>teks biasa</script>',
+            $third => 'Dokumentasi foto ketiga.',
+        ], $product->foto_captions);
+        $this->assertSame('<script>judul biasa</script>', $product->foto_titles[$product->fotos[0]]);
+        $this->assertArrayNotHasKey($first, $product->foto_titles);
+        $this->assertArrayNotHasKey($second, $product->foto_titles);
+        foreach ([$cover, $first, $second] as $removed) {
+            Storage::disk('public')->assertMissing([$removed, ImageService::thumbPath($removed)]);
+        }
+        $this->get($product->url())->assertOk()->assertSee('&lt;script&gt;teks biasa&lt;/script&gt;', false)
+            ->assertSee('&lt;script&gt;judul biasa&lt;/script&gt;', false)
+            ->assertDontSee('<script>teks biasa</script>', false)->assertDontSee('<script>judul biasa</script>', false);
+    }
+
+    public function test_activity_rows_validate_their_own_file_caption_and_saved_photo(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->post(route('admin.featured-products.store'), $this->payload([
+            'foto' => UploadedFile::fake()->image('sampul.jpg'),
+            'kegiatan' => [
+                ['caption' => 'Keterangan tanpa foto.'],
+                ['foto' => UploadedFile::fake()->create('document.pdf', 10, 'application/pdf'), 'caption' => 'Berkas salah.'],
+                ['foto' => UploadedFile::fake()->image('valid.jpg'), 'judul' => str_repeat('x', 201), 'caption' => str_repeat('x', 200001)],
+                ['path' => 'featured-products/foreign.webp', 'caption' => 'Foto milik produk lain.'],
+            ],
+        ]))->assertSessionHasErrors(['kegiatan.0.foto', 'kegiatan.1.foto', 'kegiatan.2.judul', 'kegiatan.2.caption', 'kegiatan.3.path']);
+        $this->get(route('admin.featured-products.create'))->assertOk()->assertSee('Keterangan tanpa foto.')
+            ->assertSee('name="kegiatan[0][foto]"', false)->assertSee('is-invalid');
+        $this->assertDatabaseCount('featured_products', 0);
+        $this->assertSame([], Storage::disk('public')->allFiles('featured-products'));
+    }
+
+    public function test_draft_activity_photos_do_not_become_the_cover_and_publishing_requires_a_cover(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->post(route('admin.featured-products.store'), $this->payload([
+            'action' => 'draft',
+            'kegiatan' => [['foto' => UploadedFile::fake()->image('latihan.jpg'), 'caption' => 'Foto kegiatan tanpa sampul.']],
+        ]))->assertSessionHasNoErrors();
+        $product = FeaturedProduct::firstOrFail();
+        $this->assertNull($product->foto);
+        $this->assertCount(1, $product->fotos);
+        $activityPath = $product->fotos[0];
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'action' => 'draft',
+            'kegiatan' => [['path' => $activityPath, 'caption' => 'Keterangan kegiatan diperbarui.']],
+        ]))->assertSessionHasNoErrors();
+        $product->refresh();
+        $this->assertNull($product->foto);
+        $this->assertSame([$activityPath], $product->fotos);
+        $this->put(route('admin.featured-products.update', $product), $this->payload())->assertSessionHasErrors('foto');
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'foto' => UploadedFile::fake()->image('sampul.jpg'),
+        ]))->assertSessionHasNoErrors();
+        $product->refresh();
+        $this->assertNotSame($activityPath, $product->foto);
+        $this->assertSame([$activityPath], $product->fotos);
+        $this->assertSame('Keterangan kegiatan diperbarui.', $product->foto_captions[$activityPath]);
+    }
+
+    public function test_each_activity_can_have_a_long_release_without_a_shared_release(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $release = str_repeat("Uraian lengkap kegiatan latihan.\n", 50).'Penutup rilis kegiatan pertama.';
+        $this->actingAs($admin)->post(route('admin.featured-products.store'), $this->payload([
+            'foto' => UploadedFile::fake()->image('cover.jpg'),
+            'isi' => '',
+            'kegiatan' => [
+                ['foto' => UploadedFile::fake()->image('first.jpg'), 'judul' => 'Kegiatan Pertama', 'caption' => $release],
+                ['foto' => UploadedFile::fake()->image('second.jpg'), 'judul' => 'Kegiatan Kedua', 'caption' => 'Rilis terpisah kegiatan kedua.'],
+            ],
+        ]))->assertSessionHasNoErrors()->assertRedirect(route('admin.featured-products.index'));
+        $product = FeaturedProduct::firstOrFail();
+        [$first, $second] = $product->fotos;
+        $this->assertSame($release, $product->foto_captions[$first]);
+        $this->assertStringContainsString('Kegiatan Pertama', $product->excerpt());
+        $this->get(route('site.search', ['q' => 'Kegiatan Kedua']))->assertOk()->assertSee($product->url(), false);
+        $this->get(route('site.search', ['q' => 'Penutup rilis kegiatan pertama']))->assertOk()->assertSee($product->url(), false);
+        foreach ([route('site.products.index'), $product->url()] as $url) {
+            $this->get($url)->assertOk()->assertSeeInOrder([
+                $product->judul, 'Kegiatan yang Dilaksanakan', 'class="featured-activity-heading">Kegiatan Pertama',
+                media_url($first), 'Penutup rilis kegiatan pertama.',
+                'class="featured-activity-heading">Kegiatan Kedua', media_url($second), 'Rilis terpisah kegiatan kedua.',
+            ], false);
+        }
+        $this->put(route('admin.featured-products.update', $product), $this->payload(['isi' => '']))->assertSessionHasNoErrors();
+        $this->assertSame('Kegiatan Pertama', $product->fresh()->foto_titles[$first]);
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'isi' => '',
+            'kegiatan' => [['path' => $first, 'caption' => ' '], ['path' => $second, 'caption' => "\n"]],
+        ]))->assertSessionHasErrors('isi');
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'isi' => '', 'hapus_fotos' => [$first, $second],
+        ]))->assertSessionHasErrors('isi');
+        $this->assertSame($release, $product->fresh()->foto_captions[$first]);
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'isi' => '', 'kegiatan' => [['path' => $first, 'judul' => '', 'caption' => $release]],
+        ]))->assertSessionHasNoErrors();
+        $this->assertSame('', $product->fresh()->foto_titles[$first]);
     }
 }

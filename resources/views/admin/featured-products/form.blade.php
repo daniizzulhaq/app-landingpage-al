@@ -6,36 +6,37 @@
         @csrf @if ($product->exists) @method('PUT') @endif
         <div class="row g-3">
             <div class="col-lg-9"><div class="card"><div class="card-body p-md-4">
-                <x-admin.input name="judul" label="Judul foto / produk unggulan" :value="$product->judul" required maxlength="200" help="Judul ditampilkan di atas kotak foto." />
-                @if ($product->photoPaths())
-                    <div class="form-label">Foto tersimpan</div>
-                    <div class="featured-photo-grid mb-3">
-                        @foreach ($product->photoPaths() as $photo)
-                            <div class="featured-photo-card">
-                                <a href="{{ media_url($photo) }}" target="_blank" rel="noopener"><img src="{{ thumb_url($photo) }}" alt="Foto kegiatan {{ $loop->iteration }}"></a>
-                                <label class="form-check m-2">
-                                    <input type="checkbox" name="hapus_fotos[]" value="{{ $photo }}" class="form-check-input" @checked(in_array($photo, old('hapus_fotos', []) ?? [], true))>
-                                    <span class="form-check-label">Hapus foto {{ $loop->iteration }}</span>
-                                </label>
-                            </div>
+                <x-admin.input name="judul" label="Produk Unggulan" :value="$product->judul" required maxlength="200" help="Judul pokok untuk seluruh kegiatan di bawahnya." />
+                <label class="form-label" for="f_featured_photo">Foto sampul</label>
+                <label for="f_featured_photo" class="featured-upload-box mb-3">
+                    <img src="{{ media_url($product->foto) }}" data-original-src="{{ $product->foto ? media_url($product->foto) : '' }}" alt="Pratinjau foto sampul" data-cover-preview @if (! $product->foto) hidden @endif>
+                    <span data-cover-empty @if ($product->foto) hidden @endif><i class="bi bi-image" aria-hidden="true"></i><strong>Klik untuk memilih foto sampul</strong><small>JPG, PNG, atau WebP · Maksimal 5 MB</small></span>
+                </label>
+                <input type="file" id="f_featured_photo" name="foto" accept="image/jpeg,image/png,image/webp" aria-describedby="featured-photo-help" class="form-control @error('foto') is-invalid @enderror">
+                @error('foto')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <div id="featured-photo-help" class="form-text mb-3">Foto sampul tampil paling atas. Pilih foto baru untuk mengganti sampul; foto kegiatan di bawah tetap tersimpan.</div>
+                <x-admin.input name="caption" label="Keterangan sampul (opsional)" :value="$product->caption" maxlength="500" />
+                <section class="featured-activity-editor mb-4" aria-labelledby="featured-activity-heading">
+                    <h2 class="h5" id="featured-activity-heading">Kegiatan yang Dilaksanakan</h2>
+                    <p class="small text-muted">Setiap kegiatan berisi satu foto, judul kegiatan, dan keterangan/rilis berita sendiri. Klik Tambah Kegiatan untuk menambahkan kegiatan berikutnya di bawah produk unggulan yang sama.</p>
+                    @if ($errors->any())<p class="small text-muted">Jika ada foto baru yang belum tersimpan, pilih kembali berkas fotonya sebelum menyimpan.</p>@endif
+                    @php
+                        $activityRows = old('kegiatan', $product->activityPhotos());
+                        $activityRows = is_array($activityRows) ? $activityRows : [];
+                    @endphp
+                    <div data-activity-rows>
+                        @foreach ($activityRows as $rowIndex => $activity)
+                            @if (is_array($activity))
+                                @include('admin.featured-products._activity-row', ['rowIndex' => $rowIndex, 'activity' => $activity])
+                            @endif
                         @endforeach
                     </div>
-                @endif
-                <label class="form-label" for="f_featured_photo">{{ $product->photoPaths() ? 'Tambah foto kegiatan' : 'Foto kegiatan' }}</label>
-                <label for="f_featured_photo" class="featured-upload-box mb-3">
-                    <span><i class="bi bi-images" aria-hidden="true"></i><strong>Klik untuk memilih beberapa foto kegiatan</strong><small>JPG, PNG, atau WebP · Maksimal 5 MB per foto, 20 foto sekali upload</small></span>
-                </label>
-                <input type="file" id="f_featured_photo" name="fotos[]" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="featured-photo-help" class="form-control {{ $errors->hasAny(['foto', 'fotos', 'fotos.*']) ? 'is-invalid' : '' }}">
-                @foreach (['foto', 'fotos', 'fotos.*', 'hapus_fotos', 'hapus_fotos.*'] as $field)
-                    @foreach ($errors->get($field) as $messages)
-                        @foreach ((array) $messages as $message)<div class="text-danger small mt-1">{{ $message }}</div>@endforeach
-                    @endforeach
-                @endforeach
-                <div id="featured-photo-help" class="form-text mb-3">Bisa pilih banyak foto sekaligus. Foto baru ditambahkan ke foto tersimpan. Minimal satu foto untuk ditampilkan; foto pertama menjadi sampul.</div>
-                <p class="small text-muted" data-featured-photo-count aria-live="polite"></p>
-                <div class="featured-photo-grid mb-3" data-featured-previews></div>
-                <x-admin.input name="caption" label="Keterangan singkat foto (opsional)" :value="$product->caption" maxlength="500" />
-                <x-admin.editor name="isi" label="Isi rilis berita" :value="$product->isi" height="420" help="Tulis rilis selengkapnya. Bisa beberapa paragraf, subjudul, daftar, dan teks tebal. Rilis akan tampil dengan tulisan lebih besar di bawah foto." />
+                    <p class="small text-muted" data-activity-empty @if ($activityRows) hidden @endif>Belum ada kegiatan. Klik tombol di bawah untuk menambahkan.</p>
+                    <button type="button" class="btn btn-outline-primary" data-add-activity><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Tambah Kegiatan</button>
+                    <span class="visually-hidden" aria-live="polite" data-activity-status></span>
+                    <template id="featured-activity-template">@include('admin.featured-products._activity-row', ['rowIndex' => '__INDEX__', 'activity' => []])</template>
+                </section>
+                <x-admin.editor name="isi" label="Rilis umum (opsional)" :value="$product->isi" height="280" help="Untuk tambahan penjelasan produk unggulan secara keseluruhan. Boleh dikosongkan jika keterangan/rilis berita sudah diisi pada kegiatan masing-masing." />
             </div></div></div>
             <div class="col-lg-3"><div class="card"><div class="card-body">
                 <h2 class="h6">Publikasi</h2>
@@ -53,30 +54,59 @@
 @push('styles')
 <style>
 .featured-upload-box{display:grid;place-items:center;width:100%;min-height:260px;border:2px dashed #b9cbd9;border-radius:14px;background:#f3f7fb;cursor:pointer;overflow:hidden;text-align:center;color:#315d7e}
-.featured-upload-box:hover{border-color:#163953;background:#eaf2f8}.featured-upload-box>span{padding:40px 20px}.featured-upload-box i{display:block;font-size:46px;margin-bottom:12px}.featured-upload-box strong,.featured-upload-box small{display:block;margin-top:8px}.featured-product-form .quill-editor .ql-editor{font-size:18px;line-height:1.9}
-.featured-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}.featured-photo-card{min-width:0;border:1px solid #dce5ed;border-radius:10px;overflow:hidden;background:#f8fafc}.featured-photo-card img{display:block;width:100%;height:150px;object-fit:cover}.featured-photo-card:has(input:checked){opacity:.55;border-color:#dc3545}.featured-photo-name{padding:8px;font-size:13px;overflow-wrap:anywhere}
+.featured-upload-box:hover{border-color:#163953;background:#eaf2f8}.featured-upload-box>img{width:100%;max-height:420px;object-fit:contain}.featured-upload-box>span{padding:40px 20px}.featured-upload-box i{display:block;font-size:46px;margin-bottom:12px}.featured-upload-box strong,.featured-upload-box small{display:block;margin-top:8px}.featured-product-form .quill-editor .ql-editor{font-size:18px;line-height:1.9}
+.featured-activity-editor{border-top:1px solid #e1e8ef;padding-top:24px;margin-top:24px}.featured-activity-row{border:1px solid #dce5ed;border-radius:12px;background:#f8fafc;padding:18px;margin-bottom:16px;min-width:0}.featured-activity-preview{display:block;width:100%;max-height:280px;object-fit:contain;border-radius:8px;background:#edf3f8;margin-bottom:14px}.featured-activity-row:has([data-delete-activity]:checked){opacity:.55;border-color:#dc3545}
 </style>
 @endpush
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded',function(){
     const input=document.getElementById('f_featured_photo');
-    const previews=document.querySelector('[data-featured-previews]');
-    const count=document.querySelector('[data-featured-photo-count]');
-    let previewUrls=[];
-    function clearPreviews(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls=[];previews.replaceChildren();}
-    input.addEventListener('change',function(){
-        clearPreviews();
-        count.textContent=input.files.length ? input.files.length+' foto baru dipilih.' : '';
-        Array.from(input.files).forEach(function(file){
-            const card=document.createElement('div');card.className='featured-photo-card';
-            if(['image/jpeg','image/png','image/webp'].includes(file.type)){
-                const img=document.createElement('img');const url=URL.createObjectURL(file);previewUrls.push(url);img.src=url;img.alt='Pratinjau '+file.name;card.appendChild(img);
-            }
-            const name=document.createElement('div');name.className='featured-photo-name';name.textContent=file.name;card.appendChild(name);previews.appendChild(card);
-        });
+    const cover=document.querySelector('[data-cover-preview]');
+    const coverEmpty=document.querySelector('[data-cover-empty]');
+    const rows=document.querySelector('[data-activity-rows]');
+    const template=document.getElementById('featured-activity-template');
+    const status=document.querySelector('[data-activity-status]');
+    const urls=new Map();
+    let sequence=0;
+    function preview(fileInput,img){
+        if(urls.has(fileInput)){URL.revokeObjectURL(urls.get(fileInput));urls.delete(fileInput);}
+        const file=fileInput.files[0];
+        if(file && ['image/jpeg','image/png','image/webp'].includes(file.type)){
+            const url=URL.createObjectURL(file);urls.set(fileInput,url);img.src=url;img.hidden=false;
+        }else{img.src=img.dataset.originalSrc || '';img.hidden=!img.dataset.originalSrc;}
+    }
+    input.addEventListener('change',function(){preview(input,cover);coverEmpty.hidden=!cover.hidden;});
+    function updateRows(){
+        const cards=rows.querySelectorAll('[data-activity-row]');
+        cards.forEach((row,index)=>{row.querySelector('[data-activity-title]').textContent='Kegiatan '+(index+1);});
+        document.querySelector('[data-activity-empty]').hidden=cards.length>0;
+    }
+    document.querySelector('[data-add-activity]').addEventListener('click',function(){
+        let key;
+        do{key='new_'+sequence++;}while(document.getElementById('activity_'+key+'_foto'));
+        const holder=document.createElement('template');
+        holder.innerHTML=template.innerHTML.replaceAll('__INDEX__',key);
+        rows.appendChild(holder.content);
+        updateRows();
+        rows.lastElementChild.querySelector('input[type=file]').focus();
+        status.textContent='Kolom foto kegiatan baru ditambahkan.';
     });
-    window.addEventListener('pagehide',clearPreviews);
+    rows.addEventListener('change',function(event){
+        const fileInput=event.target.closest('[data-activity-file]');
+        if(fileInput)preview(fileInput,fileInput.closest('[data-activity-row]').querySelector('[data-activity-preview]'));
+    });
+    rows.addEventListener('click',function(event){
+        const button=event.target.closest('[data-remove-activity]');
+        if(!button)return;
+        const row=button.closest('[data-activity-row]');
+        const fileInput=row.querySelector('input[type=file]');
+        if(urls.has(fileInput)){URL.revokeObjectURL(urls.get(fileInput));urls.delete(fileInput);}
+        row.remove();updateRows();status.textContent='Foto kegiatan baru dibatalkan.';
+        document.querySelector('[data-add-activity]').focus();
+    });
+    updateRows();
+    window.addEventListener('pagehide',function(){urls.forEach(url=>URL.revokeObjectURL(url));urls.clear();});
 });
 </script>
 @endpush

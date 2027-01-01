@@ -37,7 +37,8 @@ class SearchController extends Controller
             }
 
             $products = FeaturedProduct::published()
-                ->where(fn ($w) => $w->where('judul', 'like', $like)->orWhere('caption', 'like', $like)->orWhere('isi', 'like', $like))
+                ->where(fn ($w) => $w->where('judul', 'like', $like)->orWhere('caption', 'like', $like)->orWhere('isi', 'like', $like)
+                    ->orWhere('foto_titles', 'like', $like)->orWhere('foto_captions', 'like', $like))
                 ->ordered()->limit(20)->get();
             if ($products->isNotEmpty()) {
                 $results->push(['label' => 'Produk Unggulan', 'icon' => 'bi-award', 'items' => $products->map(fn ($product) => [
