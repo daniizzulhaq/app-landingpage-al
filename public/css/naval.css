@@ -1083,6 +1083,11 @@ a.org-card:hover,a.org-card:focus-visible { border-color: #9e2b25; box-shadow: 0
     align-items:center
 }
 
+.fleet-about-layout > * { min-width: 0; }
+.fleet-about-name,.fleet-about-copy { max-width: 100%; overflow-wrap: anywhere; }
+.fleet-about-copy .fleet-button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.fleet-values > div > span { min-width: 0; }
+
 .fleet-about-visual {
     position: relative;
     isolation: isolate;

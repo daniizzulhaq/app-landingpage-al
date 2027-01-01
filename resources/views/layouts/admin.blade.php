@@ -13,7 +13,7 @@
     <link href="{{ asset('css/admin.css') }}?v=2" rel="stylesheet">
     <link href="{{ asset('css/naval-admin.css') }}?v=2" rel="stylesheet">
 </head>
-<body class="admin">
+<body class="admin" data-upload-limits="{{ json_encode(App\Support\UploadLimits::current()) }}">
 @php
     $user = auth()->user();
     $isSuper = $user->isSuperAdmin();
@@ -167,5 +167,6 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 @stack('scripts')
 <script src="{{ asset('js/admin.js') }}?v=1"></script>
+<script src="{{ asset('js/admin-uploads.js') }}?v=1"></script>
 </body>
 </html>

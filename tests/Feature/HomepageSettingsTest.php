@@ -16,6 +16,18 @@ class HomepageSettingsTest extends TestCase
 
     protected bool $seed = true;
 
+    private function aboutPayload(array $extra = []): array
+    {
+        $payload = ['site_name' => 'PUSLATDIKSARMIL KODIKLATAL'];
+        foreach (config('site.settings.Mengenal Lebih Dekat (Beranda)') as $key => $field) {
+            if ($field['type'] !== 'image') {
+                $payload[$key] = config('homepage.'.$key);
+            }
+        }
+
+        return array_merge($payload, $extra);
+    }
+
     public function test_naval_identity_and_uploaded_reference_photos_are_the_defaults(): void
     {
         $this->get(route('home'))->assertOk()
@@ -67,8 +79,9 @@ class HomepageSettingsTest extends TestCase
     public function test_unit_operator_cannot_change_site_identity(): void
     {
         $operator = User::where('email', 'operator@puslatdiksarmil.test')->firstOrFail();
-        $this->actingAs($operator)->put(route('admin.settings.update'), ['site_name' => 'Berubah'])->assertForbidden();
+        $this->actingAs($operator)->put(route('admin.settings.update'), ['site_name' => 'Berubah', 'about_title' => 'Pengantar diubah operator'])->assertForbidden();
         $this->assertSame('PUSLATDIKSARMIL KODIKLATAL', Setting::where('key', 'site_name')->value('value'));
+        $this->assertDatabaseMissing('settings', ['key' => 'about_title', 'value' => 'Pengantar diubah operator']);
     }
 
     public function test_invalid_photo_is_rejected_without_saving_the_text(): void
@@ -78,5 +91,76 @@ class HomepageSettingsTest extends TestCase
             'site_name' => 'Invalid save', 'commander_photo' => UploadedFile::fake()->create('file.pdf', 20, 'application/pdf'),
         ])->assertSessionHasErrors('commander_photo');
         $this->assertSame('PUSLATDIKSARMIL KODIKLATAL', Setting::where('key', 'site_name')->value('value'));
+    }
+
+    public function test_super_admin_can_edit_the_entire_about_section_from_settings(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->get(route('admin.settings.edit'))->assertOk()
+            ->assertSee('Mengenal Lebih Dekat (Beranda)')->assertSee('name="about_image"', false)
+            ->assertSee('name="about_title"', false)->assertSee('name="about_description"', false)
+            ->assertSee('name="about_button_url"', false)->assertSee('Disiplin membentuk karakter.');
+
+        $payload = $this->aboutPayload([
+            'about_image' => UploadedFile::fake()->image('pengantar.jpg', 900, 600),
+            'about_name' => 'NAMA KARTU BARU', 'about_full_name' => 'Nama Lengkap Satuan Uji',
+            'about_motto' => 'Motto dari admin', 'about_eyebrow' => 'Tentang satuan kami',
+            'about_title' => 'Judul pengantar yang baru', 'about_subtitle' => 'Baris kedua dari admin',
+            'about_description' => "Paragraf pengantar dari admin.\n\nParagraf kedua. <script>alert('uji')</script>",
+            'about_value_1' => 'Poin pertama baru', 'about_value_2' => 'Poin kedua baru', 'about_value_3' => 'Poin ketiga baru',
+            'about_button_label' => 'Baca profil satuan', 'about_button_url' => 'https://example.com/profil-satuan',
+        ]);
+        $this->put(route('admin.settings.update'), $payload)->assertRedirect()->assertSessionHasNoErrors();
+        $image = Setting::where('key', 'about_image')->value('value');
+        Storage::disk('public')->assertExists($image);
+        $this->get(route('home'))->assertOk()->assertSee($image)
+            ->assertSee('NAMA KARTU BARU')->assertSee('Nama Lengkap Satuan Uji')->assertSee('Motto dari admin')
+            ->assertSee('Tentang satuan kami')->assertSee('Judul pengantar yang baru')->assertSee('Baris kedua dari admin')
+            ->assertSee('<p>Paragraf pengantar dari admin.</p>', false)->assertSee("Paragraf kedua. <script>alert('uji')</script>")
+            ->assertDontSee("<script>alert('uji')</script>", false)
+            ->assertSee('Poin pertama baru')->assertSee('Poin kedua baru')->assertSee('Poin ketiga baru')
+            ->assertSee('href="https://example.com/profil-satuan"', false)->assertSee('Baca profil satuan');
+        $this->get(route('admin.settings.edit'))->assertOk()->assertSee('value="Judul pengantar yang baru"', false)
+            ->assertSee('name="hapus_about_image"', false)->assertSee('Nama Lengkap Satuan Uji');
+        $this->assertStringNotContainsString($image, site_logo_url());
+    }
+
+    public function test_about_image_can_be_replaced_and_removed_and_empty_text_uses_defaults(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->put(route('admin.settings.update'), $this->aboutPayload([
+            'about_image' => UploadedFile::fake()->image('first.jpg'),
+        ]))->assertSessionHasNoErrors();
+        $first = Setting::where('key', 'about_image')->value('value');
+        $this->put(route('admin.settings.update'), $this->aboutPayload([
+            'about_image' => UploadedFile::fake()->image('replacement.png'),
+        ]))->assertSessionHasNoErrors();
+        $second = Setting::where('key', 'about_image')->value('value');
+        $this->assertNotSame($first, $second);
+        Storage::disk('public')->assertMissing($first);
+        Storage::disk('public')->assertExists($second);
+        $this->put(route('admin.settings.update'), $this->aboutPayload([
+            'hapus_about_image' => '1', 'about_title' => '', 'about_button_url' => '',
+        ]))->assertSessionHasNoErrors();
+        Storage::disk('public')->assertMissing($second);
+        $this->get(route('home'))->assertOk()->assertDontSee($second)
+            ->assertSee('Disiplin membentuk karakter.')->assertSee('href="'.route('site.about').'"', false);
+        $this->assertNull(Setting::where('key', 'about_image')->value('value'));
+    }
+
+    public function test_about_settings_reject_unsafe_links_invalid_images_and_overlong_titles(): void
+    {
+        Storage::fake('public');
+        Setting::put('about_title', 'Judul resmi yang tersimpan');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->put(route('admin.settings.update'), $this->aboutPayload([
+            'about_button_url' => 'javascript:alert(1)',
+            'about_title' => str_repeat('a', 201),
+            'about_image' => UploadedFile::fake()->create('invalid.pdf', 10, 'application/pdf'),
+        ]))->assertSessionHasErrors(['about_button_url', 'about_title', 'about_image']);
+        $this->assertSame('Judul resmi yang tersimpan', Setting::where('key', 'about_title')->value('value'));
+        $this->assertSame([], Storage::disk('public')->allFiles('settings'));
     }
 }

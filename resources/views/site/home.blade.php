@@ -5,6 +5,7 @@
     $commanderPhoto = media_url(setting('commander_photo'), config('homepage.commander_photo'));
     $commanderName = trim(setting('commander_rank', '').' '.setting('commander_name', ''));
     $commanderPosition = setting('commander_position', config('homepage.commander_position'));
+    $aboutImage = media_url(setting('about_image'), site_logo_url());
 @endphp
 @push('meta')
 <link rel="preload" as="image" href="{{ $heroImage }}">
@@ -75,8 +76,26 @@
     </div></section>
 
     <section class="fleet-section fleet-about" aria-labelledby="about-title"><div class="container"><div class="fleet-about-layout">
-        <div class="fleet-about-visual"><div class="fleet-about-seal"><img src="{{ site_logo_url() }}" width="260" height="260" alt="Lambang Puslatdiksarmil"></div><div class="fleet-about-name"><strong>PUSLATDIKSARMIL</strong><span class="fleet-about-full-name">PUSAT PELATIHAN DAN PENDIDIKAN DASAR MILITER</span><span class="fleet-about-motto">PENUH SEMANGAT, BERANI DAN SETIA</span></div><div class="fleet-about-mark" aria-hidden="true">AL</div></div>
-        <div class="fleet-about-copy"><span class="fleet-eyebrow">MENGENAL LEBIH DEKAT</span><h2>Disiplin membentuk karakter.<br><span>Pengabdian memberi makna.</span></h2><p>Puslatdiksarmil merupakan Pusat Pelatihan dan Pendidikan Dasar Militer TNI Angkatan Laut. Ikuti kegiatan latihan, pembinaan prajurit, dan pengabdian kepada masyarakat melalui portal informasi kesatuan.</p><div class="fleet-values"><div><i class="bi bi-shield-check" aria-hidden="true"></i><span>Disiplin & karakter</span></div><div><i class="bi bi-compass" aria-hidden="true"></i><span>Semangat bahari</span></div><div><i class="bi bi-people" aria-hidden="true"></i><span>Pengabdian untuk negeri</span></div></div><a href="{{ route('site.about') }}" class="fleet-button navy">Tentang Puslatdiksarmil Kodiklatal</a></div>
+        <div class="fleet-about-visual">
+            <div class="fleet-about-seal"><img src="{{ $aboutImage }}" width="260" height="260" alt="Gambar {{ setting('about_name', config('homepage.about_name')) }}" loading="lazy"></div>
+            <div class="fleet-about-name">
+                <strong>{{ setting('about_name', config('homepage.about_name')) }}</strong>
+                <span class="fleet-about-full-name">{{ setting('about_full_name', config('homepage.about_full_name')) }}</span>
+                <span class="fleet-about-motto">{{ setting('about_motto', config('homepage.about_motto')) }}</span>
+            </div>
+            <div class="fleet-about-mark" aria-hidden="true">AL</div>
+        </div>
+        <div class="fleet-about-copy">
+            <span class="fleet-eyebrow">{{ setting('about_eyebrow', config('homepage.about_eyebrow')) }}</span>
+            <h2 id="about-title">{{ setting('about_title', config('homepage.about_title')) }}<br><span>{{ setting('about_subtitle', config('homepage.about_subtitle')) }}</span></h2>
+            @foreach (preg_split('/\R\s*\R/u', setting('about_description', config('homepage.about_description'))) as $paragraph)<p>{{ $paragraph }}</p>@endforeach
+            <div class="fleet-values">
+                <div><i class="bi bi-shield-check" aria-hidden="true"></i><span>{{ setting('about_value_1', config('homepage.about_value_1')) }}</span></div>
+                <div><i class="bi bi-compass" aria-hidden="true"></i><span>{{ setting('about_value_2', config('homepage.about_value_2')) }}</span></div>
+                <div><i class="bi bi-people" aria-hidden="true"></i><span>{{ setting('about_value_3', config('homepage.about_value_3')) }}</span></div>
+            </div>
+            <a href="{{ setting('about_button_url', route('site.about')) }}" class="fleet-button navy">{{ setting('about_button_label', config('homepage.about_button_label')) }}</a>
+        </div>
     </div></div></section>
 
     <section class="fleet-section fleet-gallery" aria-labelledby="gallery-title"><div class="container">
