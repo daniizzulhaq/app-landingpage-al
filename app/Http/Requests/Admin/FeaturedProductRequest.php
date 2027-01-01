@@ -10,12 +10,22 @@ class FeaturedProductRequest extends SuperAdminRequest
     public function rules(): array
     {
         $product = $this->route('featured_product');
-        $needsPhoto = $this->input('action') === 'publish' && (! $product?->foto || $this->boolean('hapus_foto'));
+        $photos = $product?->photoPaths() ?? [];
+        $removed = $this->input('hapus_fotos', []);
+        $remaining = array_diff($photos, is_array($removed) ? array_filter($removed, 'is_string') : []);
+        if ($this->boolean('hapus_foto')) {
+            $remaining = array_diff($remaining, [$product?->foto]);
+        }
+        $needsPhoto = $this->input('action') === 'publish' && ! $remaining;
 
         return [
             'judul' => ['required', 'string', 'max:200'],
-            'foto' => [$needsPhoto ? 'required' : 'nullable', ...self::IMAGE],
+            'foto' => [$needsPhoto ? 'required_without:fotos' : 'nullable', ...self::IMAGE],
+            'fotos' => ['nullable', 'array', 'max:20'],
+            'fotos.*' => ['required', ...self::IMAGE],
             'hapus_foto' => ['nullable', 'boolean'],
+            'hapus_fotos' => ['nullable', 'array'],
+            'hapus_fotos.*' => ['required', 'string', 'distinct', Rule::in($photos)],
             'caption' => ['nullable', 'string', 'max:500'],
             'isi' => [$this->input('action') === 'publish' ? 'required' : 'nullable', 'string', 'max:200000'],
             'urutan' => ['nullable', 'integer', 'min:0', 'max:9999'],
@@ -38,6 +48,6 @@ class FeaturedProductRequest extends SuperAdminRequest
 
     public function attributes(): array
     {
-        return ['judul' => 'judul produk unggulan', 'foto' => 'foto kegiatan', 'isi' => 'isi rilis berita', 'caption' => 'keterangan foto'];
+        return ['judul' => 'judul produk unggulan', 'foto' => 'foto kegiatan', 'fotos' => 'foto kegiatan', 'fotos.*' => 'foto kegiatan', 'hapus_fotos.*' => 'foto yang dihapus', 'isi' => 'isi rilis berita', 'caption' => 'keterangan foto'];
     }
 }

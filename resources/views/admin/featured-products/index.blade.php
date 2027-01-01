@@ -12,7 +12,7 @@
         <tbody>
         @forelse ($products as $product)
             <tr>
-                <td><img src="{{ thumb_url($product->foto) }}" alt="" class="table-thumb" loading="lazy"></td>
+                <td><img src="{{ thumb_url($product->foto) }}" alt="" class="table-thumb" loading="lazy"><div class="small text-muted mt-1">{{ count($product->photoPaths()) }} foto</div></td>
                 <td><strong>{{ $product->judul }}</strong>@if ($product->caption)<div class="small text-muted">{{ Str::limit($product->caption, 90) }}</div>@endif</td>
                 <td><span class="badge {{ $product->status === 'published' ? 'text-bg-success' : 'text-bg-secondary' }}">{{ $product->status === 'published' ? 'Tayang' : 'Draf' }}</span></td>
                 <td>{{ $product->urutan }}</td>

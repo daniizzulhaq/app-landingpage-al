@@ -8,6 +8,8 @@ use App\Models\FeaturedProduct;
 use App\Services\ImageService;
 use App\Support\Html;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class FeaturedProductController extends Controller
 {
@@ -30,11 +32,9 @@ class FeaturedProductController extends Controller
 
     public function store(FeaturedProductRequest $request)
     {
-        $data = $this->payload($request);
-        $data['foto'] = $request->hasFile('foto') ? $this->images->store($request->file('foto'), 'featured-products') : null;
-        FeaturedProduct::create($data);
+        $product = $this->saveProduct($request, new FeaturedProduct);
 
-        return redirect()->route('admin.featured-products.index')->with('success', $data['status'] === 'published' ? 'Produk unggulan berhasil ditampilkan.' : 'Draf produk unggulan berhasil disimpan.');
+        return redirect()->route('admin.featured-products.index')->with('success', $product->status === 'published' ? 'Produk unggulan berhasil ditampilkan.' : 'Draf produk unggulan berhasil disimpan.');
     }
 
     public function edit(FeaturedProduct $featuredProduct)
@@ -44,27 +44,56 @@ class FeaturedProductController extends Controller
 
     public function update(FeaturedProductRequest $request, FeaturedProduct $featuredProduct)
     {
-        $previousPhoto = $featuredProduct->foto;
-        $data = $this->payload($request, $featuredProduct);
-        $data['foto'] = $request->boolean('hapus_foto') ? null : $previousPhoto;
-        if ($request->hasFile('foto')) {
-            $data['foto'] = $this->images->store($request->file('foto'), 'featured-products');
-        }
-        $featuredProduct->update($data);
-        if ($previousPhoto && $previousPhoto !== $data['foto']) {
-            $this->images->delete($previousPhoto);
-        }
+        $this->saveProduct($request, $featuredProduct);
 
-        return redirect()->route('admin.featured-products.index')->with('success', $data['status'] === 'published' ? 'Produk unggulan berhasil diperbarui dan ditampilkan.' : 'Draf produk unggulan berhasil disimpan.');
+        return redirect()->route('admin.featured-products.index')->with('success', $featuredProduct->status === 'published' ? 'Produk unggulan berhasil diperbarui dan ditampilkan.' : 'Draf produk unggulan berhasil disimpan.');
     }
 
     public function destroy(FeaturedProduct $featuredProduct)
     {
-        $photo = $featuredProduct->foto;
+        $photos = $featuredProduct->photoPaths();
         $featuredProduct->delete();
-        $this->images->delete($photo);
+        foreach ($photos as $photo) {
+            $this->images->delete($photo);
+        }
 
         return redirect()->route('admin.featured-products.index')->with('success', 'Produk unggulan berhasil dihapus.');
+    }
+
+    private function saveProduct(FeaturedProductRequest $request, FeaturedProduct $product): FeaturedProduct
+    {
+        $previousPhotos = $product->photoPaths();
+        $removed = $request->validated('hapus_fotos') ?? [];
+        if ($request->boolean('hapus_foto') || $request->hasFile('foto')) {
+            $removed[] = $product->foto;
+        }
+        $photos = array_values(array_diff($previousPhotos, $removed));
+        $uploaded = [];
+
+        try {
+            if ($request->hasFile('foto')) {
+                $uploaded[] = $photo = $this->images->store($request->file('foto'), 'featured-products');
+                array_unshift($photos, $photo);
+            }
+            foreach ($request->file('fotos', []) as $file) {
+                $uploaded[] = $photos[] = $this->images->store($file, 'featured-products');
+            }
+            $data = $this->payload($request, $product);
+            $data['foto'] = array_shift($photos);
+            $data['fotos'] = $photos;
+            DB::transaction(fn () => $product->fill($data)->save());
+        } catch (Throwable $exception) {
+            foreach ($uploaded as $photo) {
+                $this->images->delete($photo);
+            }
+            throw $exception;
+        }
+
+        foreach (array_diff($previousPhotos, $product->photoPaths()) as $photo) {
+            $this->images->delete($photo);
+        }
+
+        return $product;
     }
 
     private function payload(FeaturedProductRequest $request, ?FeaturedProduct $product = null): array

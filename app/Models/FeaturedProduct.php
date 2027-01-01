@@ -11,11 +11,16 @@ class FeaturedProduct extends Model
 {
     use HasSlug;
 
-    protected $fillable = ['judul', 'slug', 'foto', 'caption', 'isi', 'status', 'urutan', 'published_at'];
+    protected $fillable = ['judul', 'slug', 'foto', 'fotos', 'caption', 'isi', 'status', 'urutan', 'published_at'];
 
     protected function casts(): array
     {
-        return ['urutan' => 'integer', 'published_at' => 'datetime'];
+        return ['fotos' => 'array', 'urutan' => 'integer', 'published_at' => 'datetime'];
+    }
+
+    public function photoPaths(): array
+    {
+        return array_values(array_unique(array_filter([$this->foto, ...($this->fotos ?? [])])));
     }
 
     public function scopePublished(Builder $query): Builder

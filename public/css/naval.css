@@ -37,6 +37,11 @@ a.rbzi-card:hover, a.rbzi-card:focus-visible {
 .featured-release-figure { margin: 0; }
 .featured-release-photo { display: block; background: #edf3f8; }
 .featured-release-photo img { display: block; width: 100%; height: auto; max-height: 680px; object-fit: contain; }
+.featured-release-gallery.has-many-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: #edf3f8; }
+.featured-release-gallery.has-many-photos .featured-release-photo:first-child { grid-column: 1 / -1; }
+.featured-release-gallery.has-many-photos .featured-release-photo:not(:first-child) img { aspect-ratio: 4 / 3; height: 100%; object-fit: cover; }
+.featured-release-gallery-help { margin: 0; padding: 12px 22px; color: #5e768b; font-size: 13px; background: #f3f7fb; }
+@media (max-width: 575.98px) { .featured-release-gallery.has-many-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; } }
 .featured-release-figure figcaption { padding: 16px 44px; border-bottom: 1px solid #e8eef4; color: #5e768b; font-size: 16px; line-height: 1.8; }
 .public-site .featured-release .featured-release-body { max-width: 960px; margin-inline: auto; padding: 36px 44px 44px; color: #27465e; font-size: 20px; line-height: 1.95; overflow-wrap: anywhere; }
 .featured-release-body p { margin-bottom: 1.2em; }

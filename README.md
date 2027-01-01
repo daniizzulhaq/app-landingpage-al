@@ -2,11 +2,11 @@
 
 ## Produk Unggulan
 
-Menu publik **Produk Unggulan** (`/produk-unggulan`) menampilkan setiap judul di atas foto kegiatan, keterangan foto, dan isi rilis lengkap di bawahnya. Ukuran teks rilis 20 piksel pada desktop dan 18 piksel pada ponsel. Foto bisa diperbesar, dan setiap rilis memiliki tautan sendiri.
+Menu publik **Produk Unggulan** (`/produk-unggulan`) menampilkan setiap judul di atas galeri foto kegiatan, keterangan foto, dan isi rilis lengkap di bawahnya. Satu judul dapat memiliki banyak foto; foto pertama menjadi sampul, foto lainnya tampil sebagai galeri. Klik foto untuk memperbesar dan berpindah antar foto. Ukuran teks rilis 20 piksel pada desktop dan 18 piksel pada ponsel. Setiap rilis memiliki tautan sendiri.
 
-Super Admin mengelola konten melalui **Produk Unggulan → Tambah Produk Unggulan** (`/admin/featured-products`). Formulir menyediakan judul, kotak unggah foto besar dengan pratinjau, keterangan foto, editor rilis panjang, dan urutan tampil. **Simpan Draf** dapat digunakan sebelum foto/isi selesai. **Simpan & Tampilkan** mewajibkan foto JPG/PNG/WebP (maks. 5 MB) dan isi berita. Konten draf disembunyikan dari halaman publik, pencarian, dan sitemap. Produk unggulan dimulai kosong agar diisi dengan konten resmi.
+Super Admin mengelola konten melalui **Produk Unggulan → Tambah Produk Unggulan** (`/admin/featured-products`). Formulir menyediakan judul, unggah beberapa foto sekaligus dengan pratinjau (maks. 20 foto sekali upload), keterangan foto, editor rilis panjang, dan urutan tampil. Pada halaman ubah, unggahan baru ditambahkan ke foto tersimpan; centang **Hapus foto** pada gambar yang ingin dibuang lalu simpan. Jika sampul dihapus, foto berikutnya otomatis menjadi sampul. **Simpan Draf** dapat digunakan sebelum foto/isi selesai. **Simpan & Tampilkan** mewajibkan minimal satu foto JPG/PNG/WebP (maks. 5 MB per foto) dan isi berita. Konten draf disembunyikan dari halaman publik, pencarian, dan sitemap. Produk unggulan dimulai kosong agar diisi dengan konten resmi.
 
-Setelah mengunggah perubahan ke hosting, jalankan `php artisan migrate --force` lalu `php artisan optimize:clear`. Migrasi `2026_12_21_000004_create_featured_products_table` hanya menambahkan tabel produk unggulan; fitur ini tidak memerlukan pengisian seeder.
+Setelah mengunggah perubahan ke hosting, jalankan `php artisan migrate --force` lalu `php artisan optimize:clear`. Migrasi `2026_12_21_000004_create_featured_products_table` menambahkan tabel produk unggulan dan `2027_01_01_000001_add_fotos_to_featured_products_table` menambahkan galeri foto. Foto lama tetap tersimpan sebagai sampul; fitur ini tidak memerlukan pengisian seeder.
 
 ## RB/ZI, Profil, Satuan, dan Galeri
 

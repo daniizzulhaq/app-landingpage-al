@@ -59,7 +59,7 @@ class FeaturedProductTest extends TestCase
     {
         Storage::fake('public');
         $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
-        $this->actingAs($admin)->get(route('admin.featured-products.create'))->assertOk()->assertSee('name="judul"', false)->assertSee('name="foto"', false)->assertSee('name="isi"', false);
+        $this->actingAs($admin)->get(route('admin.featured-products.create'))->assertOk()->assertSee('name="judul"', false)->assertSee('name="fotos[]" multiple', false)->assertSee('name="isi"', false);
         $this->post(route('admin.featured-products.store'), $this->payload(['foto' => UploadedFile::fake()->image('kegiatan.jpg', 1200, 800), 'isi' => '<p>Rilis aman <strong>tebal</strong>.</p><script>alert(1)</script>']))
             ->assertRedirect(route('admin.featured-products.index'))->assertSessionHasNoErrors();
         $product = FeaturedProduct::firstOrFail();
@@ -109,5 +109,107 @@ class FeaturedProductTest extends TestCase
         $this->put(route('admin.featured-products.update', $product), $this->payload())->assertForbidden();
         $this->delete(route('admin.featured-products.destroy', $product))->assertForbidden();
         $this->assertDatabaseHas('featured_products', ['id' => $product->id]);
+    }
+
+    public function test_multiple_photos_can_be_uploaded_appended_removed_individually_and_deleted(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->post(route('admin.featured-products.store'), $this->payload([
+            'fotos' => [UploadedFile::fake()->image('satu.jpg'), UploadedFile::fake()->image('dua.png'), UploadedFile::fake()->image('tiga.webp')],
+        ]))->assertSessionHasNoErrors()->assertRedirect(route('admin.featured-products.index'));
+        $product = FeaturedProduct::firstOrFail();
+        $original = $product->photoPaths();
+        $this->assertCount(3, $original);
+        $this->assertSame($original[0], $product->foto);
+        $this->assertCount(2, $product->fotos);
+        foreach ($original as $photo) {
+            Storage::disk('public')->assertExists([$photo, ImageService::thumbPath($photo)]);
+        }
+        foreach ([route('site.products.index'), $product->url()] as $url) {
+            $response = $this->get($url)->assertOk()->assertSee('3 foto kegiatan');
+            foreach ($original as $photo) {
+                $response->assertSee('href="'.media_url($photo).'" data-lightbox="produk-'.$product->id.'"', false);
+            }
+        }
+        $this->get(route('admin.featured-products.edit', $product))->assertOk()->assertSee('Hapus foto 3');
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'fotos' => [UploadedFile::fake()->image('empat.jpg')],
+        ]))->assertSessionHasNoErrors();
+        $appended = $product->fresh()->photoPaths();
+        $this->assertCount(4, $appended);
+        $this->assertSame($original, array_slice($appended, 0, 3));
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'hapus_fotos' => [$original[0], $original[2]],
+        ]))->assertSessionHasNoErrors();
+        $remaining = $product->fresh()->photoPaths();
+        $this->assertSame([$original[1], $appended[3]], $remaining);
+        $this->assertSame($original[1], $product->fresh()->foto);
+        foreach ([$original[0], $original[2]] as $photo) {
+            Storage::disk('public')->assertMissing([$photo, ImageService::thumbPath($photo)]);
+        }
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'hapus_fotos' => $remaining,
+        ]))->assertSessionHasErrors('foto');
+        $this->assertSame($remaining, $product->fresh()->photoPaths());
+        foreach ($remaining as $photo) {
+            Storage::disk('public')->assertExists($photo);
+        }
+        $this->delete(route('admin.featured-products.destroy', $product))->assertRedirect(route('admin.featured-products.index'));
+        foreach ($remaining as $photo) {
+            Storage::disk('public')->assertMissing([$photo, ImageService::thumbPath($photo)]);
+        }
+    }
+
+    public function test_legacy_photo_is_preserved_when_adding_gallery_and_all_photos_can_be_replaced(): void
+    {
+        Storage::fake('public');
+        $old = 'featured-products/legacy.webp';
+        Storage::disk('public')->put($old, 'fixture');
+        $product = FeaturedProduct::create(['judul' => 'Produk Lama', 'foto' => $old, 'status' => 'draft']);
+        $this->assertSame([$old], $product->photoPaths());
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->put(route('admin.featured-products.update', $product), $this->payload([
+            'fotos' => [UploadedFile::fake()->image('tambahan.jpg')],
+        ]))->assertSessionHasNoErrors();
+        $photos = $product->fresh()->photoPaths();
+        $this->assertCount(2, $photos);
+        $this->assertSame($old, $photos[0]);
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'hapus_fotos' => $photos,
+            'fotos' => [UploadedFile::fake()->image('baru.jpg')],
+        ]))->assertSessionHasNoErrors();
+        $this->assertCount(1, $product->fresh()->photoPaths());
+        foreach ($photos as $photo) {
+            Storage::disk('public')->assertMissing($photo);
+        }
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'action' => 'draft', 'hapus_fotos' => $product->fresh()->photoPaths(),
+        ]))->assertSessionHasNoErrors();
+        $this->assertSame([], $product->fresh()->photoPaths());
+        $this->assertNull($product->fresh()->foto);
+    }
+
+    public function test_gallery_rejects_invalid_or_oversized_files_and_foreign_photo_deletions(): void
+    {
+        Storage::fake('public');
+        $admin = User::where('email', 'admin@puslatdiksarmil.test')->firstOrFail();
+        $this->actingAs($admin)->post(route('admin.featured-products.store'), $this->payload([
+            'fotos' => [UploadedFile::fake()->image('valid.jpg'), UploadedFile::fake()->create('document.pdf', 10, 'application/pdf')],
+        ]))->assertSessionHasErrors('fotos.1');
+        $this->get(route('admin.featured-products.create'))->assertOk()->assertSee('is-invalid');
+        $this->post(route('admin.featured-products.store'), $this->payload([
+            'fotos' => [UploadedFile::fake()->image('large.jpg')->size(5121)],
+        ]))->assertSessionHasErrors('fotos.0');
+        $this->assertDatabaseCount('featured_products', 0);
+        $this->assertSame([], Storage::disk('public')->allFiles('featured-products'));
+        $product = FeaturedProduct::create(['judul' => 'Produk Sendiri', 'foto' => 'featured-products/own.webp', 'status' => 'draft']);
+        $foreign = 'featured-products/foreign.webp';
+        Storage::disk('public')->put($foreign, 'fixture');
+        $this->put(route('admin.featured-products.update', $product), $this->payload([
+            'hapus_fotos' => [$foreign],
+        ]))->assertSessionHasErrors('hapus_fotos.0');
+        Storage::disk('public')->assertExists($foreign);
+        $this->assertSame('draft', $product->fresh()->status);
     }
 }
